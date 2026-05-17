@@ -1,0 +1,45 @@
+:root {
+
+    /*=== UTILITIES  ===*/
+
+    /* FONT SIZE */
+
+    --fs-normal: 16px;
+    --fs-normal-big: 20px;
+
+    /* FONT WEIGHT */
+    --fw-normal: 400;
+    --fw-bold: 600;
+
+    /* FONT COLOR */
+
+    --font-color-200: hsl(0, 0%, 75%);
+    --font-color-600: hsl(199, 0%, 20%);
+
+    /* === BASE THEME ===*/
+
+    /* BACKGROUND */
+    --bg-nav: hsl(211, 56%, 91%);
+    --bg-main: hsl(0, 3%, 94%);
+
+
+
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    grid-template-columns: 20% 2fr;
+    /* grid-template-rows: 2% 1fr 5%; */
+    height: 100vh;
+    color: var(--font-color-600);
+    font-family: sans-serif;
+    font-weight: var(--fw-normal);
+    font-size: var(--fs-normal-big);
+    background-color: var(--bg-main);
+}
