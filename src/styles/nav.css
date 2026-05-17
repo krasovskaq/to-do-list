@@ -1,0 +1,19 @@
+.nav__list {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 18px;
+
+    padding: 4rem 2rem;
+    height: 100%;
+    list-style: none;
+    background-color: var(--bg-nav);
+}
+
+.nav__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    line-height: 1.2;
+}
