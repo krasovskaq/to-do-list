@@ -14,14 +14,18 @@
     /* FONT COLOR */
 
     --font-color-200: hsl(0, 0%, 75%);
-    --font-color-600: hsl(199, 0%, 20%);
+    --font-color-600: hsl(211, 60%, 25%);
 
     /* === BASE THEME ===*/
 
     /* BACKGROUND */
-    --bg-nav: hsl(211, 56%, 91%);
-    --bg-main: hsl(0, 3%, 94%);
+    --bg-nav: hsl(212, 55%, 92%);
+    --bg-main: hsl(210, 20%, 98%);
 
+    /* COLORS */
+
+
+    --blue-100: hsla(211, 70%, 71%, 0.192);
 
 
 }

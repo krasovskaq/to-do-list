@@ -1,8 +1,9 @@
 .nav__list {
+    user-select: none;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 18px;
+    gap: 20px;
 
     padding: 4rem 2rem;
     height: 100%;
@@ -11,9 +12,27 @@
 }
 
 .nav__item {
+    padding: .3rem 0.2rem;
     display: flex;
     align-items: center;
     gap: 8px;
     cursor: pointer;
     line-height: 1.2;
+    transition: transform .3s ease;
+}
+
+.nav__item:hover {
+    transform: translateX(-5px);
+    background-color: var(--blue-100);
+    border-radius: 5px;
+    transition: transform .3s ease;
+}
+
+.nav__item:active {
+    transform: scale(0.98);
+    transition: transform .3s ease;
+}
+
+.nav__item-icon {
+    width: 22px;
 }

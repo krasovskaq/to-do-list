@@ -7,7 +7,7 @@ export function createElement(tag, elemClass, text) {
     }
 
     if (text) {
-      block.innerText = text;
+      block.innerHTML = text;
     }
   });
 
