@@ -1,5 +1,5 @@
 import { createElement } from "./helper.js";
-
+import { format } from "date-fns";
 export class TaskListViewer {
   constructor() {
     this.container = document.querySelector(`.main`);
@@ -48,13 +48,22 @@ export class TaskListViewer {
 }
 
 export class TaskCreator {
-  constructor(type = "task", title, group, date, priority, length) {
+  constructor(
+    type = "task",
+    title,
+    group,
+    date = "",
+    time = "",
+    priority,
+    length,
+  ) {
     console.log(length);
     this.id = "id-" + Math.round(Math.random() * (1000 - 1 + 1) + 1);
     this.type = type;
     this.title = title;
     this.group = group;
-    this.date = date;
+    this.dueDate = date ? format(date, "yyyy-MM-dd") : date;
+    this.dueTime = time;
     this.priority = priority;
     this.completed = false;
     this.projectID = null;
@@ -67,12 +76,13 @@ export class TaskManager {
     this.tasks = [];
   }
 
-  addTask(title, group, date, priority) {
+  addTask(type = "task", title, group, date = "", time = "", priority) {
     const newTask = new TaskCreator(
-      "task",
+      type,
       title,
       group,
       date,
+      time,
       priority,
       this.tasks.length,
     );
@@ -95,5 +105,57 @@ export class TaskManager {
   }
   saveToLocalStorage() {
     localStorage.setItem("to-do", JSON.stringify(this.tasks));
+  }
+}
+
+export class TaskSorter {
+  sortTasks(taskArray, section) {
+    let array = [...taskArray];
+
+    switch (section) {
+      case "today": {
+        const today = format(new Date(), "yyyy-MM-dd");
+        array = array.filter((task) => task.dueDate === today);
+
+        array.sort((a, b) => b.order - b.order);
+        console.log(array);
+        break;
+      }
+      case "upcoming": {
+        const today = new Date();
+
+        const nextDay = format(
+          today.setDate(today.getDate() + 1),
+          "yyyy-MM-dd",
+        );
+        array = array.filter((task) => task.dueDate === nextDay);
+
+        array.sort((a, b) => b.order - b.order);
+        console.log(array);
+        break;
+      }
+      case "anytime": {
+        const today = new Date();
+
+        const nextDay = format(
+          today.setDate(today.getDate() + 1),
+          "yyyy-MM-dd",
+        );
+        array = array.filter((task) => !task.dueTime);
+
+        array.sort((a, b) => b.order - b.order);
+        console.log(array);
+        break;
+      }
+      case "someday": {
+        array = array.filter((task) => !task.dueDate);
+
+        array.sort((a, b) => b.order - b.order);
+        console.log(array);
+        break;
+      }
+    }
+
+    return array;
   }
 }
