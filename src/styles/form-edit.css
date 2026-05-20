@@ -1,0 +1,58 @@
+.edit-task {
+    top: 10%;
+    left: 30%;
+    position: absolute;
+    width: 50%;
+    height: 50%;
+
+    overflow: auto;
+    border: none;
+    border-radius: var(--br-12);
+    background-color: var(--bg-main);
+}
+
+.edit-task__form {
+    display: flex;
+    gap: 2rem;
+    flex-direction: column;
+    height: 100%;
+    padding: 3rem 2rem;
+}
+
+.edit-task__header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.edit-task__group-selector {
+    font-size: 1rem;
+}
+
+.edit-task__task-desc,
+.edit-task__task-input {
+    border-radius: var(--br-12);
+}
+
+.edit-task__task-input {
+    padding: 1rem;
+}
+
+.edit-task__task-desc {
+    height: 100%;
+    padding-left: 1rem;
+    padding-top: 1rem;
+    font-size: 1rem;
+}
+
+.taskName {
+    padding: 0;
+    font-size: 1.2rem;
+    background-color: var(--bg-main);
+    border: none;
+}
+
+.taskName:focus,
+.taskName:active {
+    outline: none;
+    border: none;
+}

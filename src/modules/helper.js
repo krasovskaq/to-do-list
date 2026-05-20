@@ -7,7 +7,12 @@ export function createElement(tag, elemClass, text) {
     }
 
     if (text) {
-      block.innerHTML = text;
+      if (tag != "input") {
+        block.innerHTML = text;
+        return;
+      }
+      block.value = text;
+      block.setAttribute("value", text);
     }
   });
 

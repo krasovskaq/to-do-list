@@ -1,10 +1,11 @@
 import { createElement } from "./helper.js";
-import { format } from "date-fns";
+import { constructFrom, format } from "date-fns";
 export class TaskListViewer {
-  constructor() {
+  constructor(onEditClick) {
     this.container = document.querySelector(`.main`);
     this.listOfTask = [];
     this.section = "";
+    this.onEditClick = onEditClick;
   }
 
   render(taskArray, sectionName) {
@@ -45,17 +46,26 @@ export class TaskListViewer {
         this.completeTask(e, task, item),
       );
 
-      const paragraph = createElement("p", "task-list__task-p");
       const taskTitle = createElement(
         "span",
         "task-list__task-title",
-        task.title,
+        task.taskName,
       );
 
       const dueTime = task.dueTime
         ? createElement("span", "task-list__task-time", `up to ${task.dueTime}`)
         : "";
-      label.append(checkbox, taskTitle);
+
+      const editTask = createElement("button", "task-list__edit-button", `:`);
+      editTask.type = "button";
+      editTask.addEventListener("click", () => {
+        console.log("edit task");
+        console.log(this.onEditClick);
+        this.onEditClick(task);
+        // this.taskEditor.showModal(task);
+      });
+
+      label.append(checkbox, taskTitle, editTask);
       item.append(label, dueTime);
 
       taskList.append(item);
@@ -76,10 +86,109 @@ export class TaskListViewer {
   }
 }
 
+export class EditTask {
+  constructor(container) {
+    this.container = container;
+    this.task = "";
+    this.dialog = null;
+  }
+
+  showModal(task) {
+    this.task = task;
+    const editDialog = createElement("dialog", "edit-task");
+    this.dialog = editDialog;
+    const form1 = this.createModalContent();
+    this.dialog.append(form1);
+    this.container.append(this.dialog);
+    this.dialog.showModal();
+  }
+
+  hideModal() {
+    this.dialog.close();
+  }
+  createModalContent() {
+    const form = createElement("form", "edit-task__form");
+
+    const formHeader = [
+      {
+        element: "div",
+        type: "group",
+        cls: "edit-task__group-selector",
+        text: this.task.group,
+      },
+      {
+        element: "button",
+        type: "group",
+        cls: "edit-task__button-close",
+        text: "X",
+      },
+    ];
+
+    const formList = [
+      {
+        element: "input",
+        type: "taskName",
+        cls: "edit-task__task-input taskName",
+        text: this.task.taskName,
+      },
+      {
+        element: "input",
+        type: "dueDate",
+        cls: "edit-task__task-input dueDate",
+        text: this.task.dueDate,
+      },
+      {
+        element: "input",
+        type: "dueTime",
+        cls: "edit-task__task-input dueTime",
+        text: this.task.dueTime,
+      },
+      {
+        element: "textarea",
+        type: "description",
+        cls: "edit-task__task-desc description",
+        text: this.task.description,
+      },
+    ];
+    const headerContainer = createElement("div", "edit-task__header");
+    formHeader.forEach((item, index) => {
+      const elem = createElement(item.element, item.cls, item.text);
+      if (item.element === "button") {
+        elem.type = "button";
+        elem.addEventListener("click", () => this.hideModal());
+      }
+      headerContainer.append(elem);
+    });
+    form.append(headerContainer);
+
+    formList.forEach((item) => {
+      const elem = createElement(item.element, item.cls, item.text);
+      if (item.element === "input") {
+        elem.addEventListener("change", (e) => {
+          this.sentNewTask(e);
+        });
+      }
+      form.append(elem);
+    });
+    return form;
+  }
+
+  sentNewTask(e) {
+    const type = e.target.classList.contains("taskName", "dueDate", "dueTime");
+    const value = e.target.value;
+
+    console.log(type);
+    console.log(value);
+    return {
+      id: this.task.id,
+      type: e.value,
+    };
+  }
+}
 export class TaskCreator {
   constructor(
     type = "task",
-    title,
+    taskName,
     group,
     date = "",
     time = "",
@@ -89,7 +198,7 @@ export class TaskCreator {
     console.log(length);
     this.id = "id-" + Math.round(Math.random() * (1000 - 1 + 1) + 1);
     this.type = type;
-    this.title = title;
+    this.taskName = taskName;
     this.group = group;
     this.dueDate = date ? format(date, "yyyy-MM-dd") : date;
     this.dueTime = time;
@@ -97,6 +206,7 @@ export class TaskCreator {
     this.completed = false;
     this.projectID = null;
     this.sectionID = null;
+    this.description = "";
     this.order = Date.now();
   }
 }
@@ -105,10 +215,10 @@ export class TaskManager {
     this.tasks = [];
   }
 
-  addTask(type = "task", title, group, date = "", time = "", priority) {
+  addTask(type = "task", taskName, group, date = "", time = "", priority) {
     const newTask = new TaskCreator(
       type,
-      title,
+      taskName,
       group,
       date,
       time,
@@ -118,6 +228,11 @@ export class TaskManager {
     this.tasks.push(newTask);
     this.saveToLocalStorage();
     this.getTaskManager();
+  }
+
+  editTask(id, type, value) {
+    this.tasks[id][type] = value;
+    this.saveToLocalStorage();
   }
 
   removeTask(id) {
@@ -139,7 +254,6 @@ export class TaskManager {
 
 export class TaskSorter {
   constructor() {
-    this.viewer = new TaskListViewer();
     this.section = "";
     this.array = [];
   }
@@ -203,6 +317,6 @@ export class TaskSorter {
         break;
       }
     }
-    this.viewer.render(this.array, this.section);
+    return this.array;
   }
 }
