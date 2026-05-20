@@ -16,6 +16,11 @@
     --font-color-200: hsl(0, 0%, 75%);
     --font-color-600: hsl(211, 60%, 25%);
 
+    /* BORDER RADIUS */
+
+    --br-5: 5px;
+    --br-12: 12px;
+
     /* === BASE THEME ===*/
 
     /* BACKGROUND */
@@ -27,6 +32,8 @@
 
     --blue-100: hsla(211, 70%, 71%, 0.192);
 
+    --grey-100: hsl(0, 0%, 92%);
+
 
 }
 
@@ -34,6 +41,19 @@
     padding: 0;
     margin: 0;
     box-sizing: border-box;
+}
+
+@keyframes hide {
+
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(20%);
+        opacity: 0;
+    }
 }
 
 body {
@@ -45,5 +65,15 @@ body {
     font-family: sans-serif;
     font-weight: var(--fw-normal);
     font-size: var(--fs-normal-big);
+    user-select: none;
     background-color: var(--bg-main);
+}
+
+.section {
+    height: 100%;
+    padding: 2rem 5rem;
+}
+
+.hide {
+    animation: hide 0.3s ease 2s;
 }

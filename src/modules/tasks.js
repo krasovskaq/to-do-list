@@ -3,47 +3,76 @@ import { format } from "date-fns";
 export class TaskListViewer {
   constructor() {
     this.container = document.querySelector(`.main`);
+    this.listOfTask = [];
+    this.section = "";
   }
 
   render(taskArray, sectionName) {
     this.container.innerHTML = "";
-    if (taskArray.length === 0) {
+    this.listOfTask = taskArray;
+    this.section = sectionName;
+    if (this.listOfTask.length === 0) {
       console.log("There is no any tasks here");
     }
 
     const sectionContainer = createElement(
       "section",
-      `section ${sectionName} `,
+      `section ${this.section} `,
     );
     const sectionTitle = createElement(
       "h1",
-      `${sectionName}__title`,
-      sectionName.slice(0, 1).toUpperCase() + sectionName.slice(1),
+      `${this.section}__title title`,
+      this.section.slice(0, 1).toUpperCase() + this.section.slice(1),
     );
-    const sectionList = createElement("ul", `${sectionName}__list task-list`);
+    const sectionList = createElement("ul", `${this.section}__list task-list`);
     this.container.append(sectionContainer);
     sectionContainer.append(sectionTitle, sectionList);
-    this.createTaskCard(taskArray, sectionList);
+    this.createTaskCard(sectionList);
   }
 
-  createTaskCard(taskArray, taskList) {
-    taskArray.forEach((task) => {
-      const item = createElement("li", `task-list__item`);
-      const label = createElement("label", "task-list__label");
+  createTaskCard(taskList) {
+    this.listOfTask.forEach((task) => {
+      const item = createElement("li", "task-list__item");
       const checkbox = createElement("input", `task-list__box`);
+      const label = createElement("label", "task-list__label");
+      if (task.completed) {
+        item.classList.toggle("task-list__item--checked");
+      }
+
       checkbox.type = "checkbox";
       checkbox.checked = task.completed;
-      checkbox.addEventListener("change", (e) => this.completeTask(e, task));
+      checkbox.addEventListener("change", (e) =>
+        this.completeTask(e, task, item),
+      );
 
-      const title = createElement("p", `task-list__task`, task.title);
-      label.append(checkbox, title);
-      item.append(label);
+      const paragraph = createElement("p", "task-list__task-p");
+      const taskTitle = createElement(
+        "span",
+        "task-list__task-title",
+        task.title,
+      );
+
+      const dueTime = task.dueTime
+        ? createElement("span", "task-list__task-time", `up to ${task.dueTime}`)
+        : "";
+      label.append(checkbox, taskTitle);
+      item.append(label, dueTime);
+
       taskList.append(item);
     });
   }
-  completeTask(e, task) {
-    task.completed = e.target.checked;
+
+  completeTask(e, task, item) {
+    const checkbox = e.target;
+    console.log(checkbox.checked);
+    task.completed = checkbox.checked;
+    item.classList.toggle("task-list__item--checked");
     console.log(`${task.id} is completed`);
+    const taskSort = new TaskSorter();
+    item.classList.toggle("hide");
+    setTimeout(() => {
+      taskSort.sortTasks(this.listOfTask, this.section);
+    }, 2200);
   }
 }
 
@@ -109,16 +138,23 @@ export class TaskManager {
 }
 
 export class TaskSorter {
+  constructor() {
+    this.viewer = new TaskListViewer();
+    this.section = "";
+    this.array = [];
+  }
   sortTasks(taskArray, section) {
-    let array = [...taskArray];
-
-    switch (section) {
+    this.array = [...taskArray];
+    this.section = section;
+    switch (this.section) {
       case "today": {
         const today = format(new Date(), "yyyy-MM-dd");
-        array = array.filter((task) => task.dueDate === today);
+        this.array = this.array.filter(
+          (task) => task.dueDate === today && !task.completed,
+        );
 
-        array.sort((a, b) => b.order - b.order);
-        console.log(array);
+        this.array.sort((a, b) => b.order - b.order);
+        console.log(this.array);
         break;
       }
       case "upcoming": {
@@ -128,10 +164,12 @@ export class TaskSorter {
           today.setDate(today.getDate() + 1),
           "yyyy-MM-dd",
         );
-        array = array.filter((task) => task.dueDate === nextDay);
+        this.array = this.array.filter(
+          (task) => task.dueDate === nextDay && !task.completed,
+        );
 
-        array.sort((a, b) => b.order - b.order);
-        console.log(array);
+        this.array.sort((a, b) => b.order - b.order);
+        console.log(this.array);
         break;
       }
       case "anytime": {
@@ -141,21 +179,30 @@ export class TaskSorter {
           today.setDate(today.getDate() + 1),
           "yyyy-MM-dd",
         );
-        array = array.filter((task) => !task.dueTime);
+        this.array = this.array.filter(
+          (task) => !task.dueTime && !task.completed,
+        );
 
-        array.sort((a, b) => b.order - b.order);
-        console.log(array);
+        this.array.sort((a, b) => b.order - b.order);
+        console.log(this.array);
         break;
       }
       case "someday": {
-        array = array.filter((task) => !task.dueDate);
+        this.array = this.array.filter(
+          (task) => !task.dueDate && !task.completed,
+        );
 
-        array.sort((a, b) => b.order - b.order);
-        console.log(array);
+        this.array.sort((a, b) => b.order - b.order);
+        console.log(this.array);
+        break;
+      }
+      case "completed": {
+        this.array = this.array.filter((task) => task.completed);
+        this.array.sort((a, b) => b.order - b.order);
+        console.log(this.array);
         break;
       }
     }
-
-    return array;
+    this.viewer.render(this.array, this.section);
   }
 }

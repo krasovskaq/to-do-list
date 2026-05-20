@@ -11,6 +11,7 @@ export const navigationList = [
   { id: "upcoming", title: "Upcoming", icon: upcomingIcon },
   { id: "anytime", title: "Anytime", icon: anytimeIcon },
   { id: "someday", title: "Someday", icon: somedayIcon },
+  { id: "completed", title: "Completed", icon: somedayIcon },
   { id: "filters", title: "Filters", icon: filtersIcon },
 ];
 
