@@ -1,11 +1,12 @@
 import { createElement } from "./helper.js";
 import { constructFrom, format } from "date-fns";
 export class TaskListViewer {
-  constructor(onEditClick) {
+  constructor({ onEdit, onSort }) {
     this.container = document.querySelector(`.main`);
     this.listOfTask = [];
     this.section = "";
-    this.onEditClick = onEditClick;
+    this.onEditClick = onEdit;
+    this.onSortClick = onSort;
   }
 
   render(taskArray, sectionName) {
@@ -78,19 +79,21 @@ export class TaskListViewer {
     task.completed = checkbox.checked;
     item.classList.toggle("task-list__item--checked");
     console.log(`${task.id} is completed`);
-    const taskSort = new TaskSorter();
     item.classList.toggle("hide");
     setTimeout(() => {
-      taskSort.sortTasks(this.listOfTask, this.section);
+      // taskSort.sortTasks(this.listOfTask, this.section);
+      console.log(this.onSortClick);
+      this.onSortClick(this.listOfTask);
     }, 2200);
   }
 }
 
 export class EditTask {
-  constructor(container) {
+  constructor({ container, onUpdate }) {
     this.container = container;
     this.task = "";
     this.dialog = null;
+    this.onUpdate = onUpdate;
   }
 
   showModal(task) {
@@ -174,15 +177,24 @@ export class EditTask {
   }
 
   sentNewTask(e) {
-    const type = e.target.classList.contains("taskName", "dueDate", "dueTime");
-    const value = e.target.value;
+    const target = e.target;
+    let type = "";
+    if (target.classList.contains("taskName")) type = "taskName";
+    if (target.classList.contains("dueDate")) type = "dueDate";
+    if (target.classList.contains("dueTime")) type = "dueTime";
+    if (!type) return;
+
+    const value = target.value;
 
     console.log(type);
     console.log(value);
-    return {
-      id: this.task.id,
-      type: e.value,
-    };
+    if (typeof this.onUpdate === "function") {
+      this.onUpdate(this.task.id, { type, value });
+    }
+    // return {
+    //   id: this.task.id,
+    //   type: e.value,
+    // };
   }
 }
 export class TaskCreator {
@@ -230,9 +242,13 @@ export class TaskManager {
     this.getTaskManager();
   }
 
-  editTask(id, type, value) {
-    this.tasks[id][type] = value;
-    this.saveToLocalStorage();
+  editTask(id, field) {
+    const task = this.tasks.find((task) => task.id === id);
+    if (task) {
+      Object.assign(task, field);
+      this.saveToLocalStorage();
+      console.log(task);
+    }
   }
 
   removeTask(id) {
@@ -242,6 +258,9 @@ export class TaskManager {
     this.getTaskManager();
   }
 
+  getTasks() {
+    return this.tasks;
+  }
   getTaskManager() {
     this.tasks.forEach((task) => {
       console.log(task);
