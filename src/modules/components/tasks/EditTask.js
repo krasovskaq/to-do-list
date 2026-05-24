@@ -1,10 +1,12 @@
+import { parseISO } from "date-fns";
 import { createElement } from "../../utils/helper.js";
 export class EditTask {
-  constructor({ container, onUpdate }) {
+  constructor({ container, onUpdate, openCalendarWidget }) {
     this.container = container;
     this.task = "";
     this.dialog = null;
     this.onUpdate = onUpdate;
+    this.openCalendarWidget = openCalendarWidget;
   }
 
   showModal(task) {
@@ -46,11 +48,16 @@ export class EditTask {
         text: this.task.taskName,
       },
       {
+        element: "div",
+        cls: "edit-task__calendar-place",
+      },
+      {
         element: "input",
         type: "dueDate",
         cls: "edit-task__task-input dueDate",
         text: this.task.dueDate,
       },
+
       {
         element: "input",
         type: "dueTime",
@@ -67,6 +74,7 @@ export class EditTask {
     const headerContainer = createElement("div", "edit-task__header");
     formHeader.forEach((item, index) => {
       const elem = createElement(item.element, item.cls, item.text);
+
       if (item.element === "button") {
         elem.type = "button";
         elem.addEventListener("click", () => this.hideModal());
@@ -77,9 +85,17 @@ export class EditTask {
 
     formList.forEach((item) => {
       const elem = createElement(item.element, item.cls, item.text);
+      console.log(item.text);
       if (item.element === "input") {
+        elem.readOnly = true;
         elem.addEventListener("change", (e) => {
           this.sentNewTask(e);
+        });
+      }
+      if (item.cls.includes("dueDate")) {
+        elem.addEventListener("click", (e) => {
+          console.log("open");
+          this.openCalendarWidget(this.task);
         });
       }
       form.append(elem);

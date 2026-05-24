@@ -1,4 +1,4 @@
-import { constructFrom, format } from "date-fns";
+import { constructFrom, format, parseISO, isValid } from "date-fns";
 export class TaskSorter {
   constructor() {
     this.section = "";
@@ -10,12 +10,22 @@ export class TaskSorter {
     switch (this.section) {
       case "today": {
         const today = format(new Date(), "yyyy-MM-dd");
-        this.array = this.array.filter(
-          (task) => task.dueDate === today && !task.completed,
-        );
 
-        this.array.sort((a, b) => b.order - b.order);
-        console.log(this.array);
+        this.array = this.array.filter((task) => {
+          if (!task.dueDate) return false;
+
+          const dataObj = parseISO(task.dueDate);
+
+          if (!isValid(dataObj)) {
+            console.warn(`Task id-${task.id} isInvalid!`, task.dueDate);
+            return false;
+          }
+
+          const taskDate = format(dataObj, "yyyy-MM-dd");
+          return taskDate === today && !task.completed;
+        });
+
+        this.array.sort((a, b) => b.order - a.order);
         break;
       }
       case "upcoming": {
@@ -25,11 +35,20 @@ export class TaskSorter {
           today.setDate(today.getDate() + 1),
           "yyyy-MM-dd",
         );
-        this.array = this.array.filter(
-          (task) => task.dueDate === nextDay && !task.completed,
-        );
+        this.array = this.array.filter((task) => {
+          if (!task.dueDate) return false;
+          const dataObj = parseISO(task.dueDate);
+          if (!isValid(dataObj)) {
+            console.warn(`Task id-${task.id} isInvalid!`, task.dueDate);
+            return false;
+          }
 
-        this.array.sort((a, b) => b.order - b.order);
+          const taskDate = format(dataObj, "yyyy-MM-dd");
+
+          return taskDate == nextDay && !task.completed;
+        });
+
+        this.array.sort((a, b) => a.order - b.order);
         console.log(this.array);
         break;
       }

@@ -1,0 +1,14 @@
+.calendar {
+    position: absolute;
+    top: 80px;
+    width: 250px;
+    height: 230px;
+    background-color: var(--bg-nav);
+    border-radius: var(--br-12);
+}
+
+.calendar__days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+}

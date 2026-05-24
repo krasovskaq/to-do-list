@@ -1,21 +1,19 @@
 import { createElement } from "../utils/helper.js";
-import { constructFrom, format } from "date-fns";
+import { constructFrom, format, isValid, parseISO } from "date-fns";
 export class TaskCreator {
-  constructor(
+  constructor({
     type = "task",
     taskName,
     group,
-    date = "",
+    date = null,
     time = "",
-    priority,
-    length,
-  ) {
-    console.log(length);
+    priority = low,
+  } = {}) {
     this.id = "id-" + Math.round(Math.random() * (1000 - 1 + 1) + 1);
     this.type = type;
     this.taskName = taskName;
     this.group = group;
-    this.dueDate = date ? format(date, "yyyy-MM-dd") : date;
+    this.dueDate = date ? this.getLocalISOString(date) : null;
     this.dueTime = time;
     this.priority = priority;
     this.completed = false;
@@ -23,6 +21,14 @@ export class TaskCreator {
     this.sectionID = null;
     this.description = "";
     this.order = Date.now();
+  }
+
+  createTask() {
+    const task = {};
+  }
+  getLocalISOString(dateObj) {
+    const date = format(dateObj, "yyyy-MM-dd'T'HH:mm:ss");
+    return date;
   }
 }
 export class TaskManager {

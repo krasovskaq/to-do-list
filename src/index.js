@@ -3,10 +3,12 @@ import { TaskManager, TaskCreator } from "./modules/core/TaskManager.js";
 import { TaskSorter } from "./modules/core/TaskSorter.js";
 import { TaskListViewer } from "./modules/components/tasks/TaskListViewer.js";
 import { EditTask } from "./modules/components/tasks/EditTask.js";
+import { CalendarWidget } from "./modules/widgets/CalendarWidget.js";
 import "./styles/layout.css";
 import "./styles/nav.css";
 import "./styles/tasks.css";
 import "./styles/form-edit.css";
+import "./styles/calendar.css";
 class AppController {
   constructor() {
     this.container = document.querySelector(`.main`);
@@ -26,6 +28,10 @@ class AppController {
         const sortedTask = this.taskSorter.sortTasks(newArray, this.section);
         this.viewer.render(sortedTask, this.section);
       },
+      openCalendarWidget: (task) => {
+        console.log("open!");
+        this.calendarWidget.openWidget(task);
+      },
     });
     this.viewer = new TaskListViewer({
       onEdit: (task) => {
@@ -40,40 +46,54 @@ class AppController {
         this.viewer.render(sortedArray, this.section);
       },
     });
+    this.calendarWidget = new CalendarWidget({
+      container: this.container,
+      onOpen: () => this.calendarWidget.openWidget(),
+    });
 
-    this.taskManager.addTask(
-      "task",
-      "Купить хлеб",
-      "Мое",
-      "2026-04-20",
-      "2",
-      "low",
-      this.taskManager.tasks.length,
-    );
+    this.taskManager.addTask({
+      taskName: "Купить хлеб",
+      group: "Мое",
+      date: new Date(2026, 4, 23, 17, 40),
+      time: "2",
+      priority: "low",
+    });
 
-    this.taskManager.addTask(
-      "task",
-      "Завершить приложение",
-      "Работа",
-      "2026-05-21",
-      "2",
-      "hight",
-      this.taskManager.tasks.length,
-    );
+    this.taskManager.addTask({
+      taskName: "Завершить приложение",
+      group: "Работа",
+      date: new Date(2026, 4, 24, 17, 40),
+      time: "2",
+      priority: "hight",
+    });
 
-    this.taskManager.addTask(
-      "task",
-      "Попить кофе с Машей",
-      "Мое",
-      "2026-05-21",
-      "14:00",
-      "mid",
-      this.taskManager.tasks.length,
-    );
+    this.taskManager.addTask({
+      taskName: "Попить кофе с Машей",
+      group: "Мое",
+      date: 11111,
+      time: "14:00",
+      priority: "mid",
+    });
+
+    this.taskManager.addTask({
+      taskName: "Сделать презентацию по экологии",
+      group: "Мое",
+      date: new Date(2026, 4, 23, 17, 40),
+      time: "",
+      priority: "mid",
+    });
+
+    this.taskManager.addTask({
+      taskName: "Позаниматься йогой 30 минут",
+      group: "Мое",
+
+      priority: "mid",
+    });
   }
 
   init() {
     this.navigation.render();
+    this.taskManager.getTaskManager();
   }
 
   handleSectionChange(section) {

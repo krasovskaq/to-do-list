@@ -56,3 +56,8 @@
     outline: none;
     border: none;
 }
+
+.edit-task__calendar-place {
+    position: relative;
+
+}
