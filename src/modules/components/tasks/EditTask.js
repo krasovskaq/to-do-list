@@ -87,12 +87,12 @@ export class EditTask {
       const elem = createElement(item.element, item.cls, item.text);
       console.log(item.text);
       if (item.element === "input") {
-        elem.readOnly = true;
         elem.addEventListener("change", (e) => {
           this.sentNewTask(e);
         });
       }
       if (item.cls.includes("dueDate")) {
+        elem.readOnly = true;
         elem.addEventListener("click", (e) => {
           console.log("open");
           this.openCalendarWidget(this.task);

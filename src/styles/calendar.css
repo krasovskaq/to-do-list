@@ -1,4 +1,10 @@
+.calendar__day.prev,
+.calendar__day.next {
+    background-color: grey;
+}
+
 .calendar {
+
     position: absolute;
     top: 80px;
     width: 250px;
@@ -7,8 +13,35 @@
     border-radius: var(--br-12);
 }
 
+.calendar__weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding-bottom: .5rem;
+    user-select: none;
+}
+
+.calendar__weekday,
+.calendar__day {
+    display: flex;
+    justify-content: center;
+}
+
 .calendar__days {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     grid-template-rows: repeat(6, 1fr);
+    cursor: pointer;
+}
+
+.calendar__days--active {
+    background-color: blue;
+}
+
+.calendar__nav {
+    display: flex;
+    justify-content: space-between;
+}
+
+.calendar__nav-button {
+    padding: 5px;
 }

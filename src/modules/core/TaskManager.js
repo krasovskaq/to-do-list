@@ -1,5 +1,5 @@
 import { createElement } from "../utils/helper.js";
-import { constructFrom, format, isValid, parseISO } from "date-fns";
+import { constructFrom, format, isValid, parseISO, formatISO } from "date-fns";
 export class TaskCreator {
   constructor({
     type = "task",
@@ -27,7 +27,9 @@ export class TaskCreator {
     const task = {};
   }
   getLocalISOString(dateObj) {
+    if (!dateObj) return null;
     const date = format(dateObj, "yyyy-MM-dd'T'HH:mm:ss");
+
     return date;
   }
 }

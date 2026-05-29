@@ -20,13 +20,14 @@ class AppController {
     );
     this.taskEditor = new EditTask({
       container: this.container,
+
       onUpdate: (taskId, { type, value }) => {
         const updatedField = { [type]: value };
         this.taskManager.editTask(taskId, updatedField);
 
         const newArray = this.taskManager.getTasks();
         const sortedTask = this.taskSorter.sortTasks(newArray, this.section);
-        this.viewer.render(sortedTask, this.section);
+        // this.viewer.render(sortedTask, this.section);
       },
       openCalendarWidget: (task) => {
         console.log("open!");
@@ -54,7 +55,7 @@ class AppController {
     this.taskManager.addTask({
       taskName: "Купить хлеб",
       group: "Мое",
-      date: new Date(2026, 4, 23, 17, 40),
+      date: new Date(2026, 4, 29, 17, 40, 0),
       time: "2",
       priority: "low",
     });
@@ -62,7 +63,7 @@ class AppController {
     this.taskManager.addTask({
       taskName: "Завершить приложение",
       group: "Работа",
-      date: new Date(2026, 4, 24, 17, 40),
+      date: new Date(2026, 4, 28, 17, 40, 0),
       time: "2",
       priority: "hight",
     });
