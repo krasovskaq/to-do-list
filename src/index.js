@@ -24,10 +24,12 @@ class AppController {
       onUpdate: (taskId, { type, value }) => {
         const updatedField = { [type]: value };
         this.taskManager.editTask(taskId, updatedField);
-
+      },
+      onApply: () => {
         const newArray = this.taskManager.getTasks();
         const sortedTask = this.taskSorter.sortTasks(newArray, this.section);
-        // this.viewer.render(sortedTask, this.section);
+        console.log(sortedTask);
+        this.viewer.render(sortedTask, this.section);
       },
       openCalendarWidget: (task) => {
         console.log("open!");
@@ -46,6 +48,7 @@ class AppController {
 
         this.viewer.render(sortedArray, this.section);
       },
+      sectionName: this.section,
     });
     this.calendarWidget = new CalendarWidget({
       container: this.container,
@@ -55,7 +58,7 @@ class AppController {
     this.taskManager.addTask({
       taskName: "Купить хлеб",
       group: "Мое",
-      date: new Date(2026, 4, 29, 17, 40, 0),
+      date: new Date(2026, 4, 30, 17, 40, 0),
       time: "2",
       priority: "low",
     });
@@ -63,7 +66,7 @@ class AppController {
     this.taskManager.addTask({
       taskName: "Завершить приложение",
       group: "Работа",
-      date: new Date(2026, 4, 28, 17, 40, 0),
+      date: new Date(2026, 4, 30, 17, 40, 0),
       time: "2",
       priority: "hight",
     });
@@ -93,8 +96,13 @@ class AppController {
   }
 
   init() {
+    const newArray = this.taskManager.getTasks();
+    const sortedTask = this.taskSorter.sortTasks(newArray, this.section);
     this.navigation.render();
+    this.viewer.init(sortedTask);
+    this.taskEditor.init();
     this.taskManager.getTaskManager();
+    this.calendarWidget.init();
   }
 
   handleSectionChange(section) {

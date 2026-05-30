@@ -1,21 +1,13 @@
 import { createElement } from "../utils/helper";
 import {
-  parseISO,
   getYear,
   getMonth,
   getDate,
-  addYears,
   subMonths,
   addMonths,
-  getDay,
-  formatWithOptions,
-  startOfWeek,
-  startOfMonth,
   addDays,
+  startOfWeek,
   isValid,
-  setDate,
-  getDaysInMonth,
-  isThursday,
 } from "date-fns";
 import format from "date-fns/format";
 
@@ -25,18 +17,24 @@ export class CalendarWidget {
     this.container = container;
     this.input;
     this.inputName = ".edit-task__task-input.dueDate";
+
     this.task;
     this.newDate;
+    this.currentDate;
     this.day;
-    this.month;
-    this.monthName;
-    this.year;
+    this.month = getMonth(new Date());
+    this.monthName = format(new Date(), "MMM");
+    this.year = getYear(new Date());
     this.activeDay;
     this.isOpen = false;
     this.onOpen = onOpen;
-
-    this.calendar = null;
-
+    this.calendar = createElement("dialog", "calendar");
+    this.title = createElement("h3", "calendar__month", this.monthName);
+    this.yearDiv = createElement("h3", "calendar__year", this.year);
+    this.nav = createElement("div", "calendar__nav");
+    this.widgetPlace = container.querySelector(".edit-task__calendar-place");
+    this.weekPanel = createElement("div", "calendar__weekdays");
+    this.daysDiv = createElement("div", "calendar__days");
     this.button = [
       {
         tag: "button",
@@ -55,73 +53,71 @@ export class CalendarWidget {
 
   // INIT
 
-  openWidget(task) {
-    this.task = task;
-    if (this.isOpen) return;
-    console.log(this.isOpen);
+  init() {
     this.createWidget();
+    this.widgetPlace.append(this.calendar);
+  }
+  openWidget(task) {
+    const widgetPlace = this.container.querySelector(
+      ".edit-task__calendar-place",
+    );
+    widgetPlace.append(this.calendar);
+    this.task = task;
+    this.renderDays();
+    this.renderMonth();
+    this.renderYear();
+    this.calendar.show();
   }
 
   closeWidget() {
-    this.calendar.remove();
+    this.calendar.close();
     this.isOpen = false;
   }
-  createWeek() {
-    const weekPanel = createElement("div", "calendar__weekdays");
 
+  createWeek() {
     const baseMonday = new Date(1970, 0, 5, 12, 0, 0);
     for (let i = 0; i < 7; i++) {
       const weekday = addDays(baseMonday, i);
       const weekdayName = format(weekday, "EEEEEE", { locale: enUS });
       const span = createElement("span", "calendar__weekday", weekdayName);
-      weekPanel.append(span);
+      this.weekPanel.append(span);
     }
-    return weekPanel;
   }
 
-  createWidget(date) {
-    this.isOpen = true;
-
-    this.input = document.querySelector(`${this.inputName}`);
-
-    const widgetPlace = this.container.querySelector(
-      ".edit-task__calendar-place",
-    );
-
-    this.getCurrentDate();
-
-    this.calendar = createElement("div", "calendar");
-
-    const title = this.renderMonth();
-    const year = this.renderYear();
-
-    const nav = createElement("div", "calendar__nav");
-
+  createWidget() {
     this.button.forEach((buttonEl) => {
       const button = createElement(buttonEl.tag, buttonEl.cls, buttonEl.text);
       button.type = "button";
       button.addEventListener("click", () => this.toggleMonth(buttonEl.type));
-      nav.append(button);
+      this.nav.append(button);
     });
+    this.input = document.querySelector(`${this.inputName}`);
 
-    const weekPanel = this.createWeek();
-    const daysDiv = this.renderDays();
+    this.getCurrentDate();
 
-    this.calendar.append(title, nav, year, weekPanel, daysDiv);
-    widgetPlace.append(this.calendar);
+    this.createWeek();
+
+    this.calendar.append(
+      this.title,
+      this.nav,
+      this.yearDiv,
+      this.weekPanel,
+      this.daysDiv,
+    );
   }
 
   // RENDER
   renderMonth() {
-    return createElement("h3", "calendar__month", this.monthName);
+    this.title.innerText = this.monthName;
   }
   renderYear() {
-    return createElement("h3", "calendar__month", this.year);
+    this.yearDiv.innerText = this.year;
   }
   renderDays() {
+    if (!this.task) return;
     const daysGrid = this.getDays();
-    const daysDiv = createElement("div", "calendar__days");
 
+    this.daysDiv.innerHTML = "";
     daysGrid.forEach((grid) => {
       const span = createElement("span", "calendar__day", grid.day);
 
@@ -130,19 +126,19 @@ export class CalendarWidget {
       }
 
       if (
-        grid.day === this.today &&
-        getMonth(grid.dateObj) === getMonth(this.task.dueDate)
+        grid.day === getDate(this.task.dueDate) &&
+        getMonth(grid.dateObj) === getMonth(this.task.dueDate) &&
+        getYear(grid.dateObj) === getYear(this.task.dueDate)
       ) {
-        this.onDayClick(span);
+        this.selectTodayDay(span);
       }
       span.addEventListener("click", (e) => {
-        this.onDayClick(e.target);
+        this.onDayClick(span);
         this.setNewDate(grid.dateObj);
         this.renderDateInput(grid.dateObj);
       });
-      daysDiv.append(span);
+      this.daysDiv.append(span);
     });
-    return daysDiv;
   }
 
   renderDateInput(date) {
@@ -151,7 +147,7 @@ export class CalendarWidget {
     this.input.value = newDate;
     const event = new Event("change", { bubbles: true });
     this.input.dispatchEvent(event);
-    this.closeWidget();
+    setTimeout(() => this.closeWidget(), 300);
   }
 
   generateDaysDOM() {
@@ -168,7 +164,10 @@ export class CalendarWidget {
       this.year = getYear(date);
 
       this.monthName = format(date, "MMM", { locale: enUS });
-      this.createWidget();
+      this.currentDate = date;
+      this.renderMonth();
+      this.renderYear();
+      this.renderDays();
     } else {
       const date = addMonths(new Date(this.year, this.month), 1);
 
@@ -176,7 +175,10 @@ export class CalendarWidget {
       this.year = getYear(date);
 
       this.monthName = format(date, "MMM", { locale: enUS });
-      this.createWidget();
+      this.currentDate = date;
+      this.renderMonth();
+      this.renderYear();
+      this.renderDays();
     }
   }
 
@@ -184,6 +186,7 @@ export class CalendarWidget {
     this.newDate = dateObj;
     this.today = getDate(dateObj);
     this.month = getMonth(dateObj);
+    this.monthName = format(dateObj, "MMM", { locale: enUS });
     this.year = getYear(dateObj);
   }
   setActiveDay(day) {
@@ -225,7 +228,7 @@ export class CalendarWidget {
   }
 
   getCurrentDate() {
-    if (isValid(this.newDate)) return;
+    if (isValid(this.currentDate)) return;
     if (this.task?.dueDate) {
       this.month = getMonth(this.task.dueDate);
       this.year = getYear(this.task.dueDate);
@@ -242,28 +245,10 @@ export class CalendarWidget {
       });
       this.today = getDate(today);
     }
-    // if (this.task?.dueDate) {
-    // this.month = getMonth(this.task.dueDate);
-    //       this.year = getYear(this.task.dueDate);
-    //       this.monthName = format(this.task.dueDate, "MMM", {
-    //         locale: enUS,
-    //       });
-    //       this.today = getDate(this.task?.dueDate);
-    // } else {
-    //   const today = new Date();
-    //   this.month = getMonth(today);
-    //   this.year = getYear(today);
-    //   this.monthName = format(today, "MMM", {
-    //     locale: enUS,
-    //   });
-    //   this.today = getDate(today);
-    // }
   }
   //  ON EVENT
   onDayClick(target) {
-    this.changeActiveDayClass();
-    this.setActiveDay(target);
-    this.changeActiveDayClass();
+    target.classList.add("calendar__days--active");
   }
 
   onEditDate() {
@@ -275,5 +260,9 @@ export class CalendarWidget {
     if (target.tagName !== this.calendar) {
       this.closeWidget();
     }
+  }
+
+  selectTodayDay(span) {
+    span.classList.add("calendar__days--today");
   }
 }

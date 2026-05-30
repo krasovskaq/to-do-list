@@ -1,38 +1,36 @@
 import { createElement } from "../../utils/helper.js";
 import { constructFrom, format } from "date-fns";
 export class TaskListViewer {
-  constructor({ onEdit, onSort }) {
+  constructor({ onEdit, onSort, sectionName }) {
     this.container = document.querySelector(`.main`);
+    this.section = createElement("section", `section ${sectionName} `);
+    this.sectionTitle = createElement("h1", `${sectionName}__title title`);
+    this.sectionList = createElement("ul", `${sectionName}__list task-list`);
     this.listOfTask = [];
-    this.section = "";
+    this.sectionName = sectionName;
     this.onEditClick = onEdit;
     this.onSortClick = onSort;
   }
 
-  render(taskArray, sectionName) {
-    this.container.innerHTML = "";
+  init(taskArray) {
     this.listOfTask = taskArray;
-    this.section = sectionName;
-    if (this.listOfTask.length === 0) {
-      console.log("There is no any tasks here");
-    }
-
-    const sectionContainer = createElement(
-      "section",
-      `section ${this.section} `,
-    );
-    const sectionTitle = createElement(
-      "h1",
-      `${this.section}__title title`,
-      this.section.slice(0, 1).toUpperCase() + this.section.slice(1),
-    );
-    const sectionList = createElement("ul", `${this.section}__list task-list`);
-    this.container.append(sectionContainer);
-    sectionContainer.append(sectionTitle, sectionList);
-    this.createTaskCard(sectionList);
+    this.sectionTitle.innerText =
+      this.sectionName.slice(0, 1).toUpperCase() + this.sectionName.slice(1);
+    this.createTaskCard();
+    this.section.append(this.sectionTitle, this.sectionList);
+    this.container.append(this.section);
+  }
+  render(taskArray, sectionName) {
+    this.sectionTitle.innerHTML = "";
+    this.sectionList.innerHTML = "";
+    this.sectionName = sectionName;
+    this.listOfTask = taskArray;
+    this.sectionTitle.innerHTML =
+      this.sectionName.slice(0, 1).toUpperCase() + this.sectionName.slice(1);
+    this.createTaskCard();
   }
 
-  createTaskCard(taskList) {
+  createTaskCard() {
     this.listOfTask.forEach((task) => {
       const item = createElement("li", "task-list__item");
       const checkbox = createElement("input", `task-list__box`);
@@ -69,7 +67,7 @@ export class TaskListViewer {
       label.append(checkbox, taskTitle, editTask);
       item.append(label, dueTime);
 
-      taskList.append(item);
+      this.sectionList.append(item);
     });
   }
 
