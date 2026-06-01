@@ -1,5 +1,13 @@
+import { fi } from "date-fns/locale";
 import { createElement } from "../utils/helper.js";
-import { constructFrom, format, isValid, parseISO, formatISO } from "date-fns";
+import {
+  constructFrom,
+  format,
+  isValid,
+  parseISO,
+  formatISO,
+  parse,
+} from "date-fns";
 export class TaskCreator {
   constructor({
     type = "task",
@@ -13,8 +21,9 @@ export class TaskCreator {
     this.type = type;
     this.taskName = taskName;
     this.group = group;
-    this.dueDate = date ? this.getLocalISOString(date) : null;
-    this.dueTime = time;
+    this.date = date ? this.getLocalISOString(date) : null;
+    this.dueDate = date ? this.getDateSting(date) : null;
+    this.dueTime = date ? this.getTimeSting(date) : null;
     this.priority = priority;
     this.completed = false;
     this.projectID = null;
@@ -25,6 +34,18 @@ export class TaskCreator {
 
   createTask() {
     const task = {};
+  }
+
+  getTimeSting(dateObj) {
+    if (!dateObj) return null;
+    const date = format(dateObj, "HH:mm");
+    return date;
+  }
+
+  getDateSting(dateObj) {
+    if (!dateObj) return null;
+    const date = format(dateObj, "yyyy-MM-dd");
+    return date;
   }
   getLocalISOString(dateObj) {
     if (!dateObj) return null;
@@ -53,10 +74,26 @@ export class TaskManager {
     this.getTaskManager();
   }
 
+  updateDate(task) {
+    const time = task.dueTime || "00:00";
+    const date = task.dueDate;
+    console.log(date);
+    if (!date) return;
+    const string = `${date} ${time}`;
+    const parseDate = parse(string, "yyyy-MM-dd H:m", new Date());
+    const isoString = formatISO(parseDate, "yyyy-MM-dd'T'HH:mm:ss");
+    task.date = isoString.split("+")[0];
+    console.log(task.date);
+  }
   editTask(id, field) {
+    console.log(id);
     const task = this.tasks.find((task) => task.id === id);
     if (task) {
       Object.assign(task, field);
+      console.log("dueTime" in field);
+      if ("dueDate" in field || "dueTime" in field) {
+        this.updateDate(task);
+      }
       this.saveToLocalStorage();
       console.log(task);
     }

@@ -4,11 +4,14 @@ import { TaskSorter } from "./modules/core/TaskSorter.js";
 import { TaskListViewer } from "./modules/components/tasks/TaskListViewer.js";
 import { EditTask } from "./modules/components/tasks/EditTask.js";
 import { CalendarWidget } from "./modules/widgets/CalendarWidget.js";
+import { TimeWidget } from "./modules/widgets/TimeWidget.js";
 import "./styles/layout.css";
 import "./styles/nav.css";
 import "./styles/tasks.css";
 import "./styles/form-edit.css";
 import "./styles/calendar.css";
+import "./styles/time-widget.css";
+
 class AppController {
   constructor() {
     this.container = document.querySelector(`.main`);
@@ -31,9 +34,18 @@ class AppController {
         console.log(sortedTask);
         this.viewer.render(sortedTask, this.section);
       },
-      openCalendarWidget: (task) => {
+      openWidget: (widget, task) => {
         console.log("open!");
-        this.calendarWidget.openWidget(task);
+        if (widget === "calendar-widget") this.calendarWidget.openWidget(task);
+        if (widget === "time-widget") this.timeWidget.openWidget(task);
+      },
+      closeWidget: (widget) => {
+        if (!widget) {
+          this.calendarWidget.closeWidget();
+          this.timeWidget.closeWidget();
+        }
+        if (widget === "calendar-widget") this.calendarWidget.closeWidget();
+        if (widget === "time-widget") this.timeWidget.closeWidget();
       },
     });
     this.viewer = new TaskListViewer({
@@ -55,10 +67,14 @@ class AppController {
       onOpen: () => this.calendarWidget.openWidget(),
     });
 
+    this.timeWidget = new TimeWidget({
+      container: this.container,
+    });
+
     this.taskManager.addTask({
       taskName: "Купить хлеб",
       group: "Мое",
-      date: new Date(2026, 4, 30, 17, 40, 0),
+      date: new Date(2026, 5, 1, 17, 40, 0),
       time: "2",
       priority: "low",
     });
@@ -66,7 +82,7 @@ class AppController {
     this.taskManager.addTask({
       taskName: "Завершить приложение",
       group: "Работа",
-      date: new Date(2026, 4, 30, 17, 40, 0),
+      date: new Date(2026, 5, 1, 17, 40, 0),
       time: "2",
       priority: "hight",
     });
@@ -103,6 +119,7 @@ class AppController {
     this.taskEditor.init();
     this.taskManager.getTaskManager();
     this.calendarWidget.init();
+    this.timeWidget.init();
   }
 
   handleSectionChange(section) {

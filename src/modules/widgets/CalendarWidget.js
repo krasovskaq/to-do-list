@@ -17,7 +17,7 @@ export class CalendarWidget {
     this.container = container;
     this.input;
     this.inputName = ".edit-task__task-input.dueDate";
-
+    this.widgetPlace;
     this.task;
     this.newDate;
     this.currentDate;
@@ -32,7 +32,7 @@ export class CalendarWidget {
     this.title = createElement("h3", "calendar__month", this.monthName);
     this.yearDiv = createElement("h3", "calendar__year", this.year);
     this.nav = createElement("div", "calendar__nav");
-    this.widgetPlace = container.querySelector(".edit-task__calendar-place");
+
     this.weekPanel = createElement("div", "calendar__weekdays");
     this.daysDiv = createElement("div", "calendar__days");
     this.button = [
@@ -55,13 +55,14 @@ export class CalendarWidget {
 
   init() {
     this.createWidget();
-    this.widgetPlace.append(this.calendar);
+    this.widgetPlace = document.querySelector(".edit-task__form");
+    if (this.widgetPlace) this.widgetPlace.append(this.calendar);
   }
   openWidget(task) {
     const widgetPlace = this.container.querySelector(
       ".edit-task__calendar-place",
     );
-    widgetPlace.append(this.calendar);
+    this.widgetPlace.append(this.calendar);
     this.task = task;
     this.renderDays();
     this.renderMonth();
@@ -71,7 +72,6 @@ export class CalendarWidget {
 
   closeWidget() {
     this.calendar.close();
-    this.isOpen = false;
   }
 
   createWeek() {
@@ -143,10 +143,9 @@ export class CalendarWidget {
 
   renderDateInput(date) {
     const newDate = format(date, "y-MM-dd");
-    console.log(this.input);
+
     this.input.value = newDate;
-    const event = new Event("change", { bubbles: true });
-    this.input.dispatchEvent(event);
+
     setTimeout(() => this.closeWidget(), 300);
   }
 
@@ -200,9 +199,6 @@ export class CalendarWidget {
   getDays() {
     const firstDayOfMonth = new Date(this.year, this.month, 1, 0, 0, 0);
     const nativeDay = firstDayOfMonth.getDay();
-    console.log(nativeDay);
-    console.log(this.year, this.month);
-    console.log(firstDayOfMonth);
 
     const startDate = startOfWeek(firstDayOfMonth, { weekStartsOn: 1 });
 
@@ -223,7 +219,7 @@ export class CalendarWidget {
         type: type,
       });
     }
-    console.log(gridCells);
+
     return gridCells;
   }
 
