@@ -34,6 +34,7 @@
 }
 
 .edit-task__task-input {
+    width: 100%;
     padding: 1rem;
 }
 
@@ -55,6 +56,22 @@
 .taskName:active {
     outline: none;
     border: none;
+}
+
+.edit-task__task-div {
+    display: flex;
+    position: relative;
+}
+
+.edit-task__remove-button {
+    position: absolute;
+    align-self: center;
+    width: 30px;
+    height: 30px;
+    left: 95%;
+    border: none;
+    background-color: var(--bg-main);
+
 }
 
 .edit-task__calendar-place {

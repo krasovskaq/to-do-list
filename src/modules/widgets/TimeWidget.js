@@ -25,6 +25,12 @@ export class TimeWidget {
     this.minInput.addEventListener("input", (e) =>
       this.blockCharacters(e, "min"),
     );
+
+    this.hourInput.addEventListener("change", (e) => {
+      this.changeTimeInput();
+    });
+
+    this.minInput.addEventListener("change", (e) => this.changeTimeInput());
     this.timeContainer.append(this.hourInput, this.colon, this.minInput);
     this.timeWidget.append(this.timeContainer);
 
@@ -34,38 +40,34 @@ export class TimeWidget {
 
   openWidget(task) {
     this.task = task;
-    console.log(this.task.date);
+
+    const time = this.time
+      ? this.time
+      : this.task.dueTime || format(new Date(), "H:mm");
+
+    console.log(this.time);
+    this.setCurrentTime(time);
     this.putTimeInWidget();
     this.timeWidget.show();
   }
 
   closeWidget() {
+    this.setCurrentTime(null);
+    if (this.timeWidget.open) {
+      this.changeTimeInput();
+    }
+
     this.timeWidget.close();
   }
 
   putTimeInWidget() {
-    this.getCurrentTime();
-    console.log(this.time);
-
     this.hourInput.value = this.time.slice(0, -3);
     this.minInput.value = this.time.slice(3, 5);
   }
 
   setCurrentTime(time) {
     this.time = time;
-  }
-
-  getCurrentTime() {
-    if (this.time) {
-      return this.time;
-    }
-    if (this.task && this.task.dueTime) {
-      const newTime = this.task.dueTime;
-      this.setCurrentTime(newTime);
-    } else {
-      const newTime = format(new Date(), "HH:mm");
-      this.setCurrentTime(newTime);
-    }
+    console.log(this.time);
   }
 
   blockCharacters(e, type) {

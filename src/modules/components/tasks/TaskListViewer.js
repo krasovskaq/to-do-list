@@ -1,5 +1,7 @@
+import { enUS } from "date-fns/locale";
 import { createElement } from "../../utils/helper.js";
 import { constructFrom, format } from "date-fns";
+
 export class TaskListViewer {
   constructor({ onEdit, onSort, sectionName }) {
     this.container = document.querySelector(`.main`);
@@ -51,8 +53,20 @@ export class TaskListViewer {
         task.taskName,
       );
 
+      let upTo;
+
+      if (task.dueDate && task.dueTime) {
+        upTo = format(task.date, "do 'de' MMMM yyyy, HH:mm", { locale: enUS });
+      } else if (task.dueTime) {
+        upTo = format(task.dueTime, "do 'de' HH:mm ", { locale: enUS });
+      } else if (task.dueDate) {
+        upTo = format(task.dueDate, "do 'de' MMMM yyyy", { locale: enUS });
+      } else {
+        upTo = "";
+      }
+
       const dueTime = task.dueTime
-        ? createElement("span", "task-list__task-time", `up to ${task.dueTime}`)
+        ? createElement("span", "task-list__task-time", ` ${upTo}`)
         : "";
 
       const editTask = createElement("button", "task-list__edit-button", `:`);

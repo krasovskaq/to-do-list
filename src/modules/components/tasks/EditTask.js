@@ -25,6 +25,7 @@ export class EditTask {
         text: () => "X",
       },
     ];
+
     this.formList = [
       {
         element: "input",
@@ -37,14 +38,15 @@ export class EditTask {
         element: "input",
         type: "dueDate",
         cls: `edit-task__task-input dueDate`,
-        text: () => format(this.task.dueDate, "yyyy-MM-dd"),
+        text: () =>
+          this.task.dueDate ? format(this.task.dueDate, "yyyy-MM-dd") : "",
       },
 
       {
         element: "input",
         type: "dueTime",
         cls: `edit-task__task-input dueTime`,
-        text: () => this.task.dueTime,
+        text: () => (this.task.dueTime ? this.task.dueTime : ""),
       },
 
       {
@@ -53,22 +55,18 @@ export class EditTask {
         cls: `edit-task__task-desc description`,
         text: () => this.task.description,
       },
-      {
-        element: "button",
-        type: "apply",
-        cls: `edit-task__button apply`,
-        text: () => "Apply",
-      },
     ];
     this.dialog.addEventListener("click", (e) => {
       const isCalendarClick =
         e.target.closest(".edit-task__task-input.dueDate") ||
         e.target.closest(".calendar");
 
+      const isClearClick = e.target.closest(".edit-task__remove-button");
       const isTimeClick =
         e.target.closest(".edit-task__task-input.dueTime") ||
         e.target.closest(".time-widget");
 
+      if (isClearClick) return;
       if (isCalendarClick) {
         this.openWidget("calendar-widget", this.task);
         this.closeWidget("time-widget");
@@ -99,24 +97,20 @@ export class EditTask {
 
   putTaskInForm() {
     this.formHeader.forEach((elem) => {
-      const arrayOfClass = elem.cls.split(" ");
-      const element =
-        arrayOfClass.length > 1
-          ? document.querySelector(`.${arrayOfClass[0]}.${arrayOfClass[1]}`)
-          : document.querySelector(`.${arrayOfClass[0]}`);
+      const arrayOfClass = elem.cls;
+      const element = document.querySelector(`.${arrayOfClass}`);
       element.innerText = "";
       element.innerText = elem.text();
     });
 
     this.formList.forEach((elem) => {
-      const arrayOfClass = elem.cls.split(" ");
-      const element =
-        arrayOfClass.length > 1
-          ? document.querySelector(`.${arrayOfClass[0]}.${arrayOfClass[1]}`)
-          : document.querySelector(`.${arrayOfClass[0]}`);
+      const classOfEl = elem.cls.split(" ").join(".");
+
+      const element = document.querySelector(`.${classOfEl}`);
 
       if (elem.element !== "input") {
         element.innerText = elem.text ? elem.text() : "";
+        const button = createElement("button", "remove_button", "x");
       } else {
         element.value = elem.text ? elem.text() : "";
       }
@@ -131,6 +125,8 @@ export class EditTask {
         elem.type = "button";
 
         elem.addEventListener("click", () => {
+          this.sendNewTask();
+          this.onApply();
           setTimeout(() => this.hideModal(), 100);
         });
       }
@@ -139,10 +135,22 @@ export class EditTask {
     this.form.append(this.headerContainer);
 
     this.formList.forEach((item) => {
+      const container = createElement("div", "edit-task__task-div");
       const elem = createElement(item.element, item.cls, "None");
       console.log(item.text);
       if (item.element === "input" && item.type !== "taskName") {
         elem.readOnly = true;
+        const removeButton = createElement(
+          "button",
+          "edit-task__remove-button remove-button",
+          "x",
+        );
+        removeButton.type = "button";
+        removeButton.dataset.input = item.type;
+        removeButton.addEventListener("click", (e) => {
+          this.clearInput(e);
+        });
+        container.append(removeButton);
       }
 
       if (item.element === "input") {
@@ -154,19 +162,17 @@ export class EditTask {
       if (item.cls.includes("dueTime")) {
         elem.dataset.widget = "time-widget";
       }
-
-      if (item.element === "button" && item.type === "apply") {
-        elem.type = "button";
-        elem.addEventListener("click", () => {
-          this.sendNewTask();
-          setTimeout(() => this.hideModal(), 100);
-          this.onApply();
-        });
-      }
-      this.form.append(elem);
+      container.append(elem);
+      this.form.append(container);
     });
   }
 
+  clearInput(e) {
+    const target = e.target;
+    const item = document.querySelector(`.${target.dataset.input}`);
+    item.value = "";
+    console.log(target.dataset.type);
+  }
   sendNewTask() {
     const inputs = document.querySelectorAll(".edit-task__task-input");
     console.log(inputs);

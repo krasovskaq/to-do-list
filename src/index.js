@@ -45,7 +45,9 @@ class AppController {
           this.timeWidget.closeWidget();
         }
         if (widget === "calendar-widget") this.calendarWidget.closeWidget();
-        if (widget === "time-widget") this.timeWidget.closeWidget();
+        if (widget === "time-widget") {
+          this.timeWidget.closeWidget();
+        }
       },
     });
     this.viewer = new TaskListViewer({
