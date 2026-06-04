@@ -15,9 +15,9 @@ export class TaskCreator {
     group,
     date = null,
     time = "",
-    priority = low,
+    priority = "mid",
   } = {}) {
-    this.id = "id-" + Math.round(Math.random() * (1000 - 1 + 1) + 1);
+    this.id = "id-" + crypto.randomUUID();
     this.type = type;
     this.taskName = taskName;
     this.group = group;
@@ -59,7 +59,7 @@ export class TaskManager {
     this.tasks = [];
   }
 
-  addTask(type = "task", taskName, group, date = "", time = "", priority) {
+  addTask(type, taskName, group, date, time, priority) {
     const newTask = new TaskCreator(
       type,
       taskName,

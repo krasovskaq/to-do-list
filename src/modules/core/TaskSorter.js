@@ -29,12 +29,8 @@ export class TaskSorter {
         break;
       }
       case "upcoming": {
-        const today = new Date();
+        const today = format(new Date(), "yyyy-MM-dd");
 
-        const nextDay = format(
-          today.setDate(today.getDate() + 1),
-          "yyyy-MM-dd",
-        );
         this.array = this.array.filter((task) => {
           if (!task.dueDate) return false;
           const dataObj = parseISO(task.dueDate);
@@ -45,7 +41,7 @@ export class TaskSorter {
 
           const taskDate = format(dataObj, "yyyy-MM-dd");
 
-          return taskDate == nextDay && !task.completed;
+          return taskDate > today && !task.completed;
         });
 
         this.array.sort((a, b) => a.order - b.order);
@@ -60,7 +56,7 @@ export class TaskSorter {
           "yyyy-MM-dd",
         );
         this.array = this.array.filter(
-          (task) => !task.dueTime && !task.completed,
+          (task) => !task.dueTime && !task.completed && task.priority !== "low",
         );
 
         this.array.sort((a, b) => b.order - b.order);
@@ -69,7 +65,7 @@ export class TaskSorter {
       }
       case "someday": {
         this.array = this.array.filter(
-          (task) => !task.dueDate && !task.completed,
+          (task) => !task.dueDate && !task.completed && task.priority === "low",
         );
 
         this.array.sort((a, b) => b.order - b.order);

@@ -37,6 +37,7 @@ export class TaskListViewer {
       const item = createElement("li", "task-list__item");
       const checkbox = createElement("input", `task-list__box`);
       const label = createElement("label", "task-list__label");
+
       if (task.completed) {
         item.classList.toggle("task-list__item--checked");
       }
@@ -56,18 +57,24 @@ export class TaskListViewer {
       let upTo;
 
       if (task.dueDate && task.dueTime) {
-        upTo = format(task.date, "do 'de' MMMM yyyy, HH:mm", { locale: enUS });
+        upTo = format(task.date, "'do up to' d MMM yyyy, HH:mm", {
+          locale: enUS,
+        });
       } else if (task.dueTime) {
-        upTo = format(task.dueTime, "do 'de' HH:mm ", { locale: enUS });
+        upTo = isValid(task.dueTime)
+          ? format(task.dueTime, "'do up to' HH:mm ", { locale: enUS })
+          : task.dueTime;
+        // upTo = format(task.dueTime, "'do up to' HH:mm ", { locale: enUS })
       } else if (task.dueDate) {
-        upTo = format(task.dueDate, "do 'de' MMMM yyyy", { locale: enUS });
+        upTo = format(task.dueDate, "'do up to' MMM yyyy", { locale: enUS });
       } else {
         upTo = "";
       }
 
-      const dueTime = task.dueTime
-        ? createElement("span", "task-list__task-time", ` ${upTo}`)
-        : "";
+      const dueTime =
+        task.dueTime || task.dueDate
+          ? createElement("span", "task-list__task-time", ` ${upTo}`)
+          : "";
 
       const editTask = createElement("button", "task-list__edit-button", `:`);
       editTask.type = "button";

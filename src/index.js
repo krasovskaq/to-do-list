@@ -76,15 +76,14 @@ class AppController {
     this.taskManager.addTask({
       taskName: "Купить хлеб",
       group: "Мое",
-      date: new Date(2026, 5, 1, 17, 40, 0),
+      date: new Date(2026, 5, 4, 17, 40, 0),
       time: "2",
-      priority: "low",
     });
 
     this.taskManager.addTask({
       taskName: "Завершить приложение",
       group: "Работа",
-      date: new Date(2026, 5, 1, 17, 40, 0),
+      date: new Date(2026, 5, 3, 17, 40, 0),
       time: "2",
       priority: "hight",
     });
@@ -100,15 +99,15 @@ class AppController {
     this.taskManager.addTask({
       taskName: "Сделать презентацию по экологии",
       group: "Мое",
-      date: new Date(2026, 4, 23, 17, 40),
-      time: "",
+      date: new Date(2026, 5, 10, 17, 40),
+      time: "17:40",
       priority: "mid",
     });
 
     this.taskManager.addTask({
       taskName: "Позаниматься йогой 30 минут",
       group: "Мое",
-
+      time: "14:00",
       priority: "mid",
     });
   }

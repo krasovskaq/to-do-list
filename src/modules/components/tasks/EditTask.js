@@ -56,6 +56,13 @@ export class EditTask {
         text: () => this.task.description,
       },
     ];
+
+    this.priority = [
+      { value: "low", text: "Low" },
+      { value: "mid", text: "Mid" },
+      { value: "high", text: "High" },
+    ];
+
     this.dialog.addEventListener("click", (e) => {
       const isCalendarClick =
         e.target.closest(".edit-task__task-input.dueDate") ||
@@ -114,6 +121,13 @@ export class EditTask {
       } else {
         element.value = elem.text ? elem.text() : "";
       }
+
+      const flags = document.querySelectorAll(".priority-flags__input");
+      flags.forEach((flag) => {
+        if (this.task.priority === flag.value) {
+          flag.checked = true;
+        }
+      });
     });
   }
 
@@ -135,9 +149,11 @@ export class EditTask {
     this.form.append(this.headerContainer);
 
     this.formList.forEach((item) => {
+      const defaultText = item.type === "priority" ? "" : "None";
       const container = createElement("div", "edit-task__task-div");
-      const elem = createElement(item.element, item.cls, "None");
+      const elem = createElement(item.element, item.cls, defaultText);
       console.log(item.text);
+
       if (item.element === "input" && item.type !== "taskName") {
         elem.readOnly = true;
         const removeButton = createElement(
@@ -153,17 +169,49 @@ export class EditTask {
         container.append(removeButton);
       }
 
-      if (item.element === "input") {
-        elem.dataset.type = item.type;
-      }
       if (item.cls.includes("dueDate")) {
         elem.dataset.widget = "calendar-widget";
       }
       if (item.cls.includes("dueTime")) {
         elem.dataset.widget = "time-widget";
       }
-      container.append(elem);
-      this.form.append(container);
+
+      if (item.type === "description") {
+        const flags = createElement(
+          "div",
+          `edit-task__priority-flags priority-flags`,
+        );
+        const flagsContainer = createElement("div", `priority-flags__wrapper`);
+        const title = createElement("h3", "priority-flags__title", "Priority");
+        flags.append(title);
+        for (let i = 0; i < 3; i++) {
+          const label = createElement("label", "priority-flags__label");
+          const input = createElement(
+            "input",
+            "priority-flags__input",
+            this.priority[i].value,
+          );
+          const span = createElement(
+            "span",
+            "priority-flags__priority",
+            this.priority[i].text,
+          );
+          input.dataset.type = "priority";
+          input.type = "radio";
+          input.name = "task-priority";
+          label.append(input, span);
+          flagsContainer.append(label);
+        }
+        flags.append(flagsContainer);
+        this.form.append(flags);
+      }
+      if (item.element === "input") {
+        elem.dataset.type = item.type;
+        container.append(elem);
+        this.form.append(container);
+      } else {
+        this.form.append(elem);
+      }
     });
   }
 
@@ -175,6 +223,7 @@ export class EditTask {
   }
   sendNewTask() {
     const inputs = document.querySelectorAll(".edit-task__task-input");
+    const flags = document.querySelectorAll(".priority-flags__input");
     console.log(inputs);
     inputs.forEach((input) => {
       const type = input.dataset.type;
@@ -189,6 +238,13 @@ export class EditTask {
         id: this.task.id,
         type: value,
       };
+    });
+    flags.forEach((flag) => {
+      if (flag.checked) {
+        const type = flag.dataset.type;
+        const value = flag.value;
+        this.onUpdate(this.task.id, { type, value });
+      }
     });
   }
 }
