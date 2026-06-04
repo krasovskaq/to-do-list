@@ -3,8 +3,9 @@ import { createElement } from "../../utils/helper.js";
 import { constructFrom, format } from "date-fns";
 
 export class TaskListViewer {
-  constructor({ onEdit, onSort, sectionName }) {
+  constructor({ onEdit, onSort, sectionName, onSearch }) {
     this.container = document.querySelector(`.main`);
+    this.input = createElement("input", `${sectionName}__search search`);
     this.section = createElement("section", `section ${sectionName} `);
     this.sectionTitle = createElement("h1", `${sectionName}__title title`);
     this.sectionList = createElement("ul", `${sectionName}__list task-list`);
@@ -12,6 +13,7 @@ export class TaskListViewer {
     this.sectionName = sectionName;
     this.onEditClick = onEdit;
     this.onSortClick = onSort;
+    this.onSearch = onSearch;
   }
 
   init(taskArray) {
@@ -19,17 +21,33 @@ export class TaskListViewer {
     this.sectionTitle.innerText =
       this.sectionName.slice(0, 1).toUpperCase() + this.sectionName.slice(1);
     this.createTaskCard();
-    this.section.append(this.sectionTitle, this.sectionList);
+    this.section.append(this.sectionTitle, this.input, this.sectionList);
     this.container.append(this.section);
+
+    this.input.addEventListener("input", (e) => this.onSearch(e.target.value));
   }
+
   render(taskArray, sectionName) {
     this.sectionTitle.innerHTML = "";
     this.sectionList.innerHTML = "";
     this.sectionName = sectionName;
     this.listOfTask = taskArray;
+    console.log(this.listOfTask);
     this.sectionTitle.innerHTML =
       this.sectionName.slice(0, 1).toUpperCase() + this.sectionName.slice(1);
-    this.createTaskCard();
+
+    if (sectionName === "search") {
+      this.input.classList.remove("search--hidden");
+      if (sectionName === "search" && this.input.value.length === 0) {
+        return;
+      } else if (sectionName === "search" && this.input.value.length > 0) {
+        this.createTaskCard();
+      }
+    } else {
+      this.input.value = "";
+      this.input.classList.add("search--hidden");
+      this.createTaskCard();
+    }
   }
 
   createTaskCard() {

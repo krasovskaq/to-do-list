@@ -4,6 +4,19 @@ export class TaskSorter {
     this.section = "";
     this.array = [];
   }
+
+  searchTasks(query, taskArray) {
+    this.array = [...taskArray];
+    console.log(this.array);
+    this.array = this.array.filter((task) => {
+      const queryLower = query.toLowerCase();
+      const taskName = task.taskName.toLowerCase();
+      console.log(query);
+      return taskName.includes(queryLower);
+    });
+    console.log(this.array);
+    return this.array;
+  }
   sortTasks(taskArray, section) {
     this.array = [...taskArray];
     this.section = section;

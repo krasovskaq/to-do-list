@@ -59,7 +59,13 @@ class AppController {
           this.viewer.listOfTask,
           this.section,
         );
-
+        this.viewer.render(sortedArray, this.section);
+      },
+      onSearch: (query) => {
+        const sortedArray = this.taskSorter.searchTasks(
+          query,
+          this.taskManager.getTasks(),
+        );
         this.viewer.render(sortedArray, this.section);
       },
       sectionName: this.section,
