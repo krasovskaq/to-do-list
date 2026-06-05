@@ -114,9 +114,8 @@ export class CalendarWidget {
     this.yearDiv.innerText = this.year;
   }
   renderDays() {
-    if (!this.task) return;
     const daysGrid = this.getDays();
-
+    const currentDate = this.currentDate;
     this.daysDiv.innerHTML = "";
     daysGrid.forEach((grid) => {
       const span = createElement("span", "calendar__day", grid.day);
@@ -126,7 +125,7 @@ export class CalendarWidget {
       }
 
       if (
-        grid.day === getDate(this.task.dueDate) &&
+        grid.day === getDate(this.task?.dueDate) &&
         getMonth(grid.dateObj) === getMonth(this.task.dueDate) &&
         getYear(grid.dateObj) === getYear(this.task.dueDate)
       ) {

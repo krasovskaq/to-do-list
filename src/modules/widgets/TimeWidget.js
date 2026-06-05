@@ -1,6 +1,6 @@
 import { th } from "date-fns/locale";
 import { createElement } from "../utils/helper";
-import { format, isValid } from "date-fns";
+import { format, isValid, max } from "date-fns";
 export class TimeWidget {
   constructor({ container }) {
     this.container = container;
@@ -19,13 +19,20 @@ export class TimeWidget {
     this.hourInput.maxLength = "2";
     this.minInput.maxLength = "2";
 
+    this.hourInput.inputMode = "numeric";
+    this.hourInput.inputMode = "numeric";
     this.hourInput.addEventListener("input", (e) => {
-      this.blockCharacters(e, "hour");
+      this.blockCharacters(e, "hour", 23);
+    });
+    this.hourInput.addEventListener("blur", (e) => {
+      this.padTimeBlur(e);
     });
     this.minInput.addEventListener("input", (e) =>
-      this.blockCharacters(e, "min"),
+      this.blockCharacters(e, "min", 59),
     );
-
+    this.minInput.addEventListener("blur", (e) => {
+      this.padTimeBlur(e);
+    });
     this.hourInput.addEventListener("change", (e) => {
       this.changeTimeInput();
     });
@@ -39,25 +46,24 @@ export class TimeWidget {
   }
 
   openWidget(task) {
-    this.task = task;
+    if (task) {
+      this.task = task;
+    }
+    const time = this.task?.dueTime || format(new Date(), "HH:mm");
 
-    const time = this.time
-      ? this.time
-      : this.task.dueTime || format(new Date(), "H:mm");
-
-    console.log(this.time);
     this.setCurrentTime(time);
     this.putTimeInWidget();
+    this.changeTimeInput();
+
     this.timeWidget.show();
+    this.hourInput.focus();
   }
 
   closeWidget() {
-    this.setCurrentTime(null);
-    if (this.timeWidget.open) {
-      this.changeTimeInput();
-    }
-
+    console.log(this.hourInput.value);
+    console.log(this.minInput.value);
     this.timeWidget.close();
+    this.task = null;
   }
 
   putTimeInWidget() {
@@ -70,25 +76,27 @@ export class TimeWidget {
     console.log(this.time);
   }
 
-  blockCharacters(e, type) {
+  blockCharacters(e, type, maxVal) {
     let value = e.target.value.replace(/[^\d:]/g, "");
 
-    if (type === "hour") {
-      if (value > 23) {
-        value = value.slice(0, -1);
-      }
-    } else if (type === "min") {
-      if (value > 59) {
-        value = value.slice(0, -1);
-      }
-    } else {
-      value = value.slice(0, -1);
+    if (value > maxVal) {
+      e.target.value = maxVal;
     }
-    e.target.value = value;
+
+    if (type === "hour" && value.length === 2) {
+      this.hourInput.blur();
+      this.minInput.focus();
+    }
 
     this.changeTimeInput();
   }
 
+  padTimeBlur(e) {
+    const value = e.target.value.trim();
+    if (value !== "") {
+      e.target.value = value.padStart(2, "0");
+    }
+  }
   changeTimeInput() {
     const inputTime = document.querySelector(".edit-task__task-input.dueTime");
     inputTime.value = `${this.hourInput.value}:${this.minInput.value}`;

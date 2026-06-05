@@ -24,6 +24,10 @@
     justify-content: space-between;
 }
 
+.edit-task__button-close {
+    padding: .5rem;
+}
+
 .edit-task__group-selector {
     font-size: 1rem;
 }

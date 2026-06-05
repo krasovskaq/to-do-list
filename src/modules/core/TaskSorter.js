@@ -69,7 +69,7 @@ export class TaskSorter {
           "yyyy-MM-dd",
         );
         this.array = this.array.filter(
-          (task) => !task.dueTime && !task.completed && task.priority !== "low",
+          (task) => !task.dueTime && !task.completed,
         );
 
         this.array.sort((a, b) => b.order - b.order);
@@ -78,7 +78,9 @@ export class TaskSorter {
       }
       case "someday": {
         this.array = this.array.filter(
-          (task) => !task.dueDate && !task.completed && task.priority === "low",
+          (task) =>
+            ((!task.dueDate || !task.dueTime) && !task.completed) ||
+            task.priority === "low",
         );
 
         this.array.sort((a, b) => b.order - b.order);

@@ -24,9 +24,13 @@ class AppController {
     this.taskEditor = new EditTask({
       container: this.container,
 
-      onUpdate: (taskId, { type, value }) => {
-        const updatedField = { [type]: value };
-        this.taskManager.editTask(taskId, updatedField);
+      onSaveNewTask: (taskData) => {
+        this.taskManager.addTaskUser(taskData);
+      },
+      onUpdate: (taskId, taskData) => {
+        // const updatedField = { [type]: value };
+        // this.taskManager.editTask(taskId, updatedField);
+        this.taskManager.updateTask(taskId, taskData);
       },
       onApply: () => {
         const newArray = this.taskManager.getTasks();

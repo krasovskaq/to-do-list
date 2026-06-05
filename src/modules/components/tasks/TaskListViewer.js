@@ -1,6 +1,6 @@
 import { enUS } from "date-fns/locale";
 import { createElement } from "../../utils/helper.js";
-import { constructFrom, format } from "date-fns";
+import { constructFrom, format, isValid } from "date-fns";
 
 export class TaskListViewer {
   constructor({ onEdit, onSort, sectionName, onSearch }) {
@@ -9,6 +9,7 @@ export class TaskListViewer {
     this.section = createElement("section", `section ${sectionName} `);
     this.sectionTitle = createElement("h1", `${sectionName}__title title`);
     this.sectionList = createElement("ul", `${sectionName}__list task-list`);
+    this.addTaskButton = createElement("button", "create-task-button", "+");
     this.listOfTask = [];
     this.sectionName = sectionName;
     this.onEditClick = onEdit;
@@ -20,8 +21,14 @@ export class TaskListViewer {
     this.listOfTask = taskArray;
     this.sectionTitle.innerText =
       this.sectionName.slice(0, 1).toUpperCase() + this.sectionName.slice(1);
+    this.addTaskButton.addEventListener("click", () => this.onEditClick());
     this.createTaskCard();
-    this.section.append(this.sectionTitle, this.input, this.sectionList);
+    this.section.append(
+      this.sectionTitle,
+      this.input,
+      this.sectionList,
+      this.addTaskButton,
+    );
     this.container.append(this.section);
 
     this.input.addEventListener("input", (e) => this.onSearch(e.target.value));
@@ -79,14 +86,9 @@ export class TaskListViewer {
           locale: enUS,
         });
       } else if (task.dueTime) {
-        upTo = isValid(task.dueTime)
-          ? format(task.dueTime, "'do up to' HH:mm ", { locale: enUS })
-          : task.dueTime;
-        // upTo = format(task.dueTime, "'do up to' HH:mm ", { locale: enUS })
+        upTo = "do up to " + task.dueTime;
       } else if (task.dueDate) {
-        upTo = format(task.dueDate, "'do up to' MMM yyyy", { locale: enUS });
-      } else {
-        upTo = "";
+        upTo = format(task.date, "'do up to' d MMM yyyy", { locale: enUS });
       }
 
       const dueTime =

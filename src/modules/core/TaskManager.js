@@ -32,8 +32,36 @@ export class TaskCreator {
     this.order = Date.now();
   }
 
-  createTask() {
-    const task = {};
+  createTask(taskData) {
+    // const task = {};
+    return {
+      id: "id-" + crypto.randomUUID(),
+      type: "task",
+      taskName: taskData.taskName,
+      group: taskData.group,
+      date: this.makeDateString(taskData.dueDate, taskData.dueTime),
+      dueDate: taskData.dueDate,
+      dueTime: taskData.dueTime,
+      priority: taskData.priority,
+      completed: false,
+      projectID: null,
+      sectionID: null,
+      description: "",
+      order: Date.now(),
+    };
+  }
+
+  makeDateString(date, time) {
+    let string;
+    if (!date) {
+      return null;
+    }
+    if (!time) {
+      return (string = date);
+    } else {
+      string = date + "T" + time;
+    }
+    return string;
   }
 
   getTimeSting(dateObj) {
@@ -57,8 +85,16 @@ export class TaskCreator {
 export class TaskManager {
   constructor() {
     this.tasks = [];
+    this.taskCreator = new TaskCreator();
   }
 
+  addTaskUser(taskData) {
+    const newTask = this.taskCreator.createTask(taskData);
+    console.log(newTask);
+    this.tasks.push(newTask);
+    this.saveToLocalStorage();
+    this.getTaskManager();
+  }
   addTask(type, taskName, group, date, time, priority) {
     const newTask = new TaskCreator(
       type,
@@ -72,6 +108,24 @@ export class TaskManager {
     this.tasks.push(newTask);
     this.saveToLocalStorage();
     this.getTaskManager();
+  }
+
+  updateTask(id, updateData) {
+    const task = this.tasks.find((task) => task.id === id);
+
+    if (!task) return;
+
+    task.taskName = updateData.taskName;
+    task.group = updateData.group;
+    task.priority = updateData.priority;
+    task.date = this.taskCreator.makeDateString(
+      updateData.dueDate,
+      updateData.dueTime,
+    );
+    task.dueDate = updateData.dueDate
+      ? format(updateData.dueDate, "yyyy-MM-dd")
+      : null;
+    task.dueTime = updateData.dueTime || null;
   }
 
   updateDate(task) {

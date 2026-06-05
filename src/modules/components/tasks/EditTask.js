@@ -1,10 +1,18 @@
 import { parseISO, format } from "date-fns";
 import { createElement } from "../../utils/helper.js";
 export class EditTask {
-  constructor({ container, onUpdate, openWidget, closeWidget, onApply }) {
+  constructor({
+    container,
+    onSaveNewTask,
+    onUpdate,
+    openWidget,
+    closeWidget,
+    onApply,
+  }) {
     this.container = container;
-    this.task = "";
+    this.task = null;
     this.dialog = createElement("dialog", "edit-task");
+    this.onSaveNewTask = onSaveNewTask;
     this.onUpdate = onUpdate;
     this.openWidget = openWidget;
     this.closeWidget = closeWidget;
@@ -16,11 +24,11 @@ export class EditTask {
         element: "div",
         type: "group",
         cls: "edit-task__group-selector",
-        text: () => this.task.group,
+        text: () => (this.task?.group ? this.task.group : ""),
       },
       {
         element: "button",
-        type: "group",
+        type: "close",
         cls: "edit-task__button-close",
         text: () => "X",
       },
@@ -31,7 +39,7 @@ export class EditTask {
         element: "input",
         type: "taskName",
         cls: "edit-task__task-input taskName",
-        text: () => this.task.taskName,
+        text: () => (this.task?.taskName ? this.task.taskName : null),
       },
 
       {
@@ -39,21 +47,21 @@ export class EditTask {
         type: "dueDate",
         cls: `edit-task__task-input dueDate`,
         text: () =>
-          this.task.dueDate ? format(this.task.dueDate, "yyyy-MM-dd") : "",
+          this.task?.dueDate ? format(this.task?.dueDate, "yyyy-MM-dd") : null,
       },
 
       {
         element: "input",
         type: "dueTime",
         cls: `edit-task__task-input dueTime`,
-        text: () => (this.task.dueTime ? this.task.dueTime : ""),
+        text: () => (this.task?.dueTime ? this.task.dueTime : null),
       },
 
       {
         element: "textarea",
         type: "description",
         cls: `edit-task__task-desc description`,
-        text: () => this.task.description,
+        text: () => (this.task?.description ? this.task.description : null),
       },
     ];
 
@@ -93,12 +101,15 @@ export class EditTask {
   }
 
   showModal(task) {
-    this.task = task;
+    if (task) {
+      this.task = task;
+    }
     this.putTaskInForm();
     this.dialog.showModal();
   }
 
   hideModal() {
+    this.task = null;
     this.dialog.close();
   }
 
@@ -119,29 +130,44 @@ export class EditTask {
         element.innerText = elem.text ? elem.text() : "";
         const button = createElement("button", "remove_button", "x");
       } else {
-        element.value = elem.text ? elem.text() : "";
+        element.value = elem.text();
       }
 
       const flags = document.querySelectorAll(".priority-flags__input");
       flags.forEach((flag) => {
-        if (this.task.priority === flag.value) {
+        if (this.task?.priority === flag.value) {
           flag.checked = true;
         }
       });
     });
   }
 
+  isTaskFormCorrect() {
+    const taskName = document.querySelector('[data-type="taskName"]');
+    const taskNameValue = document.querySelector(
+      '[data-type="taskName"]',
+    ).value;
+    if (taskNameValue.length < 1) {
+      taskName.placeholder = "Enter the task name!";
+      return false;
+    } else {
+      return true;
+    }
+  }
   createModalContent() {
     this.formHeader.forEach((item) => {
       const elem = createElement(item.element, item.cls, "None");
-      console.log(this.task.taskName);
+      console.log(this.task?.taskName);
       if (item.element === "button") {
         elem.type = "button";
 
         elem.addEventListener("click", () => {
-          this.sendNewTask();
-          this.onApply();
-          setTimeout(() => this.hideModal(), 100);
+          const isCorrect = this.isTaskFormCorrect();
+          if (isCorrect) {
+            this.sendNewTask();
+            this.onApply();
+            setTimeout(() => this.hideModal(), 100);
+          }
         });
       }
       this.headerContainer.append(elem);
@@ -169,6 +195,9 @@ export class EditTask {
         container.append(removeButton);
       }
 
+      if (item.cls.includes("taskName")) {
+        elem.placeholder = "Task name";
+      }
       if (item.cls.includes("dueDate")) {
         elem.dataset.widget = "calendar-widget";
       }
@@ -222,29 +251,68 @@ export class EditTask {
     console.log(target.dataset.type);
   }
   sendNewTask() {
-    const inputs = document.querySelectorAll(".edit-task__task-input");
-    const flags = document.querySelectorAll(".priority-flags__input");
-    console.log(inputs);
-    inputs.forEach((input) => {
-      const type = input.dataset.type;
-      const value = input.value;
-      console.log(type);
-      console.log(value);
-      if (typeof this.onUpdate === "function") {
-        console.log(this.task.id);
-        this.onUpdate(this.task.id, { type, value });
-      }
-      return {
-        id: this.task.id,
-        type: value,
-      };
-    });
-    flags.forEach((flag) => {
-      if (flag.checked) {
-        const type = flag.dataset.type;
-        const value = flag.value;
-        this.onUpdate(this.task.id, { type, value });
-      }
-    });
+    const taskNameValue = document.querySelector(
+      '[data-type="taskName"]',
+    ).value;
+    const groupValue = "None";
+    const dueDateValue = document.querySelector('[data-type="dueDate"]').value
+      ? document.querySelector('[data-type="dueDate"]').value
+      : "";
+    const dueTimeValue = document.querySelector('[data-type="dueTime"]').value
+      ? document.querySelector('[data-type="dueTime"]').value
+      : "";
+
+    const priorityValue =
+      document.querySelector('[data-type="priority"]:checked')?.value || "mid";
+
+    if (taskNameValue.length < 1) {
+      console.log("Ошибка! Укажите имя задачи");
+      return;
+    }
+    const taskData = {
+      taskName: taskNameValue,
+      // group: document.querySelector('[data-type="group"]').value,
+      group: groupValue,
+      dueDate: dueDateValue,
+      dueTime: dueTimeValue,
+      priority: priorityValue,
+    };
+
+    if (this.task) {
+      this.onUpdate(this.task.id, taskData);
+    } else {
+      this.onSaveNewTask(taskData);
+    }
+
+    // console.log(inputs);
+    // if (this.task) {
+    //   inputs.forEach((input) => {
+    //     const type = input.dataset.type;
+    //     const value = input.value;
+    //     console.log(type);
+    //     console.log(value);
+    //     if (typeof this.onUpdate === "function") {
+    //       console.log(this.task.id);
+    //       this.onUpdate(this.task.id, { type, value });
+    //     }
+    //     flags.forEach((flag) => {
+    //       if (flag.checked) {
+    //         const type = flag.dataset.type;
+    //         const value = flag.value;
+    //         this.onUpdate(this.task.id, { type, value });
+    //       }
+    //     });
+    //     return {
+    //       id: this.task.id,
+    //       type: value,
+    //     };
+    //   });
+    // } else {
+    //   let task = {}
+    //   inputs.forEach((input) => {
+
+    //   });
+
+    //   }
   }
 }

@@ -77,3 +77,13 @@ body {
 .hide {
     animation: hide 0.3s ease 2s;
 }
+
+.create-task-button {
+    padding: 1rem 1.2rem;
+    position: absolute;
+    top: 96%;
+    left: 98%;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 1.2rem;
+}
