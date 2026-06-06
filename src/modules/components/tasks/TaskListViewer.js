@@ -3,7 +3,7 @@ import { createElement } from "../../utils/helper.js";
 import { constructFrom, format, isValid } from "date-fns";
 
 export class TaskListViewer {
-  constructor({ onEdit, onSort, sectionName, onSearch }) {
+  constructor({ onEdit, onSort, sectionName, onSearch, onTaskDelete }) {
     this.container = document.querySelector(`.main`);
     this.input = createElement("input", `${sectionName}__search search`);
     this.section = createElement("section", `section ${sectionName} `);
@@ -15,6 +15,7 @@ export class TaskListViewer {
     this.onEditClick = onEdit;
     this.onSortClick = onSort;
     this.onSearch = onSearch;
+    this.onTaskDelete = onTaskDelete;
   }
 
   init(taskArray) {
@@ -97,15 +98,24 @@ export class TaskListViewer {
           : "";
 
       const editTask = createElement("button", "task-list__edit-button", `:`);
+      const deleteTask = createElement(
+        "button",
+        "task-list__delete-button",
+        `x`,
+      );
+      deleteTask.type = "button";
       editTask.type = "button";
       editTask.addEventListener("click", () => {
         console.log("edit task");
         console.log(this.onEditClick);
         this.onEditClick(task);
-        // this.taskEditor.showModal(task);
       });
 
-      label.append(checkbox, taskTitle, editTask);
+      deleteTask.addEventListener("click", () => {
+        this.onTaskDelete(task.id);
+      });
+
+      label.append(checkbox, taskTitle, editTask, deleteTask);
       item.append(label, dueTime);
 
       this.sectionList.append(item);

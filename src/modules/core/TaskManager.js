@@ -157,7 +157,6 @@ export class TaskManager {
     this.tasks = this.tasks.filter((el) => el.id !== id);
     this.saveToLocalStorage();
     console.log(`Task ${id} is removed`);
-    this.getTaskManager();
   }
 
   getTasks() {

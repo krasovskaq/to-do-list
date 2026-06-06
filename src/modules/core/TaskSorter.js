@@ -69,7 +69,10 @@ export class TaskSorter {
           "yyyy-MM-dd",
         );
         this.array = this.array.filter(
-          (task) => !task.dueTime && !task.completed,
+          (task) =>
+            (!task.dueTime || !task.dueDate) &&
+            !task.completed &&
+            task.priority !== "low",
         );
 
         this.array.sort((a, b) => b.order - b.order);
@@ -79,7 +82,8 @@ export class TaskSorter {
       case "someday": {
         this.array = this.array.filter(
           (task) =>
-            ((!task.dueDate || !task.dueTime) && !task.completed) ||
+            (!task.dueDate || !task.dueTime) &&
+            !task.completed &&
             task.priority === "low",
         );
 
@@ -89,8 +93,26 @@ export class TaskSorter {
       }
       case "completed": {
         this.array = this.array.filter((task) => task.completed);
-        this.array.sort((a, b) => b.order - b.order);
+        this.array.sort((a, b) => a.order - b.order);
         console.log(this.array);
+        break;
+      }
+      case "overdue": {
+        const today = format(new Date(), "yyyy-MM-dd");
+        this.array = this.array.filter((task) => {
+          if (!task.dueDate) return false;
+          const dataObj = parseISO(task.dueDate);
+          if (!isValid(dataObj)) {
+            console.warn(`Task id-${task.id} isInvalid!`, task.dueDate);
+            return false;
+          }
+
+          const taskDate = format(dataObj, "yyyy-MM-dd");
+          return taskDate < today && !task.completed;
+        });
+
+        this.array.sort((a, b) => a.order - b.order);
+
         break;
       }
     }

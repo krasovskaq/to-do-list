@@ -34,9 +34,10 @@ class AppController {
       },
       onApply: () => {
         const newArray = this.taskManager.getTasks();
-        const sortedTask = this.taskSorter.sortTasks(newArray, this.section);
-        console.log(sortedTask);
-        this.viewer.render(sortedTask, this.section);
+        this.renderNewTaskList(newArray);
+        // const sortedTask = this.taskSorter.sortTasks(newArray, this.section);
+        // console.log(sortedTask);
+        // this.viewer.render(sortedTask, this.section);
       },
       openWidget: (widget, task) => {
         console.log("open!");
@@ -55,15 +56,20 @@ class AppController {
       },
     });
     this.viewer = new TaskListViewer({
+      onTaskDelete: (task) => {
+        this.taskManager.removeTask(task);
+        this.renderNewTaskList(this.taskManager.tasks);
+      },
       onEdit: (task) => {
         this.taskEditor.showModal(task);
       },
-      onSort: (listOfTask, section) => {
-        const sortedArray = this.taskSorter.sortTasks(
-          this.viewer.listOfTask,
-          this.section,
-        );
-        this.viewer.render(sortedArray, this.section);
+      onSort: () => {
+        this.renderNewTaskList(this.viewer.listOfTask);
+        // const sortedArray = this.taskSorter.sortTasks(
+        //   this.viewer.listOfTask,
+        //   this.section,
+        // );
+        // this.viewer.render(sortedArray, this.section);
       },
       onSearch: (query) => {
         const sortedArray = this.taskSorter.searchTasks(
@@ -135,14 +141,20 @@ class AppController {
 
   handleSectionChange(section) {
     this.section = section.id;
-    const sortedTask = this.taskSorter.sortTasks(
-      this.taskManager.tasks,
-      this.section,
-    );
+    this.renderNewTaskList(this.taskManager.tasks);
+    // const sortedTask = this.taskSorter.sortTasks(
+    //   this.taskManager.tasks,
+    //   this.section,
+    // );
 
-    this.viewer.render(sortedTask, this.section);
+    // this.viewer.render(sortedTask, this.section);
     console.log(`Пользователь выбрал ${this.section}`);
     // taskListViewer.render(sectionTasks, currentSection);
+  }
+
+  renderNewTaskList(listOfTask) {
+    const sortedArray = this.taskSorter.sortTasks(listOfTask, this.section);
+    this.viewer.render(sortedArray, this.section);
   }
 
   // this/taskManager.addTask(
