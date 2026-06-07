@@ -18,9 +18,23 @@ class AppController {
     this.section = "today";
     this.taskManager = new TaskManager();
     this.taskSorter = new TaskSorter();
-    this.navigation = new Navigation("nav", (section) =>
-      this.handleSectionChange(section),
-    );
+    this.navigation = new Navigation({
+      nav: "nav",
+      onSectionSelect: (section) => this.handleSectionChange(section),
+      getGroupList: () => this.taskManager.getGroupsList(),
+      getUncompletedTasks: (groupId) =>
+        this.taskManager.getUncompletedTasksCount(groupId),
+      createGroup: (taskName) => {
+        this.taskManager.addGroup(taskName);
+        this.navigation.renderGroupList();
+
+        console.log(this.taskManager.getGroupsList());
+      },
+      onGroupDelete: (groupId) => {
+        this.taskManager.removeGroup(groupId);
+        this.navigation.renderGroupList();
+      },
+    });
     this.taskEditor = new EditTask({
       container: this.container,
 
@@ -131,7 +145,7 @@ class AppController {
   init() {
     const newArray = this.taskManager.getTasks();
     const sortedTask = this.taskSorter.sortTasks(newArray, this.section);
-    this.navigation.render();
+    this.navigation.init();
     this.viewer.init(sortedTask);
     this.taskEditor.init();
     this.taskManager.getTaskManager();

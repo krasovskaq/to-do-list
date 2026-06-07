@@ -59,7 +59,7 @@
 body {
     display: grid;
     grid-template-columns: 20% 2fr;
-    /* grid-template-rows: 2% 1fr 5%; */
+
     height: 100vh;
     color: var(--font-color-600);
     font-family: sans-serif;

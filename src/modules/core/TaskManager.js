@@ -1,4 +1,4 @@
-import { fi } from "date-fns/locale";
+import { fi, id } from "date-fns/locale";
 import { createElement } from "../utils/helper.js";
 import {
   constructFrom,
@@ -82,12 +82,84 @@ export class TaskCreator {
     return date;
   }
 }
+
+class GroupCreator {
+  constructor({ getTasksNumber }) {
+    this.getTasksNumber = getTasksNumber;
+  }
+
+  createGroup(groupName) {
+    return {
+      id:
+        groupName.slice(0, 1).toLowerCase() + groupName.slice(1).toLowerCase(),
+      title: groupName,
+      icon: "",
+      numberOfTasks: "0",
+      isSystem: false,
+    };
+  }
+}
 export class TaskManager {
   constructor() {
     this.tasks = [];
+    this.groups = [
+      {
+        id: "inbox",
+        title: "Inbox",
+        icon: "📩",
+        isSystem: true,
+      },
+      {
+        id: "personal",
+        title: "Personal",
+        icon: "🦉",
+        isSystem: true,
+      },
+    ];
     this.taskCreator = new TaskCreator();
+    this.groupCreator = new GroupCreator({
+      getTasksNumber: (groupName) => {
+        this.getUncompletedTasksCount();
+      },
+    });
   }
 
+  getUncompletedTasksCount(groupId) {
+    return (
+      this.tasks.filter(
+        (task) => task.group === groupId && task.isCompleted === false,
+      ).length || "0"
+    );
+  }
+
+  addGroup(groupData) {
+    const group = this.groupCreator.createGroup(groupData);
+    this.groups.push(group);
+  }
+
+  updateGroup(groupData) {
+    if (!group) return;
+
+    group.title = groupData.title;
+    icon: groupData.icon;
+  }
+
+  removeGroup(groupId) {
+    this.groups = this.groups.filter((group) => group.id !== groupId);
+
+    console.log(groupId);
+    this.tasks.forEach((task) => {
+      if (task.group === groupId) {
+        task.group = "inbox";
+      }
+    });
+    this.saveToLocalStorage();
+    console.log(this.getGroupsList());
+  }
+
+  getGroupsList() {
+    return this.groups;
+  }
   addTaskUser(taskData) {
     const newTask = this.taskCreator.createTask(taskData);
     console.log(newTask);
@@ -169,5 +241,6 @@ export class TaskManager {
   }
   saveToLocalStorage() {
     localStorage.setItem("to-do", JSON.stringify(this.tasks));
+    localStorage.setItem("to-do", JSON.stringify(this.groups));
   }
 }

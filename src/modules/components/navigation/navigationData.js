@@ -14,3 +14,8 @@ export const navigationList = [
   { id: "completed", title: "Completed", icon: completedIcon },
   { id: "overdue", title: "Overdue", icon: completedIcon },
 ];
+
+export const groupList = [
+  { id: "inbox", title: "Inbox", icon: searchIcon, isSystem: true },
+  { id: "personal", title: "Personal", icon: searchIcon, isSystem: true },
+];
