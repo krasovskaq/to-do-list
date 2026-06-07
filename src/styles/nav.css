@@ -11,11 +11,13 @@
     justify-content: flex-start;
     gap: 20px;
 
-    padding: 4rem 2rem;
+    padding: 4rem 0rem 0rem 2rem;
     height: 100%;
     list-style: none;
 
 }
+
+
 
 .nav__item {
     padding: .3rem 0.2rem;
@@ -39,6 +41,34 @@
     transition: transform .3s ease;
 }
 
+
 .nav__item-icon {
-    width: 22px;
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    flex-shrink: 0;
+
+}
+
+.nav__container {
+    position: relative;
+}
+
+
+.icon-selector {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    opacity: 1;
+    padding: 1rem;
+    top: 30px;
+    width: 200px;
+    height: 150px;
+    border: 1px solid black;
+    border-radius: 8px;
+    transition: all 0.5s ease;
+}
+
+.icon-selector--hidden {
+    opacity: 0;
 }

@@ -24,8 +24,9 @@ class AppController {
       getGroupList: () => this.taskManager.getGroupsList(),
       getUncompletedTasks: (groupId) =>
         this.taskManager.getUncompletedTasksCount(groupId),
-      createGroup: (taskName) => {
-        this.taskManager.addGroup(taskName);
+      createGroup: (taskName, icon) => {
+        console.log(icon);
+        this.taskManager.addGroup(taskName, icon);
         this.navigation.renderGroupList();
 
         console.log(this.taskManager.getGroupsList());

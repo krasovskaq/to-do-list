@@ -88,12 +88,12 @@ class GroupCreator {
     this.getTasksNumber = getTasksNumber;
   }
 
-  createGroup(groupName) {
+  createGroup(groupName, icon) {
     return {
       id:
         groupName.slice(0, 1).toLowerCase() + groupName.slice(1).toLowerCase(),
       title: groupName,
-      icon: "",
+      icon: icon,
       numberOfTasks: "0",
       isSystem: false,
     };
@@ -106,13 +106,13 @@ export class TaskManager {
       {
         id: "inbox",
         title: "Inbox",
-        icon: "📩",
+        icon: "inbox",
         isSystem: true,
       },
       {
         id: "personal",
         title: "Personal",
-        icon: "🦉",
+        icon: "personal",
         isSystem: true,
       },
     ];
@@ -132,8 +132,8 @@ export class TaskManager {
     );
   }
 
-  addGroup(groupData) {
-    const group = this.groupCreator.createGroup(groupData);
+  addGroup(groupName, groupIcon) {
+    const group = this.groupCreator.createGroup(groupName, groupIcon);
     this.groups.push(group);
   }
 
