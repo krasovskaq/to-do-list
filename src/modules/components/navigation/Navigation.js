@@ -37,8 +37,15 @@ export class Navigation {
     this.nav.append(this.navList, this.groupList);
 
     this.addNewTaskContainer.addEventListener("click", (e) => {
-      if (e.target.tagName === "use") {
-        this.openIconSelector();
+      const target = e.target;
+      if (
+        (target.tagName !== "DIV" && target.closest("button")) ||
+        target.tagName == "DIALOG"
+      ) {
+        console.log(e.target);
+        this.toggleIconSelector();
+      } else {
+        this.hideIconSelector();
       }
     });
     this.addNewTaskInput = document.querySelector(".nav__add-new-group");
@@ -58,6 +65,9 @@ export class Navigation {
     });
   }
 
+  toggleIconSelector() {
+    this.iconSelector.classList.toggle("icon-selector--hidden");
+  }
   hideIconSelector() {
     this.iconSelector.classList.add("icon-selector--hidden");
   }
@@ -66,10 +76,13 @@ export class Navigation {
     this.iconSelector.classList.remove("icon-selector--hidden");
   }
   selectIcon(e) {
-    const selectedIcon = e.target.dataset.icon;
+    const target = e.target;
+    console.log(target);
+
     const icon = document.querySelector("use[data-type='selector']");
     const button = document.querySelector(".nav__select-icon-button");
-    if (selectedIcon) {
+    if (e.target.closest("svg")) {
+      const selectedIcon = e.target.closest("svg").dataset.icon;
       icon.setAttribute("href", `#icon-${selectedIcon}`);
       button.setAttribute("data-icon", selectedIcon);
     }
