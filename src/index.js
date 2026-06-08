@@ -70,6 +70,7 @@ class AppController {
           this.timeWidget.closeWidget();
         }
       },
+      getGroupList: () => this.taskManager.getGroupsList(),
     });
     this.viewer = new TaskListViewer({
       onTaskDelete: (task) => {

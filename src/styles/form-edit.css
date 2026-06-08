@@ -19,9 +19,25 @@
     padding: 3rem 2rem;
 }
 
+.edit-task__group-search {
+    position: relative;
+}
+
 .edit-task__header {
     display: flex;
     justify-content: space-between;
+}
+
+
+
+.group-search__result {
+
+    position: absolute;
+    height: 100px;
+    width: 100px;
+
+    z-index: 9999;
+
 }
 
 .edit-task__button-close {

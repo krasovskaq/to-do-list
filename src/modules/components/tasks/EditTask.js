@@ -8,6 +8,7 @@ export class EditTask {
     openWidget,
     closeWidget,
     onApply,
+    getGroupList,
   }) {
     this.container = container;
     this.task = null;
@@ -17,6 +18,7 @@ export class EditTask {
     this.openWidget = openWidget;
     this.closeWidget = closeWidget;
     this.onApply = onApply;
+    this.getGroupList = getGroupList;
     this.form = createElement("form", "edit-task__form");
     this.headerContainer = createElement("div", "edit-task__header");
     this.formHeader = [
@@ -186,11 +188,14 @@ export class EditTask {
         const searchInput = createElement("input", "group-search__input");
         searchInput.placeholder = "Group";
         searchInput.dataset.type = "groupName";
-
+        searchInput.addEventListener("input", (e) => this.searchGroup(e));
+        searchInput.addEventListener("keydown", (e) => this.autoSelectGroup(e));
         const search = createElement(
-          "div",
+          "dialog",
           "group-search__result group-search__result--hidden",
         );
+
+        search.addEventListener("click", (e) => this.selectGroup(e));
 
         elem.append(searchInput, search);
       }
@@ -273,6 +278,41 @@ export class EditTask {
     const item = document.querySelector(`.${target.dataset.input}`);
     item.value = "";
     console.log(target.dataset.type);
+  }
+
+  autoSelectGroup(e) {
+    if (e.key === "Enter") {
+      const search = document.querySelector(".group-search__result");
+      search.querySelector("p").click();
+    }
+  }
+
+  selectGroup(e) {
+    const target = e.target;
+    const search = document.querySelector(".group-search__result");
+    if (target.tagName != "P") return;
+
+    const input = document.querySelector(".group-search__input");
+    input.value = target.innerText;
+    search.close();
+  }
+
+  searchGroup(e) {
+    const value = e.target.value;
+    const listOfGroups = this.getGroupList();
+
+    const results = listOfGroups.filter((group) => {
+      const query = value.toLowerCase();
+      const guess = group.id;
+      return guess.includes(query);
+    });
+    const search = document.querySelector(".group-search__result");
+    search.innerHTML = "";
+    results.forEach((result) => {
+      const guess = createElement("p", "group-search__guess", result.title);
+      search.append(guess);
+    });
+    search.show();
   }
   sendNewTask() {
     const taskNameValue = document.querySelector(
