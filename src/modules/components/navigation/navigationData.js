@@ -6,13 +6,13 @@ import anytimeIcon from "../../../assets/svg/emoji_u1f5c3.svg";
 import somedayIcon from "../../../assets/svg/emoji_u1f4e6.svg";
 import completedIcon from "../../../assets/svg/emoji_u1f5c2.svg";
 export const navigationList = [
-  { id: "search", title: "Search", icon: "search" },
-  { id: "today", title: "Today", icon: "today" },
-  { id: "upcoming", title: "Upcoming", icon: "upcoming" },
-  { id: "anytime", title: "Anytime", icon: "anytime" },
-  { id: "someday", title: "Someday", icon: "someday" },
-  { id: "completed", title: "Completed", icon: "completed" },
-  { id: "overdue", title: "Overdue", icon: "overdue" },
+  { id: "search", title: "Search", icon: "search", type: "section" },
+  { id: "today", title: "Today", icon: "today", type: "section" },
+  { id: "upcoming", title: "Upcoming", icon: "upcoming", type: "section" },
+  { id: "anytime", title: "Anytime", icon: "anytime", type: "section" },
+  { id: "someday", title: "Someday", icon: "someday", type: "section" },
+  { id: "completed", title: "Completed", icon: "completed", type: "section" },
+  { id: "overdue", title: "Overdue", icon: "overdue", type: "section" },
 ];
 
 export const groupList = [

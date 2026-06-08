@@ -12,7 +12,7 @@ export class TaskCreator {
   constructor({
     type = "task",
     taskName,
-    group,
+    group = "inbox",
     date = null,
     time = "",
     priority = "mid",
@@ -96,6 +96,7 @@ class GroupCreator {
       icon: icon,
       numberOfTasks: "0",
       isSystem: false,
+      type: "group",
     };
   }
 }
@@ -108,12 +109,14 @@ export class TaskManager {
         title: "Inbox",
         icon: "inbox",
         isSystem: true,
+        type: "group",
       },
       {
         id: "personal",
         title: "Personal",
         icon: "personal",
         isSystem: true,
+        type: "group",
       },
     ];
     this.taskCreator = new TaskCreator();

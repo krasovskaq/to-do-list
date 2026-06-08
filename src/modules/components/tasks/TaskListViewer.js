@@ -35,14 +35,13 @@ export class TaskListViewer {
     this.input.addEventListener("input", (e) => this.onSearch(e.target.value));
   }
 
-  render(taskArray, sectionName) {
+  render(taskArray, sectionName, title) {
     this.sectionTitle.innerHTML = "";
     this.sectionList.innerHTML = "";
     this.sectionName = sectionName;
     this.listOfTask = taskArray;
     console.log(this.listOfTask);
-    this.sectionTitle.innerHTML =
-      this.sectionName.slice(0, 1).toUpperCase() + this.sectionName.slice(1);
+    this.sectionTitle.innerText = title;
 
     if (sectionName === "search") {
       this.input.classList.remove("search--hidden");

@@ -16,6 +16,7 @@ class AppController {
   constructor() {
     this.container = document.querySelector(`.main`);
     this.section = "today";
+    this.title = "Today";
     this.taskManager = new TaskManager();
     this.taskSorter = new TaskSorter();
     this.navigation = new Navigation({
@@ -155,7 +156,10 @@ class AppController {
   }
 
   handleSectionChange(section) {
+    console.log(section);
+    if (!section) return;
     this.section = section.id;
+    this.title = section.title;
     this.renderNewTaskList(this.taskManager.tasks);
     // const sortedTask = this.taskSorter.sortTasks(
     //   this.taskManager.tasks,
@@ -169,7 +173,7 @@ class AppController {
 
   renderNewTaskList(listOfTask) {
     const sortedArray = this.taskSorter.sortTasks(listOfTask, this.section);
-    this.viewer.render(sortedArray, this.section);
+    this.viewer.render(sortedArray, this.section, this.title);
   }
 
   // this/taskManager.addTask(

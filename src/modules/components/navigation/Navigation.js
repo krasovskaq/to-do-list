@@ -36,6 +36,19 @@ export class Navigation {
     this.renderIconSelector();
     this.nav.append(this.navList, this.groupList);
 
+    this.nav.addEventListener("click", (e) => {
+      const target = e.target.closest("li");
+      let item;
+      if (target) {
+        if (target.dataset.type === "section") {
+          item = navigationList.find((item) => item.id === target.dataset.id);
+        } else {
+          const groupList = this.getGroupList();
+          item = groupList.find((item) => item.id === target.dataset.id);
+        }
+      }
+      this.onSectionSelect(item);
+    });
     this.addNewTaskContainer.addEventListener("click", (e) => {
       const target = e.target;
       if (
@@ -75,10 +88,13 @@ export class Navigation {
   openIconSelector() {
     this.iconSelector.classList.remove("icon-selector--hidden");
   }
+
+  setDataSets(elem, item) {
+    elem.dataset.id = item.id;
+    elem.dataset.type = item.type;
+  }
   selectIcon(e) {
     const target = e.target;
-    console.log(target);
-
     const icon = document.querySelector("use[data-type='selector']");
     const button = document.querySelector(".nav__select-icon-button");
     if (e.target.closest("svg")) {
@@ -97,12 +113,13 @@ export class Navigation {
   renderNavList() {
     navigationList.forEach((item) => {
       const block = createElement("li", "nav__item");
+      this.setDataSets(block, item);
+
       block.innerHTML = `
-  <svg class="nav__item-icon" ><use href="#icon-${item.icon}"></use></svg>
+  <svg class="nav__item-icon"><use href="#icon-${item.icon}"></use></svg>
    <span class="nav__title">${item.title}</span>
 `;
 
-      block.addEventListener("click", () => this.onSectionSelect(item));
       this.navList.append(block);
     });
   }
@@ -119,6 +136,7 @@ export class Navigation {
         "group-list__remove-button",
         "x",
       );
+      this.setDataSets(item, group);
 
       removeButton.addEventListener("click", () => {
         console.log(group.id);
@@ -154,5 +172,9 @@ export class Navigation {
       list.append(block);
     });
     this.nav.append(list, groups);
+  }
+
+  addSectionToggle(elem, data) {
+    item.addEventListener("click", () => this.onSectionSelect(group));
   }
 }
