@@ -92,7 +92,7 @@ class AppController {
           query,
           this.taskManager.getTasks(),
         );
-        this.viewer.render(sortedArray, this.section);
+        this.viewer.render(sortedArray, this.section, this.title);
       },
       sectionName: this.section,
     });
@@ -105,14 +105,14 @@ class AppController {
       container: this.container,
     });
 
-    this.taskManager.addTask({
+    this.taskManager.addTaskUser({
       taskName: "Купить хлеб",
       group: "Мое",
       date: new Date(2026, 5, 4, 17, 40, 0),
       time: "2",
     });
 
-    this.taskManager.addTask({
+    this.taskManager.addTaskUser({
       taskName: "Завершить приложение",
       group: "Работа",
       date: new Date(2026, 5, 3, 17, 40, 0),
@@ -120,7 +120,7 @@ class AppController {
       priority: "hight",
     });
 
-    this.taskManager.addTask({
+    this.taskManager.addTaskUser({
       taskName: "Попить кофе с Машей",
       group: "Мое",
       date: 11111,
@@ -128,7 +128,7 @@ class AppController {
       priority: "mid",
     });
 
-    this.taskManager.addTask({
+    this.taskManager.addTaskUser({
       taskName: "Сделать презентацию по экологии",
       group: "Мое",
       date: new Date(2026, 5, 10, 17, 40),
@@ -136,7 +136,7 @@ class AppController {
       priority: "mid",
     });
 
-    this.taskManager.addTask({
+    this.taskManager.addTaskUser({
       taskName: "Позаниматься йогой 30 минут",
       group: "Мое",
       time: "14:00",

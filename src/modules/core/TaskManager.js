@@ -10,9 +10,10 @@ import {
 } from "date-fns";
 export class TaskCreator {
   constructor({
+    onGroupCheck,
     type = "task",
     taskName,
-    group = "inbox",
+    group,
     date = null,
     time = "",
     priority = "mid",
@@ -30,6 +31,7 @@ export class TaskCreator {
     this.sectionID = null;
     this.description = "";
     this.order = Date.now();
+    this.onGroupCheck = onGroupCheck;
   }
 
   createTask(taskData) {
@@ -38,10 +40,10 @@ export class TaskCreator {
       id: "id-" + crypto.randomUUID(),
       type: "task",
       taskName: taskData.taskName,
-      group: taskData.group,
-      date: this.makeDateString(taskData.dueDate, taskData.dueTime),
-      dueDate: taskData.dueDate,
-      dueTime: taskData.dueTime,
+      group: this.onGroupCheck(taskData.group),
+      date: taskData.date ? this.getLocalISOString(taskData.date) : null,
+      dueDate: taskData.date ? this.getDateSting(taskData.date) : null,
+      dueTime: taskData.date ? this.getTimeSting(taskData.date) : null,
       priority: taskData.priority,
       completed: false,
       projectID: null,
@@ -119,7 +121,9 @@ export class TaskManager {
         type: "group",
       },
     ];
-    this.taskCreator = new TaskCreator();
+    this.taskCreator = new TaskCreator({
+      onGroupCheck: (task) => this.checkGroup(task),
+    });
     this.groupCreator = new GroupCreator({
       getTasksNumber: (groupName) => {
         this.getUncompletedTasksCount();
@@ -145,6 +149,14 @@ export class TaskManager {
 
     group.title = groupData.title;
     icon: groupData.icon;
+  }
+
+  checkGroup(task) {
+    const group = this.groups.find((group) => {
+      if (task.group === group.id) return group.title;
+    });
+
+    return group || "Inbox";
   }
 
   removeGroup(groupId) {

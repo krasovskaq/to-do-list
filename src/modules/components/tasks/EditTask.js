@@ -23,8 +23,7 @@ export class EditTask {
       {
         element: "div",
         type: "group",
-        cls: "edit-task__group-selector",
-        text: () => (this.task?.group ? this.task.group : ""),
+        cls: "edit-task__group-search group-search",
       },
       {
         element: "button",
@@ -115,10 +114,22 @@ export class EditTask {
 
   putTaskInForm() {
     this.formHeader.forEach((elem) => {
-      const arrayOfClass = elem.cls;
+      const arrayOfClass = elem.cls.split(" ").join(".");
       const element = document.querySelector(`.${arrayOfClass}`);
-      element.innerText = "";
-      element.innerText = elem.text();
+      console.log(element);
+      if (elem.text) {
+        element.innerText = "";
+        element.innerText = elem.text();
+      }
+
+      if (elem.type === "group") {
+        console.log(arrayOfClass);
+        console.log(element);
+        const child = element.querySelector("input");
+
+        child.value = this.task.group;
+        console.log(this.task.group);
+      }
     });
 
     this.formList.forEach((elem) => {
@@ -157,7 +168,7 @@ export class EditTask {
   createModalContent() {
     this.formHeader.forEach((item) => {
       const elem = createElement(item.element, item.cls, "None");
-      console.log(this.task?.taskName);
+
       if (item.element === "button") {
         elem.type = "button";
 
@@ -169,6 +180,19 @@ export class EditTask {
             setTimeout(() => this.hideModal(), 100);
           }
         });
+      }
+      if (item.type === "group") {
+        elem.innerHTML = "";
+        const searchInput = createElement("input", "group-search__input");
+        searchInput.placeholder = "Group";
+        searchInput.dataset.type = "groupName";
+
+        const search = createElement(
+          "div",
+          "group-search__result group-search__result--hidden",
+        );
+
+        elem.append(searchInput, search);
       }
       this.headerContainer.append(elem);
     });
@@ -254,7 +278,7 @@ export class EditTask {
     const taskNameValue = document.querySelector(
       '[data-type="taskName"]',
     ).value;
-    const groupValue = "None";
+    const groupValue = document.querySelector('[data-type="groupName"]').value;
     const dueDateValue = document.querySelector('[data-type="dueDate"]').value
       ? document.querySelector('[data-type="dueDate"]').value
       : "";
