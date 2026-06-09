@@ -21,10 +21,31 @@ export const groupList = [
 ];
 
 export const iconList = [
-  "business",
-  "badge",
-  "book",
-  "circle-check",
-  "brain",
-  "biceps",
+  {
+    name: "work",
+    icons: ["business", "code", "folder", "notebook", "laptop", "graph"],
+  },
+  {
+    name: "personal",
+    icons: ["home", "book", "cart", "paw", "baby", "hammer"],
+  },
+  {
+    name: "health",
+    icons: ["sport-shoe", "biceps", "apple", "pill", "droplet", "cross"],
+  },
+  {
+    name: "leisure",
+    icons: [
+      "plane",
+      "palette",
+      "books",
+      "gamepad",
+      "clapperboard",
+      "tree-palm",
+    ],
+  },
+  {
+    name: "finance",
+    icons: ["credit-card", "wallet", "banknote", "goal", "gift", "piggy-bank"],
+  },
 ];

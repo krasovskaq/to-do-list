@@ -11,6 +11,8 @@ import "./styles/tasks.css";
 import "./styles/form-edit.css";
 import "./styles/calendar.css";
 import "./styles/time-widget.css";
+import "./styles/groups.css";
+import { groupList } from "./modules/components/navigation/navigationData.js";
 
 class AppController {
   constructor() {
@@ -73,6 +75,15 @@ class AppController {
       getGroupList: () => this.taskManager.getGroupsList(),
     });
     this.viewer = new TaskListViewer({
+      getGroupList: () => {
+        const groups = this.taskManager.getGroupsList();
+
+        const groupsList = groups.map((group) => {
+          return group.id;
+        });
+
+        return groupsList;
+      },
       onTaskDelete: (task) => {
         this.taskManager.removeTask(task);
         this.renderNewTaskList(this.taskManager.tasks);
@@ -82,11 +93,6 @@ class AppController {
       },
       onSort: () => {
         this.renderNewTaskList(this.viewer.listOfTask);
-        // const sortedArray = this.taskSorter.sortTasks(
-        //   this.viewer.listOfTask,
-        //   this.section,
-        // );
-        // this.viewer.render(sortedArray, this.section);
       },
       onSearch: (query) => {
         const sortedArray = this.taskSorter.searchTasks(

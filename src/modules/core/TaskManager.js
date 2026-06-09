@@ -131,17 +131,22 @@ export class TaskManager {
     });
   }
 
-  getUncompletedTasksCount(groupId) {
-    return (
-      this.tasks.filter(
-        (task) => task.group === groupId && task.isCompleted === false,
-      ).length || "0"
+  getUncompletedTasksCount(groupName) {
+    let newArray = this.tasks.filter(
+      (task) => task.group === groupName && !task.isCompleted,
     );
+    console.log(newArray.length);
+    return newArray.length || "0";
   }
 
   addGroup(groupName, groupIcon) {
     const group = this.groupCreator.createGroup(groupName, groupIcon);
-    this.groups.push(group);
+    const duplicateGroup = this.groups.filter(
+      (groupItem) => groupItem.id === group.id,
+    );
+    if (duplicateGroup.length === 0) {
+      this.groups.push(group);
+    }
   }
 
   updateGroup(groupData) {

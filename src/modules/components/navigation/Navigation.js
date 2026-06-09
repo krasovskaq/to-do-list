@@ -19,7 +19,7 @@ export class Navigation {
     this.navList = createElement("ul", "nav__list");
     this.groupList = createElement("ul", "nav__list group-list");
     this.addNewTaskContainer = createElement("div", "nav__container");
-    this.addNewTaskContainer.innerHTML = `<button class="nav__select-icon-button" type="button" data-icon="plus"><svg class="nav__item-icon" ><use href="#icon-plus" data-type="selector" data-icon="plus"></use></svg></button>
+    this.addNewTaskContainer.innerHTML = `<button class="nav__select-icon-button" type="button" data-icon="plus"><svg class="nav__icon-group-select" ><use href="#icon-plus" data-type="selector" data-icon="plus"></use></svg></button>
     <input class="nav__add-new-group" placeholder="Add Task"></input>`;
     this.addNewTaskInput;
     this.iconSelector = createElement(
@@ -105,9 +105,11 @@ export class Navigation {
     this.hideIconSelector();
   }
   renderIconSelector() {
-    iconList.forEach((icon) => {
-      const iconHtml = `<svg class="nav__item-icon" data-icon=${icon}><use href="#icon-${icon}"></use></svg>`;
-      this.iconSelector.insertAdjacentHTML("beforeend", iconHtml);
+    iconList.forEach((row) => {
+      row.icons.forEach((icon) => {
+        const iconHtml = `<button class="nav__icon-select"><svg class="nav__item-icon" data-icon=${icon}><use href="#icon-${icon}"></use></svg></button>`;
+        this.iconSelector.insertAdjacentHTML("beforeend", iconHtml);
+      });
     });
   }
   renderNavList() {
@@ -145,7 +147,7 @@ export class Navigation {
       item.innerHTML = `
   <svg class="nav__item-icon"><use href="#icon-${group.icon}"></use></svg>
   <span class="nav__title">${group.title}</span>
-  <span lass="nav__task-track">${this.getUncompletedTasks(group.id)}</span>
+  <span lass="nav__task-track">${this.getUncompletedTasks(group.title)}</span>
 `;
 
       if (!group.isSystem) {

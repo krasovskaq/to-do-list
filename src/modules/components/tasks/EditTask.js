@@ -314,6 +314,7 @@ export class EditTask {
     });
     search.show();
   }
+
   sendNewTask() {
     const taskNameValue = document.querySelector(
       '[data-type="taskName"]',

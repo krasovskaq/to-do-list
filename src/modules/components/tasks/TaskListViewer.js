@@ -1,21 +1,31 @@
 import { enUS } from "date-fns/locale";
 import { createElement } from "../../utils/helper.js";
 import { constructFrom, format, isValid } from "date-fns";
+import { groupList } from "../navigation/navigationData.js";
 
 export class TaskListViewer {
-  constructor({ onEdit, onSort, sectionName, onSearch, onTaskDelete }) {
+  constructor({
+    onEdit,
+    onSort,
+    sectionName,
+    onSearch,
+    onTaskDelete,
+    getGroupList,
+  }) {
     this.container = document.querySelector(`.main`);
     this.input = createElement("input", `${sectionName}__search search`);
     this.section = createElement("section", `section ${sectionName} `);
     this.sectionTitle = createElement("h1", `${sectionName}__title title`);
     this.sectionList = createElement("ul", `${sectionName}__list task-list`);
     this.addTaskButton = createElement("button", "create-task-button", "+");
+    this.textArea = createElement("textarea", "hidden");
     this.listOfTask = [];
     this.sectionName = sectionName;
     this.onEditClick = onEdit;
     this.onSortClick = onSort;
     this.onSearch = onSearch;
     this.onTaskDelete = onTaskDelete;
+    this.getGroupList = getGroupList;
   }
 
   init(taskArray) {
@@ -28,6 +38,7 @@ export class TaskListViewer {
       this.sectionTitle,
       this.input,
       this.sectionList,
+      this.textArea,
       this.addTaskButton,
     );
     this.container.append(this.section);
@@ -42,7 +53,8 @@ export class TaskListViewer {
     this.listOfTask = taskArray;
     console.log(this.listOfTask);
     this.sectionTitle.innerText = title;
-
+    const groupList = this.getGroupList();
+    console.log(groupList);
     if (sectionName === "search") {
       this.input.classList.remove("search--hidden");
       if (sectionName === "search" && this.input.value.length === 0) {

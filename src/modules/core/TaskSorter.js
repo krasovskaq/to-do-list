@@ -115,6 +115,13 @@ export class TaskSorter {
 
         break;
       }
+      default:
+        console.log(section);
+        this.array = this.array.filter(
+          (task) => task.group.toLowerCase() === section.toLowerCase(),
+        );
+        console.log(this.array);
+        break;
     }
     return this.array;
   }

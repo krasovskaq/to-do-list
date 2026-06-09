@@ -18,7 +18,6 @@
 }
 
 
-
 .nav__item {
     padding: .3rem 0.2rem;
     display: flex;
@@ -52,13 +51,16 @@
 
 .nav__container {
     position: relative;
+    display: flex;
+    gap: 2px;
 }
 
 
 .icon-selector {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: repeat(6, 1fr);
+    grid-template-columns: repeat(6, 20px);
+    grid-template-rows: repeat(6, 20px);
+    gap: 10px;
     opacity: 1;
     padding: 1rem;
     top: 30px;
@@ -71,4 +73,27 @@
 
 .icon-selector--hidden {
     opacity: 0;
+}
+
+use {
+    width: 100%;
+    height: 100%;
+}
+
+.nav__select-icon-button {
+    width: 20px;
+    height: 20px;
+}
+
+.nav__icon-group-select {
+    width: 100%;
+    height: 100%;
+}
+
+.nav__icon-select {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background-color: white;
 }
