@@ -43,7 +43,7 @@
     box-sizing: border-box;
 }
 
-@keyframes hide {
+@keyframes hide-left {
 
     from {
         transform: translateX(0);
@@ -56,15 +56,32 @@
     }
 }
 
+@keyframes hide-top {
 
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-20%);
+        opacity: 0;
+    }
+}
+
+
+input,
+button {
+    font-family: inherit;
+}
 
 body {
+
     display: grid;
     grid-template-columns: 20% 2fr;
-
     height: 100vh;
     color: var(--font-color-600);
-    font-family: sans-serif;
+    font-family: "NunitoSans";
     font-weight: var(--fw-normal);
     font-size: var(--fs-normal-big);
     user-select: none;
@@ -76,8 +93,12 @@ body {
     padding: 2rem 5rem;
 }
 
-.hide {
-    animation: hide 0.3s ease 2s;
+.hide-top {
+    animation: hide-top 0.3s ease 2s;
+}
+
+.hide-left {
+    animation: hide-left ease 1s;
 }
 
 .create-task-button {

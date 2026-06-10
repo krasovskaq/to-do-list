@@ -2,6 +2,7 @@
     display: grid;
     background-color: var(--bg-nav);
     grid-template-rows: 1fr 1fr;
+    font-weight: var(--fw-bold);
 }
 
 .nav__list {

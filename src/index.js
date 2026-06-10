@@ -5,6 +5,7 @@ import { TaskListViewer } from "./modules/components/tasks/TaskListViewer.js";
 import { EditTask } from "./modules/components/tasks/EditTask.js";
 import { CalendarWidget } from "./modules/widgets/CalendarWidget.js";
 import { TimeWidget } from "./modules/widgets/TimeWidget.js";
+import "./styles/fonts.css";
 import "./styles/layout.css";
 import "./styles/nav.css";
 import "./styles/tasks.css";

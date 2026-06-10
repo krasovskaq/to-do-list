@@ -75,6 +75,7 @@ export class TaskListViewer {
       const item = createElement("li", `task-list__item ${priority}`);
       const checkbox = createElement("input", `task-list__box`);
       const label = createElement("label", "task-list__label");
+      const navigationContainer = createElement("div", "task-list__navigation");
 
       if (task.completed) {
         item.classList.toggle("task-list__item--checked");
@@ -109,26 +110,28 @@ export class TaskListViewer {
           ? createElement("span", "task-list__task-time", ` ${upTo}`)
           : "";
 
-      const editTask = createElement("button", "task-list__edit-button", `:`);
       const deleteTask = createElement(
         "button",
         "task-list__delete-button",
-        `x`,
+        `<svg class="task-list__delete-svg"><use href="#icon-x"></use></svg>`,
       );
       deleteTask.type = "button";
-      editTask.type = "button";
-      editTask.addEventListener("click", () => {
-        console.log("edit task");
-        console.log(this.onEditClick);
-        this.onEditClick(task);
+
+      item.addEventListener("click", (e) => {
+        console.log(e.target.tagName);
+        if (e.target.tagName === "LI" || e.target.tagName === "DIV") {
+          this.onEditClick(task);
+        }
       });
 
-      deleteTask.addEventListener("click", () => {
-        this.onTaskDelete(task.id);
+      deleteTask.addEventListener("click", (e) => {
+        item.classList.toggle("hide-left");
+        setTimeout(() => this.onTaskDelete(task.id), 500);
       });
 
-      label.append(checkbox, taskTitle, editTask, deleteTask);
-      item.append(label, dueTime);
+      label.append(checkbox, taskTitle);
+      navigationContainer.append(label, deleteTask);
+      item.append(navigationContainer, dueTime);
 
       this.sectionList.append(item);
     });
@@ -140,7 +143,7 @@ export class TaskListViewer {
     task.completed = checkbox.checked;
     item.classList.toggle("task-list__item--checked");
     console.log(`${task.id} is completed`);
-    item.classList.toggle("hide");
+    item.classList.toggle("hide-top");
     setTimeout(() => {
       // taskSort.sortTasks(this.listOfTask, this.section);
       console.log(this.onSortClick);

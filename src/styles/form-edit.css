@@ -1,7 +1,8 @@
 .edit-task {
+    position: absolute;
     top: 10%;
     left: 30%;
-    position: absolute;
+
     width: 50%;
     height: 50%;
 
