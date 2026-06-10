@@ -129,7 +129,7 @@ class AppController {
       group: "Работа",
       date: new Date(2026, 5, 3, 17, 40, 0),
       time: "2",
-      priority: "hight",
+      priority: "high",
     });
 
     this.taskManager.addTaskUser({

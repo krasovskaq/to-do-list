@@ -44,7 +44,7 @@ export class TaskCreator {
       date: taskData.date ? this.getLocalISOString(taskData.date) : null,
       dueDate: taskData.date ? this.getDateSting(taskData.date) : null,
       dueTime: taskData.date ? this.getTimeSting(taskData.date) : null,
-      priority: taskData.priority,
+      priority: taskData.priority || "mid",
       completed: false,
       projectID: null,
       sectionID: null,
