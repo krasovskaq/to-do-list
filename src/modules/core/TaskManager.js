@@ -103,7 +103,7 @@ class GroupCreator {
   }
 }
 export class TaskManager {
-  constructor() {
+  constructor({ onError }) {
     this.tasks = [];
     this.groups = [
       {
@@ -129,6 +129,7 @@ export class TaskManager {
         this.getUncompletedTasksCount();
       },
     });
+    this.onError = onError;
   }
 
   getUncompletedTasksCount(groupName) {
@@ -142,11 +143,13 @@ export class TaskManager {
   addGroup(groupName, groupIcon) {
     const group = this.groupCreator.createGroup(groupName, groupIcon);
     const duplicateGroup = this.groups.filter(
-      (groupItem) => groupItem.id === group.id,
+      (groupItem) => groupItem.title === group.title,
     );
     if (duplicateGroup.length === 0) {
       this.groups.push(group);
+      return;
     }
+    this.onError("duplicate");
   }
 
   updateGroup(groupData) {

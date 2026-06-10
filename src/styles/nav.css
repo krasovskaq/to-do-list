@@ -17,6 +17,9 @@
 
 }
 
+.nav__list.group-list {
+    overflow-y: auto;
+}
 
 .nav__item {
     padding: .3rem 0.2rem;
@@ -73,12 +76,9 @@
 
 .icon-selector--hidden {
     opacity: 0;
+    pointer-events: none;
 }
 
-use {
-    width: 100%;
-    height: 100%;
-}
 
 .nav__select-icon-button {
     width: 20px;

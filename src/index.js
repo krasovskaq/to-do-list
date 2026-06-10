@@ -19,7 +19,11 @@ class AppController {
     this.container = document.querySelector(`.main`);
     this.section = "today";
     this.title = "Today";
-    this.taskManager = new TaskManager();
+    this.taskManager = new TaskManager({
+      onError: (errorType) => {
+        this.navigation.showError(errorType);
+      },
+    });
     this.taskSorter = new TaskSorter();
     this.navigation = new Navigation({
       nav: "nav",

@@ -1,6 +1,7 @@
 import { navigationList, iconList } from "./navigationData";
 import { createElement } from "../../utils/helper";
 import { add } from "date-fns";
+import { ta } from "date-fns/locale";
 export class Navigation {
   constructor({
     nav,
@@ -18,15 +19,19 @@ export class Navigation {
     this.getUncompletedTasks = getUncompletedTasks;
     this.navList = createElement("ul", "nav__list");
     this.groupList = createElement("ul", "nav__list group-list");
-    this.addNewTaskContainer = createElement("div", "nav__container");
-    this.addNewTaskContainer.innerHTML = `<button class="nav__select-icon-button" type="button" data-icon="plus"><svg class="nav__icon-group-select" ><use href="#icon-plus" data-type="selector" data-icon="plus"></use></svg></button>
+    this.addGroupContainer = createElement("div", "nav__container");
+    this.addGroupContainer.innerHTML = `<button class="nav__select-icon-button" type="button" data-icon="plus"><svg class="nav__icon-group-select" ><use href="#icon-plus" data-type="selector" data-icon="plus"></use></svg></button>
     <input class="nav__add-new-group" placeholder="Add Task"></input>`;
-    this.addNewTaskInput;
+    this.addNewGroupInput;
     this.iconSelector = createElement(
       "dialog",
       "icon-selector icon-selector--hidden",
     );
-    this.iconSelector.show();
+    this.groupMessage = createElement(
+      "p",
+      "nav__group-message hidden",
+      "aaaaaaaa",
+    );
     this.iconList = [];
   }
 
@@ -37,32 +42,45 @@ export class Navigation {
     this.nav.append(this.navList, this.groupList);
 
     this.nav.addEventListener("click", (e) => {
-      const target = e.target.closest("li");
-      let item;
-      if (target) {
-        if (target.dataset.type === "section") {
-          item = navigationList.find((item) => item.id === target.dataset.id);
-        } else {
-          const groupList = this.getGroupList();
-          item = groupList.find((item) => item.id === target.dataset.id);
-        }
-      }
-      this.onSectionSelect(item);
-    });
-    this.addNewTaskContainer.addEventListener("click", (e) => {
       const target = e.target;
-      if (
-        (target.tagName !== "DIV" && target.closest("button")) ||
-        target.tagName == "DIALOG"
-      ) {
-        console.log(e.target);
+      const targetItem = e.target.closest("li");
+      let item;
+
+      if (targetItem) {
+        if (targetItem.dataset.type === "section") {
+          item = navigationList.find(
+            (item) => item.id === targetItem.dataset.id,
+          );
+          console.log(navigationList);
+          console.log(item);
+        } else if (targetItem.dataset.type === "group") {
+          const groupList = this.getGroupList();
+          item = groupList.find((item) => item.id === targetItem.dataset.id);
+        }
+        this.hideIconSelector();
+        this.onSectionSelect(item);
+      } else if (target.closest(".nav__select-icon-button")) {
         this.toggleIconSelector();
       } else {
         this.hideIconSelector();
       }
     });
-    this.addNewTaskInput = document.querySelector(".nav__add-new-group");
-    this.addNewTaskInput.addEventListener("change", (e) => {
+
+    this.addNewGroupInput = document.querySelector(".nav__add-new-group");
+    this.addNewGroupInput.addEventListener(
+      "click",
+      () => (this.groupMessage.innerText = ""),
+    );
+    this.addNewGroupInput.addEventListener("keydown", (e) => {
+      const value = e.target.value;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (value.length === 0) {
+          this.showError("empty");
+        }
+      }
+    });
+    this.addNewGroupInput.addEventListener("change", (e) => {
       const taskName = e.target.value;
       const icon = document.querySelector("use[data-type='selector']");
       const button = document.querySelector(".nav__select-icon-button");
@@ -70,11 +88,11 @@ export class Navigation {
       icon.setAttribute("href", "#icon-plus");
       button.setAttribute("data-icon", "plus");
       e.target.value = "";
-      this.hideIconSelector();
     });
 
     this.iconSelector.addEventListener("click", (e) => {
       this.selectIcon(e);
+      this.hideIconSelector();
     });
   }
 
@@ -92,6 +110,24 @@ export class Navigation {
   setDataSets(elem, item) {
     elem.dataset.id = item.id;
     elem.dataset.type = item.type;
+  }
+
+  showError(errorType) {
+    let errorTimeOut = null;
+    this.groupMessage.innerText = "";
+    this.groupMessage.classList.remove("hidden");
+    switch (errorType) {
+      case "duplicate": {
+        this.groupMessage.innerText = "This group already exists!";
+        break;
+      }
+      case "empty": {
+        this.groupMessage.innerText = "Enter the group name.";
+        break;
+      }
+    }
+    if (errorTimeOut) clearTimeout(errorTimeOut);
+    errorTimeOut = setTimeout(() => (this.groupMessage.innerText = ""), 2500);
   }
   selectIcon(e) {
     const target = e.target;
@@ -155,8 +191,8 @@ export class Navigation {
       }
       this.groupList.append(item);
     });
-    this.addNewTaskContainer.append(this.iconSelector);
-    this.groupList.append(this.addNewTaskContainer);
+    this.addGroupContainer.append(this.iconSelector);
+    this.groupList.append(this.addGroupContainer, this.groupMessage);
   }
 
   render() {
