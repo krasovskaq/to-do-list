@@ -71,7 +71,8 @@ export class TaskListViewer {
 
   createTaskCard() {
     this.listOfTask.forEach((task) => {
-      const item = createElement("li", "task-list__item");
+      const priority = task.priority;
+      const item = createElement("li", `task-list__item ${priority}`);
       const checkbox = createElement("input", `task-list__box`);
       const label = createElement("label", "task-list__label");
 
