@@ -2,7 +2,7 @@
     display: grid;
     background-color: var(--bg-nav);
     grid-template-rows: 1fr 1fr;
-    font-weight: var(--fw-bold);
+    font-family: NunitoSans-bold;
 }
 
 .nav__list {

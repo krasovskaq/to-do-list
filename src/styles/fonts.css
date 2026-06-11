@@ -4,3 +4,17 @@
     font-weight: 400;
     font-style: normal;
 }
+
+@font-face {
+    font-family: "NunitoSans-bold";
+    src: url("../assets/fonts/NunitoSans-VariableFont.woff2") format("woff2");
+    font-weight: 800;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "NunitoSans-extra";
+    src: url("../assets/fonts/NunitoSans-VariableFont.woff2") format("woff2");
+    font-weight: 900;
+    font-style: normal;
+}

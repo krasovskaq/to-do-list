@@ -8,9 +8,10 @@
     --fs-normal-big: 20px;
 
     /* FONT WEIGHT */
-    --fw-normal: 400;
-    --fw-bold: 600;
-
+    --fw-400: 400;
+    --fw-600: 600;
+    --fw-800: 800;
+    --fw-900: 900;
     /* FONT COLOR */
 
     --font-color-200: hsl(0, 0%, 75%);
@@ -51,7 +52,7 @@
     }
 
     to {
-        transform: translateX(20%);
+        transform: translateX(55%);
         opacity: 0;
     }
 }
@@ -64,7 +65,7 @@
     }
 
     to {
-        transform: translateY(-20%);
+        transform: translateY(-45%);
         opacity: 0;
     }
 }
@@ -76,9 +77,8 @@ button {
 }
 
 body {
-
     display: grid;
-    grid-template-columns: 20% 2fr;
+    grid-template-columns: 20% 50% 1fr;
     height: 100vh;
     color: var(--font-color-600);
     font-family: "NunitoSans";
@@ -90,7 +90,13 @@ body {
 
 .section {
     height: 100%;
-    padding: 2rem 5rem;
+    padding: 2rem 8rem;
+
+}
+
+.title {
+    font-family: "NunitoSans-extra";
+
 }
 
 .hide-top {

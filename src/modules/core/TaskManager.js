@@ -49,6 +49,7 @@ export class TaskCreator {
       projectID: null,
       sectionID: null,
       description: "",
+      isRepeated: false,
       order: Date.now(),
     };
   }

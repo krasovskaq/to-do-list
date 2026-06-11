@@ -93,7 +93,7 @@ export class TaskListViewer {
         task.taskName,
       );
 
-      let upTo;
+      let upTo = "";
 
       if (task.dueDate && task.dueTime) {
         upTo = format(task.date, "'do up to' d MMM yyyy, HH:mm", {
@@ -102,9 +102,13 @@ export class TaskListViewer {
       } else if (task.dueTime) {
         upTo = "do up to " + task.dueTime;
       } else if (task.dueDate) {
-        upTo = format(task.date, "'do up to' d MMM yyyy", { locale: enUS });
+        upTo = format(task.date, "d MMM yyyy", { locale: enUS });
       }
 
+      if (task.isRepeated) {
+        upTo +=
+          '<svg class="task-item__repeat"><use href="#icon-repeat"></use></svg>';
+      }
       const dueTime =
         task.dueTime || task.dueDate
           ? createElement("span", "task-list__task-time", ` ${upTo}`)
@@ -119,7 +123,7 @@ export class TaskListViewer {
 
       item.addEventListener("click", (e) => {
         console.log(e.target.tagName);
-        if (e.target.tagName === "LI" || e.target.tagName === "DIV") {
+        if (e.target.tagName !== "INPUT" && !e.target.closest("button")) {
           this.onEditClick(task);
         }
       });
@@ -129,9 +133,9 @@ export class TaskListViewer {
         setTimeout(() => this.onTaskDelete(task.id), 500);
       });
 
-      label.append(checkbox, taskTitle);
-      navigationContainer.append(label, deleteTask);
-      item.append(navigationContainer, dueTime);
+      label.append(taskTitle, dueTime);
+      navigationContainer.append(checkbox, label);
+      item.append(navigationContainer, deleteTask);
 
       this.sectionList.append(item);
     });
@@ -139,6 +143,7 @@ export class TaskListViewer {
 
   completeTask(e, task, item) {
     const checkbox = e.target;
+
     console.log(checkbox.checked);
     task.completed = checkbox.checked;
     item.classList.toggle("task-list__item--checked");
