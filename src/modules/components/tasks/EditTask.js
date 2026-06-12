@@ -327,9 +327,12 @@ export class EditTask {
     const taskNameValue = document.querySelector(
       '[data-type="taskName"]',
     ).value;
-
-    const groupValue = document.querySelector('[data-type="groupName"]').value;
-
+    const groupList = this.handlers.getGroupList();
+    const matchedGroup = groupList.find((group) => {
+      group.id === document.querySelector('[data-type="groupName"]').value;
+    });
+    const groupValue = matchedGroup ?? this.task.group;
+    console.log(groupValue);
     const dueDateValue = document.querySelector('[data-type="dueDate"]').value
       ? document.querySelector('[data-type="dueDate"]').value
       : "";
