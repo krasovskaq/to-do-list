@@ -1,172 +1,20 @@
 import { parseISO, format } from "date-fns";
 import { createElement } from "../../utils/helper.js";
 export class EditTask {
-  constructor({
-    container,
-    onSaveNewTask,
-    onUpdate,
-    openWidget,
-    closeWidget,
-    onApply,
-    getGroupList,
-  }) {
-    this.container = container;
+  constructor(options = {}) {
+    this.container = options.container;
     this.task = null;
-    this.dialog = createElement("dialog", "edit-task");
-    this.onSaveNewTask = onSaveNewTask;
-    this.onUpdate = onUpdate;
-    this.openWidget = openWidget;
-    this.closeWidget = closeWidget;
-    this.onApply = onApply;
-    this.getGroupList = getGroupList;
-    this.form = createElement("form", "edit-task__form");
-    this.headerContainer = createElement("div", "edit-task__header");
-    this.formHeader = [
-      {
-        element: "div",
-        type: "group",
-        cls: "edit-task__group-search group-search",
-      },
-      {
-        element: "button",
-        type: "close",
-        cls: "edit-task__button-close",
-        text: () => "X",
-      },
-    ];
-
-    this.formList = [
-      {
-        element: "input",
-        type: "taskName",
-        cls: "edit-task__task-input taskName",
-        text: () => (this.task?.taskName ? this.task.taskName : null),
-      },
-
-      {
-        element: "input",
-        type: "dueDate",
-        cls: `edit-task__task-input dueDate`,
-        text: () =>
-          this.task?.dueDate ? format(this.task?.dueDate, "yyyy-MM-dd") : null,
-      },
-
-      {
-        element: "input",
-        type: "dueTime",
-        cls: `edit-task__task-input dueTime`,
-        text: () => (this.task?.dueTime ? this.task.dueTime : null),
-      },
-
-      {
-        element: "textarea",
-        type: "description",
-        cls: `edit-task__task-desc description`,
-        text: () => (this.task?.description ? this.task.description : null),
-      },
-    ];
-
-    this.priority = [
-      { value: "low", text: "Low" },
-      { value: "mid", text: "Mid" },
-      { value: "high", text: "High" },
-    ];
-
-    this.dialog.addEventListener("click", (e) => {
-      const isCalendarClick =
-        e.target.closest(".edit-task__task-input.dueDate") ||
-        e.target.closest(".calendar");
-
-      const isClearClick = e.target.closest(".edit-task__remove-button");
-      const isTimeClick =
-        e.target.closest(".edit-task__task-input.dueTime") ||
-        e.target.closest(".time-widget");
-
-      if (isClearClick) return;
-      if (isCalendarClick) {
-        this.openWidget("calendar-widget", this.task);
-        this.closeWidget("time-widget");
-      } else if (isTimeClick) {
-        this.openWidget("time-widget", this.task);
-        this.closeWidget("calendar-widget");
-      } else {
-        this.closeWidget();
-      }
-    });
+    this.handlers = {
+      onSave: options.onSaveNewTask,
+      onUpdate: options.onUpdate,
+      onApply: options.onApply,
+      getGroupList: options.getGroupList,
+      openWidget: options.openWidget,
+      closeWidget: options.closeWidget,
+    };
   }
 
-  init() {
-    this.createModalContent();
-    this.dialog.append(this.form);
-    this.container.append(this.dialog);
-  }
-
-  showModal(task) {
-    if (task) {
-      this.task = task;
-    }
-    this.putTaskInForm();
-    this.dialog.showModal();
-  }
-
-  hideModal() {
-    this.task = null;
-    this.dialog.close();
-  }
-
-  putTaskInForm() {
-    this.formHeader.forEach((elem) => {
-      const arrayOfClass = elem.cls.split(" ").join(".");
-      const element = document.querySelector(`.${arrayOfClass}`);
-      console.log(element);
-      if (elem.text) {
-        element.innerText = "";
-        element.innerText = elem.text();
-      }
-
-      if (elem.type === "group") {
-        console.log(arrayOfClass);
-        console.log(element);
-        const child = element.querySelector("input");
-
-        child.value = this.task.group;
-        console.log(this.task.group);
-      }
-    });
-
-    this.formList.forEach((elem) => {
-      const classOfEl = elem.cls.split(" ").join(".");
-
-      const element = document.querySelector(`.${classOfEl}`);
-
-      if (elem.element !== "input") {
-        element.innerText = elem.text ? elem.text() : "";
-        const button = createElement("button", "remove_button", "x");
-      } else {
-        element.value = elem.text();
-      }
-
-      const flags = document.querySelectorAll(".priority-flags__input");
-      flags.forEach((flag) => {
-        if (this.task?.priority === flag.value) {
-          flag.checked = true;
-        }
-      });
-    });
-  }
-
-  isTaskFormCorrect() {
-    const taskName = document.querySelector('[data-type="taskName"]');
-    const taskNameValue = document.querySelector(
-      '[data-type="taskName"]',
-    ).value;
-    if (taskNameValue.length < 1) {
-      taskName.placeholder = "Enter the task name!";
-      return false;
-    } else {
-      return true;
-    }
-  }
+  // ==== INIT ====
   createModalContent() {
     this.formHeader.forEach((item) => {
       const elem = createElement(item.element, item.cls, "None");
@@ -178,26 +26,18 @@ export class EditTask {
           const isCorrect = this.isTaskFormCorrect();
           if (isCorrect) {
             this.sendNewTask();
-            this.onApply();
+            this.handlers.onApply();
             setTimeout(() => this.hideModal(), 100);
           }
         });
       }
       if (item.type === "group") {
         elem.innerHTML = "";
-        const searchInput = createElement("input", "group-search__input");
-        searchInput.placeholder = "Group";
-        searchInput.dataset.type = "groupName";
-        searchInput.addEventListener("input", (e) => this.searchGroup(e));
-        searchInput.addEventListener("keydown", (e) => this.autoSelectGroup(e));
-        const search = createElement(
-          "dialog",
-          "group-search__result group-search__result--hidden",
-        );
 
-        search.addEventListener("click", (e) => this.selectGroup(e));
+        this.searchInput.placeholder = "Group";
+        this.searchInput.dataset.type = "groupName";
 
-        elem.append(searchInput, search);
+        elem.append(this.searchInput, this.searchResult);
       }
       this.headerContainer.append(elem);
     });
@@ -273,12 +113,179 @@ export class EditTask {
     });
   }
 
+  initElements() {
+    this.formHeader = [
+      {
+        element: "div",
+        type: "group",
+        cls: "edit-task__group-search group-search",
+      },
+      {
+        element: "button",
+        type: "close",
+        cls: "edit-task__button-close",
+        text: () => "X",
+      },
+    ];
+
+    this.formList = [
+      {
+        element: "input",
+        type: "taskName",
+        cls: "edit-task__task-input taskName",
+        text: () => (this.task?.taskName ? this.task.taskName : null),
+      },
+
+      {
+        element: "input",
+        type: "dueDate",
+        cls: `edit-task__task-input dueDate`,
+        text: () =>
+          this.task?.dueDate ? format(this.task?.dueDate, "yyyy-MM-dd") : null,
+      },
+
+      {
+        element: "input",
+        type: "dueTime",
+        cls: `edit-task__task-input dueTime`,
+        text: () => (this.task?.dueTime ? this.task.dueTime : null),
+      },
+
+      {
+        element: "textarea",
+        type: "description",
+        cls: `edit-task__task-desc description`,
+        text: () => (this.task?.description ? this.task.description : null),
+      },
+    ];
+
+    this.priority = [
+      { value: "low", text: "Low" },
+      { value: "mid", text: "Mid" },
+      { value: "high", text: "High" },
+    ];
+    this.dialog = createElement("div", "edit-task--closed");
+    this.form = createElement("form", "edit-task__form");
+    this.headerContainer = createElement("div", "edit-task__header");
+    this.searchResult = createElement("dialog", "group-search__result");
+    this.searchInput = createElement("input", "group-search__input");
+    this.dialog.append(this.form);
+    this.container.append(this.dialog);
+  }
+  initEvents() {
+    this.searchInput.addEventListener("input", (e) => this.searchGroup(e));
+    this.searchInput.addEventListener("keydown", (e) =>
+      this.autoSelectGroup(e),
+    );
+
+    this.searchResult.addEventListener("click", (e) => this.selectGroup(e));
+    this.dialog.addEventListener("click", (e) => {
+      const isCalendarClick =
+        e.target.closest(".edit-task__task-input.dueDate") ||
+        e.target.closest(".calendar");
+
+      const isClearClick = e.target.closest(".edit-task__remove-button");
+      const isTimeClick =
+        e.target.closest(".edit-task__task-input.dueTime") ||
+        e.target.closest(".time-widget");
+
+      if (isClearClick) return;
+      if (isCalendarClick) {
+        this.handlers.openWidget("calendar-widget", this.task);
+        this.handlers.closeWidget("time-widget");
+      } else if (isTimeClick) {
+        this.handlers.openWidget("time-widget", this.task);
+        this.handlers.closeWidget("calendar-widget");
+      } else {
+        this.handlers.closeWidget();
+      }
+    });
+  }
+
+  init() {
+    this.initElements();
+    this.initEvents();
+    this.createModalContent();
+  }
+
+  // ==== EDITOR ====
+  showModal(task) {
+    if (task) {
+      this.task = task;
+    }
+    this.putTaskInForm();
+    this.dialog.classList.remove("edit-task--closed");
+    this.dialog.classList.add("edit-task");
+  }
+
+  hideModal() {
+    this.task = null;
+    this.dialog.classList.add("edit-task--closed");
+    this.dialog.classList.remove("edit-task");
+    this.searchResult.close();
+  }
+
+  putTaskInForm() {
+    this.formHeader.forEach((elem) => {
+      const arrayOfClass = elem.cls.split(" ").join(".");
+      const element = document.querySelector(`.${arrayOfClass}`);
+      console.log(element);
+      if (elem.text) {
+        element.innerText = "";
+        element.innerText = elem.text();
+      }
+
+      if (elem.type === "group") {
+        console.log(arrayOfClass);
+        console.log(element);
+        const child = element.querySelector("input");
+
+        child.value = this.task.group;
+      }
+    });
+
+    this.formList.forEach((elem) => {
+      const classOfEl = elem.cls.split(" ").join(".");
+
+      const element = document.querySelector(`.${classOfEl}`);
+
+      if (elem.element !== "input") {
+        element.innerText = elem.text ? elem.text() : "";
+        const button = createElement("button", "remove_button", "x");
+      } else {
+        element.value = elem.text();
+      }
+
+      const flags = document.querySelectorAll(".priority-flags__input");
+      flags.forEach((flag) => {
+        if (this.task?.priority === flag.value) {
+          flag.checked = true;
+        }
+      });
+    });
+  }
+
+  isTaskFormCorrect() {
+    const taskName = document.querySelector('[data-type="taskName"]');
+    const taskNameValue = document.querySelector(
+      '[data-type="taskName"]',
+    ).value;
+    if (taskNameValue.length < 1) {
+      taskName.placeholder = "Enter the task name!";
+      return false;
+    } else {
+      return true;
+    }
+  }
+
   clearInput(e) {
     const target = e.target;
     const item = document.querySelector(`.${target.dataset.input}`);
     item.value = "";
     console.log(target.dataset.type);
   }
+
+  // ==== GROUP SEARCH ====
 
   autoSelectGroup(e) {
     if (e.key === "Enter") {
@@ -299,7 +306,7 @@ export class EditTask {
 
   searchGroup(e) {
     const value = e.target.value;
-    const listOfGroups = this.getGroupList();
+    const listOfGroups = this.handlers.getGroupList();
 
     const results = listOfGroups.filter((group) => {
       const query = value.toLowerCase();
@@ -315,6 +322,7 @@ export class EditTask {
     search.show();
   }
 
+  // ==== TASK UPDATE ====
   sendNewTask() {
     const taskNameValue = document.querySelector(
       '[data-type="taskName"]',
@@ -336,7 +344,7 @@ export class EditTask {
     }
     const taskData = {
       taskName: taskNameValue,
-      // group: document.querySelector('[data-type="group"]').value,
+
       group: groupValue,
       dueDate: dueDateValue,
       dueTime: dueTimeValue,
@@ -344,40 +352,9 @@ export class EditTask {
     };
 
     if (this.task) {
-      this.onUpdate(this.task.id, taskData);
+      this.handlers.onUpdate(this.task.id, taskData);
     } else {
-      this.onSaveNewTask(taskData);
+      this.handlers.onSave(taskData);
     }
-
-    // console.log(inputs);
-    // if (this.task) {
-    //   inputs.forEach((input) => {
-    //     const type = input.dataset.type;
-    //     const value = input.value;
-    //     console.log(type);
-    //     console.log(value);
-    //     if (typeof this.onUpdate === "function") {
-    //       console.log(this.task.id);
-    //       this.onUpdate(this.task.id, { type, value });
-    //     }
-    //     flags.forEach((flag) => {
-    //       if (flag.checked) {
-    //         const type = flag.dataset.type;
-    //         const value = flag.value;
-    //         this.onUpdate(this.task.id, { type, value });
-    //       }
-    //     });
-    //     return {
-    //       id: this.task.id,
-    //       type: value,
-    //     };
-    //   });
-    // } else {
-    //   let task = {}
-    //   inputs.forEach((input) => {
-
-    //   });
-
-    //   }
   }
 }
