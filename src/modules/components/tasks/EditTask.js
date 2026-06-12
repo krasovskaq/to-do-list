@@ -164,7 +164,7 @@ export class EditTask {
       { value: "mid", text: "Mid" },
       { value: "high", text: "High" },
     ];
-    this.dialog = createElement("div", "edit-task--closed");
+    this.dialog = createElement("div", "edit-task");
     this.form = createElement("form", "edit-task__form");
     this.headerContainer = createElement("div", "edit-task__header");
     this.searchResult = createElement("dialog", "group-search__result");
@@ -214,14 +214,13 @@ export class EditTask {
       this.task = task;
     }
     this.putTaskInForm();
-    this.dialog.classList.remove("edit-task--closed");
-    this.dialog.classList.add("edit-task");
+    this.dialog.classList.add("edit-task--opened");
   }
 
   hideModal() {
     this.task = null;
-    this.dialog.classList.add("edit-task--closed");
-    this.dialog.classList.remove("edit-task");
+
+    this.dialog.classList.remove("edit-task--opened");
     this.searchResult.close();
   }
 

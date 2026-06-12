@@ -71,6 +71,8 @@
 }
 
 
+
+
 input,
 button {
     font-family: inherit;
@@ -78,7 +80,7 @@ button {
 
 body {
     display: grid;
-    grid-template-columns: 20% 50% 1fr;
+    grid-template-columns: 20% 2fr;
     height: 100vh;
     color: var(--font-color-600);
     font-family: "NunitoSans";
@@ -86,6 +88,12 @@ body {
     font-size: var(--fs-normal-big);
     user-select: none;
     background-color: var(--bg-main);
+}
+
+.main {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
 }
 
 .section {
