@@ -319,6 +319,7 @@ export class EditTask {
       search.append(guess);
     });
     search.show();
+    this.searchInput.focus();
   }
 
   // ==== TASK UPDATE ====
@@ -326,7 +327,9 @@ export class EditTask {
     const taskNameValue = document.querySelector(
       '[data-type="taskName"]',
     ).value;
+
     const groupValue = document.querySelector('[data-type="groupName"]').value;
+
     const dueDateValue = document.querySelector('[data-type="dueDate"]').value
       ? document.querySelector('[data-type="dueDate"]').value
       : "";
