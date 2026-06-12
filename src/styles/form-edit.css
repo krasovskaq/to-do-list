@@ -20,6 +20,32 @@
     opacity: 1;
 }
 
+.group-search__input,
+.edit-task__task-input,
+.edit-task__remove-button,
+.edit-task__button-close {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    min-height: 30px;
+}
+
+.group-search__input:hover,
+.edit-task__task-input:hover {
+    box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.3);
+
+}
+
+.group-search__input:focus,
+.edit-task__task-input:focus {
+    border: none;
+    box-shadow: 0 1px 0 0 black;
+
+
+}
+
+
+
 .edit-task__form {
     display: flex;
     gap: 2rem;
@@ -28,11 +54,7 @@
     padding: 3rem 2rem;
 }
 
-.group-search__input {
-    background-color: transparent;
-    border: none;
-    outline: none;
-}
+
 
 .edit-task__group-search {
     position: relative;
@@ -62,14 +84,10 @@
     font-size: 1rem;
 }
 
-.edit-task__task-desc,
-.edit-task__task-input {
-    border-radius: var(--br-12);
-}
+
 
 .edit-task__task-input {
     width: 100%;
-    padding: 1rem;
 }
 
 .edit-task__task-desc {
@@ -80,17 +98,10 @@
 }
 
 .taskName {
-    padding: 0;
     font-size: 1.2rem;
-    background-color: var(--bg-main);
-    border: none;
+
 }
 
-.taskName:focus,
-.taskName:active {
-    outline: none;
-    border: none;
-}
 
 .edit-task__task-div {
     display: flex;
@@ -104,7 +115,7 @@
     height: 30px;
     left: 95%;
     border: none;
-    background-color: var(--bg-main);
+
 
 }
 
