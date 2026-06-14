@@ -54,7 +54,7 @@ export class EditTask {
         const removeButton = createElement(
           "button",
           "edit-task__remove-button remove-button",
-          "x",
+          `<svg class="edit-task__remove-icon"><use href="#icon-x" data-type="selector" data-icon="plus"></use></svg>`,
         );
         removeButton.type = "button";
         removeButton.dataset.input = item.type;
@@ -132,7 +132,8 @@ export class EditTask {
         element: "button",
         type: "close",
         cls: "edit-task__button-close",
-        text: () => "X",
+        text: () =>
+          `<svg class="edit-task__close-icon"><use href="#icon-x" data-type="selector" data-icon="plus"></use></svg>`,
       },
     ];
 
@@ -239,7 +240,7 @@ export class EditTask {
       console.log(element);
       if (elem.text) {
         element.innerText = "";
-        element.innerText = elem.text();
+        element.innerHTML = elem.text();
       }
 
       if (elem.type === "group") {
@@ -258,7 +259,6 @@ export class EditTask {
 
       if (elem.element !== "input") {
         element.innerText = elem.text ? elem.text() : "";
-        const button = createElement("button", "remove_button", "x");
       } else {
         element.value = elem.text();
       }
@@ -286,7 +286,7 @@ export class EditTask {
   }
 
   clearInput(e) {
-    const target = e.target;
+    const target = e.target.closest("button");
     const item = document.querySelector(`.${target.dataset.input}`);
     item.value = "";
     console.log(target.dataset.type);
