@@ -29,8 +29,12 @@ export class CalendarWidget {
     this.isOpen = false;
     this.onOpen = onOpen;
     this.calendar = createElement("dialog", "calendar");
-    this.title = createElement("h3", "calendar__month", this.monthName);
-    this.yearDiv = createElement("h3", "calendar__year", this.year);
+    this.title = createElement(
+      "h3",
+      "calendar__month",
+      this.monthName + " " + this.year,
+    );
+
     this.nav = createElement("div", "calendar__nav");
 
     this.weekPanel = createElement("div", "calendar__weekdays");
@@ -39,13 +43,13 @@ export class CalendarWidget {
       {
         tag: "button",
         cls: "calendar__nav-button prev",
-        text: "<",
+        text: `<svg class="calendar__svg-icon"><use href="#icon-chevron-left" data-type="selector" data-icon="plus"></use></svg>`,
         type: "prev",
       },
       {
         tag: "button",
         cls: "calendar__nav-button next",
-        text: ">",
+        text: `<svg class="calendar__svg-icon"><use href="#icon-chevron-right" data-type="selector" data-icon="plus"></use></svg>`,
         type: "next",
       },
     ];
@@ -66,7 +70,6 @@ export class CalendarWidget {
     this.task = task;
     this.renderDays();
     this.renderMonth();
-    this.renderYear();
     this.calendar.show();
   }
 
@@ -100,7 +103,7 @@ export class CalendarWidget {
     this.calendar.append(
       this.title,
       this.nav,
-      this.yearDiv,
+
       this.weekPanel,
       this.daysDiv,
     );
@@ -108,11 +111,9 @@ export class CalendarWidget {
 
   // RENDER
   renderMonth() {
-    this.title.innerText = this.monthName;
+    this.title.innerText = this.monthName + " " + this.year;
   }
-  renderYear() {
-    this.yearDiv.innerText = this.year;
-  }
+
   renderDays() {
     const daysGrid = this.getDays();
     const currentDate = this.currentDate;
@@ -163,9 +164,6 @@ export class CalendarWidget {
 
       this.monthName = format(date, "MMM", { locale: enUS });
       this.currentDate = date;
-      this.renderMonth();
-      this.renderYear();
-      this.renderDays();
     } else {
       const date = addMonths(new Date(this.year, this.month), 1);
 
@@ -174,10 +172,9 @@ export class CalendarWidget {
 
       this.monthName = format(date, "MMM", { locale: enUS });
       this.currentDate = date;
-      this.renderMonth();
-      this.renderYear();
-      this.renderDays();
     }
+    this.renderMonth();
+    this.renderDays();
   }
 
   setNewDate(dateObj) {

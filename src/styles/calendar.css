@@ -1,37 +1,68 @@
 .calendar__day.prev,
 .calendar__day.next {
+    padding: 0;
     background-color: grey;
 }
 
 .calendar {
+    display: flex;
+    flex-direction: column;
     position: absolute;
-    top: 200px;
+    padding: .5rem;
+    gap: 2px;
+    top: 210px;
     left: 30px;
-    width: 250px;
-    height: 230px;
+    width: 200px;
+    height: 215px;
+    font-size: 13px;
     background-color: var(--bg-nav);
     border-radius: var(--br-12);
+    border: none;
+}
+
+.calendar__month,
+.calendar__year {
+    align-self: center;
+}
+
+
+.calendar__month {
+    font-size: .9em;
+}
+
+.calendar__year,
+.calendar__weekdays {
+    font-size: .8em;
 }
 
 .calendar__weekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    padding-bottom: .5rem;
+    font-weight: var(--fw-600);
+
     user-select: none;
+
 }
 
 .calendar__weekday,
 .calendar__day {
     display: flex;
     justify-content: center;
+
+
 }
 
 .calendar__days {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    grid-template-rows: repeat(6, 1fr);
+    grid-template-columns: repeat(7, 24px);
+    grid-template-rows: repeat(6, 24px);
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    font-size: .7rem;
     cursor: pointer;
 }
+
 
 .calendar__days--today {
     background-color: blue;
@@ -41,11 +72,27 @@
     background-color: rgba(0, 0, 255, 0.5);
 }
 
+.calendar__day {
+    border-radius: 5px;
+}
+
+.calendar__day:hover {
+    background-color: blue;
+}
+
 .calendar__nav {
     display: flex;
+    height: 15px;
     justify-content: space-between;
 }
 
 .calendar__nav-button {
-    padding: 5px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.calendar__svg-icon {
+    width: 12px;
+    height: 12px;
 }
