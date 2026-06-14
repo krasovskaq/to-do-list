@@ -69,12 +69,15 @@ export class EditTask {
       }
       if (item.cls.includes("dueDate")) {
         elem.dataset.widget = "calendar-widget";
+        elem.placeholder = "Date";
       }
       if (item.cls.includes("dueTime")) {
         elem.dataset.widget = "time-widget";
+        elem.placeholder = "Time";
       }
 
       if (item.type === "description") {
+        elem.placeholder = "Description";
         const flags = createElement(
           "div",
           `edit-task__priority-flags priority-flags`,

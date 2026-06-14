@@ -51,6 +51,7 @@
     flex-direction: column;
     height: 100%;
     padding: 3rem 2rem;
+    font-size: .9rem;
 }
 
 
@@ -117,8 +118,7 @@
 
 .edit-task__task-desc {
     min-height: 80px;
-    padding: 1rem;
-    font-size: 1rem;
+    padding: 0 1rem 0 0;
     line-height: 1.5;
     font-weight: var(--fw-400);
 
