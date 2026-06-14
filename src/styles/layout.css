@@ -39,6 +39,7 @@
     --accent-blue: hsl(196, 35%, 50%);
     --accent-orange: hsl(29, 100%, 70%);
     --accent-red: hsl(0, 46%, 55%);
+    --accent-dark-blue: hsl(212, 100%, 24%);
     /* BACKGROUND */
     --bg-blue-accent: hsl(212, 55%, 92%);
 
@@ -48,6 +49,7 @@
 
 
     --blue-100: hsla(211, 70%, 71%, 0.192);
+
     --grey-100: hsl(0, 0%, 92%);
 
 

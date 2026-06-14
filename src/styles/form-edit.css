@@ -31,15 +31,15 @@
 }
 
 .group-search__input:hover,
-.edit-task__task-input:hover {
-    box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.3);
-
+.edit-task__task-input:hover,
+.edit-task__task-desc {
+    box-shadow: 0 1px 0 0 var(--bg-blue-accent)
 }
 
 .group-search__input:focus,
 .edit-task__task-input:focus {
     border: none;
-    box-shadow: 0 1px 0 0 black;
+    box-shadow: 0 1px 0 0 var(--font-color-600);
 
 
 }
@@ -91,7 +91,7 @@
 }
 
 .group-search__guess:hover {
-    background-color: rgb(197, 201, 202);
+    background-color: var(--blue-hover-secondary);
 }
 
 .group-search__guess:active {
@@ -148,7 +148,7 @@
 }
 
 .edit-task__task-desc:focus {
-    box-shadow: 0 1px 0 0 rgb(0, 0, 0);
+    box-shadow: 0 1px 0 0 var(--font-color-600);
 
 }
 
