@@ -32,6 +32,13 @@
     --white: hsl(0, 0%, 100%);
     --border: hsl(210, 14%, 90%);
 
+
+    /* === ACCENTS   ===*/
+
+    --accent-neutral: hsl(185, 6%, 66%);
+    --accent-blue: hsl(196, 35%, 50%);
+    --accent-orange: hsl(29, 100%, 70%);
+    --accent-red: hsl(0, 46%, 55%);
     /* BACKGROUND */
     --bg-blue-accent: hsl(212, 55%, 92%);
 
@@ -77,7 +84,6 @@
         opacity: 0;
     }
 }
-
 
 
 

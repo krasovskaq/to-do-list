@@ -84,6 +84,11 @@ export class EditTask {
         flags.append(title);
         for (let i = 0; i < 3; i++) {
           const label = createElement("label", "priority-flags__label");
+          const flagIcon = createElement(
+            "span",
+            "priority-flags__icon",
+            `<svg class="priority-flags__svg"><use href="#icon-flag-triangle-right" data-type="selector" data-icon="plus"></use></svg>`,
+          );
           const input = createElement(
             "input",
             "priority-flags__input",
@@ -97,7 +102,7 @@ export class EditTask {
           input.dataset.type = "priority";
           input.type = "radio";
           input.name = "task-priority";
-          label.append(input, span);
+          label.append(input, flagIcon, span);
           flagsContainer.append(label);
         }
         flags.append(flagsContainer);
