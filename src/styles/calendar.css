@@ -5,11 +5,9 @@
 }
 
 .calendar {
-    display: flex;
-    flex-direction: column;
+
     position: absolute;
     padding: .5rem;
-    gap: 2px;
     top: 210px;
     left: 30px;
     width: 200px;
@@ -18,6 +16,15 @@
     background-color: var(--white);
     border-radius: var(--br-12);
     border: none;
+}
+
+.calendar[open] {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+
+    gap: 2px;
+
 
 }
 
@@ -68,7 +75,7 @@
 
 .calendar__days--active,
 .calendar__days--today {
-    background-color: var(--bg-blue-accent);
+    background-color: var(--bg-surface-accent);
 }
 
 .calendar__day {

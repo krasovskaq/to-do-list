@@ -6,7 +6,7 @@
     height: 100%;
 
     opacity: 0;
-    overflow: auto;
+    overflow: hidden;
     border: none;
     background-color: var(--bg-surface-secondary);
 
@@ -43,7 +43,6 @@
 
 
 }
-
 
 
 .edit-task__form {
@@ -117,10 +116,35 @@
 }
 
 .edit-task__task-desc {
-    height: 100%;
-    padding-left: 1rem;
-    padding-top: 1rem;
+    min-height: 80px;
+    padding: 1rem;
     font-size: 1rem;
+    line-height: 1.5;
+    font-weight: var(--fw-400);
+
+    border: none;
+    box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+    outline: none;
+    resize: vertical;
+    background-color: transparent;
+
+
+}
+
+.edit-task__task-desc::-webkit-scrollbar {
+    width: 10px;
+    background-color: var(--bg-blue-surface-primary);
+}
+
+.edit-task__task-desc::-webkit-scrollbar-thumb {
+    border-radius: var(--br-5);
+    background-color: var(--bg-blue-accent);
+}
+
+.edit-task__task-desc:focus {
+    box-shadow: 0 1px 0 0 rgb(0, 0, 0);
+
 }
 
 .taskName {
