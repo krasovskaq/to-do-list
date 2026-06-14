@@ -75,7 +75,7 @@
 
 .calendar__days--active,
 .calendar__days--today {
-    background-color: var(--bg-surface-accent);
+    background-color: var(--bg-blue-accent);
 }
 
 .calendar__day {
