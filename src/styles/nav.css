@@ -1,6 +1,6 @@
 .nav {
     display: grid;
-    background-color: var(--bg-nav);
+    background-color: var(--bg-blue-accent);
     grid-template-rows: 1fr 1fr;
     font-family: NunitoSans-bold;
 }

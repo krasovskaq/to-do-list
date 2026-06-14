@@ -24,15 +24,22 @@
 
     /* === BASE THEME ===*/
 
-    /* BACKGROUND */
-    --bg-nav: hsl(212, 55%, 92%);
-    --bg-main: hsl(210, 20%, 98%);
+    --bg-surface-primary: hsl(210, 20%, 98%);
+    --bg-surface-secondary: hsl(210, 16%, 95%);
+    --blue-surface-accent: rgb(230, 234, 236);
+    --blue-font-secondary: hsl(210, 10%, 40%);
+    --blue-hover-secondary: hsl(210, 10%, 90%);
+    --white: hsl(0, 0%, 100%);
+    --border: hsl(210, 14%, 90%);
 
+    /* BACKGROUND */
+    --bg-blue-accent: hsl(212, 55%, 92%);
+    --bg-blue-surface-primary: hsl(210, 20%, 98%);
+    --bg-blue-surface-secondary: hsl(210, 16%, 95%);
     /* COLORS */
 
 
     --blue-100: hsla(211, 70%, 71%, 0.192);
-
     --grey-100: hsl(0, 0%, 92%);
 
 

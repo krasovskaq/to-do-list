@@ -1,7 +1,7 @@
 .calendar__day.prev,
 .calendar__day.next {
     padding: 0;
-    background-color: grey;
+    background-color: var(--blue-surface-accent);
 }
 
 .calendar {
@@ -13,11 +13,12 @@
     top: 210px;
     left: 30px;
     width: 200px;
-    height: 215px;
+    height: 220px;
     font-size: 13px;
-    background-color: var(--bg-nav);
+    background-color: var(--white);
     border-radius: var(--br-12);
     border: none;
+
 }
 
 .calendar__month,
@@ -64,12 +65,10 @@
 }
 
 
-.calendar__days--today {
-    background-color: blue;
-}
 
-.calendar__days--active {
-    background-color: rgba(0, 0, 255, 0.5);
+.calendar__days--active,
+.calendar__days--today {
+    background-color: var(--bg-blue-accent);
 }
 
 .calendar__day {
@@ -77,7 +76,7 @@
 }
 
 .calendar__day:hover {
-    background-color: blue;
+    background-color: var(--blue-hover-secondary);
 }
 
 .calendar__nav {
