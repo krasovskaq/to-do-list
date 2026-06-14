@@ -68,12 +68,38 @@
 
 
 .group-search__result {
+
     position: absolute;
+    padding: 5px;
+    top: 35px;
     height: 100px;
-    width: 100px;
+    width: 100%;
+    z-index: 999;
+    overflow: auto;
 
-    z-index: 9999;
+    border: none;
+    border-radius: var(--br-5);
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.164);
+    background-color: rgb(230, 234, 236);
 
+}
+
+.group-search__guess {
+    font-size: .9rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.247);
+    padding: .2rem;
+}
+
+.group-search__guess:hover {
+    background-color: rgb(197, 201, 202);
+}
+
+.group-search__guess:active {
+    transform: scaleX(0.98);
+}
+
+.group-search__guess:last-child {
+    border: none;
 }
 
 .edit-task__button-close {
