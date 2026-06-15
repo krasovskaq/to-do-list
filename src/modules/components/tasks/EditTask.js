@@ -134,12 +134,13 @@ export class EditTask {
     const repeat = elem;
     repeat.innerHTML = "";
     const title = createElement("h3", "repeat__title", "Repeat");
-    const repeatContainer = createElement(
-      "div",
-      "repeat__selector",
+    const repeatContainer = createElement("div", "repeat__selector");
+    const repeatOptions = createElement("dialog", "repeat__options");
+    const repeatSelectedOption = createElement(
+      "p",
+      "repeat__selected-option",
       "Don't repeat",
     );
-    const repeatOptions = createElement("dialog", "repeat__options");
     const optionsList = [
       {
         option: "none",
@@ -164,10 +165,13 @@ export class EditTask {
     ];
     optionsList.forEach((option) => {
       const item = createElement("p", "repeat__option", option.value);
-      item.addEventListener("click", () => setRepeat());
+      item.addEventListener("click", () => {
+        repeatSelectedOption.innerText = option.value;
+        this.setRepeat(option);
+      });
       repeatOptions.append(item);
     });
-    repeatContainer.append(repeatOptions);
+    repeatContainer.append(repeatSelectedOption, repeatOptions);
 
     repeat.append(title, repeatContainer);
 
