@@ -79,6 +79,9 @@ export class EditTask {
       if (item.type === "priority") {
         this.renderPriorities(elem);
       }
+      if (item.type === "repeats") {
+        this.renderRepeat(elem);
+      }
       if (item.type === "description") {
         elem.placeholder = "Description";
       }
@@ -127,6 +130,58 @@ export class EditTask {
     flags.append(flagsContainer);
   }
 
+  renderRepeat(elem) {
+    const repeat = elem;
+    repeat.innerHTML = "";
+    const title = createElement("h3", "repeat__title", "Repeat");
+    const repeatContainer = createElement(
+      "div",
+      "repeat__selector",
+      "Don't repeat",
+    );
+    const repeatOptions = createElement("dialog", "repeat__options");
+    const optionsList = [
+      {
+        option: "none",
+        value: "Don't repeat",
+      },
+      {
+        option: "day",
+        value: "Daily",
+      },
+      {
+        option: "week",
+        value: "Weekly",
+      },
+      {
+        option: "month",
+        value: "Monthly",
+      },
+      {
+        option: "year",
+        value: "Yearly",
+      },
+    ];
+    optionsList.forEach((option) => {
+      const item = createElement("p", "repeat__option", option.value);
+      item.addEventListener("click", () => setRepeat());
+      repeatOptions.append(item);
+    });
+    repeatContainer.append(repeatOptions);
+
+    repeat.append(title, repeatContainer);
+
+    repeatContainer.addEventListener("click", () => {
+      if (repeatOptions.hasAttribute("open")) {
+        repeatOptions.close();
+      } else {
+        repeatOptions.show();
+      }
+    });
+  }
+  setRepeat(option) {
+    console.log(option);
+  }
   initElements() {
     this.formHeader = [
       {
