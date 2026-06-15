@@ -47,8 +47,7 @@ export class EditTask {
     this.formList.forEach((item) => {
       const defaultText = item.type === "priority" ? "" : "None";
       const container = createElement("div", "edit-task__task-div");
-      const elem = createElement(item.element, item.cls, defaultText);
-      console.log(item.text);
+      let elem = createElement(item.element, item.cls, defaultText);
 
       if (item.element === "input" && item.type !== "taskName") {
         elem.readOnly = true;
@@ -65,52 +64,23 @@ export class EditTask {
         container.append(removeButton);
       }
 
-      if (item.cls.includes("taskName")) {
+      if (item.type === "taskName") {
         elem.placeholder = "Task name";
       }
-      if (item.cls.includes("dueDate")) {
+      if (item.type === "dueDate") {
         elem.dataset.widget = "calendar-widget";
         elem.placeholder = "Date";
       }
-      if (item.cls.includes("dueTime")) {
+      if (item.type === "dueTime") {
         elem.dataset.widget = "time-widget";
         elem.placeholder = "Time";
       }
 
+      if (item.type === "priority") {
+        this.renderPriorities(elem);
+      }
       if (item.type === "description") {
         elem.placeholder = "Description";
-        const flags = createElement(
-          "div",
-          `edit-task__priority-flags priority-flags`,
-        );
-        const flagsContainer = createElement("div", `priority-flags__wrapper`);
-        const title = createElement("h3", "priority-flags__title", "Priority");
-        flags.append(title);
-        for (let i = 0; i < 3; i++) {
-          const label = createElement("label", "priority-flags__label");
-          const flagIcon = createElement(
-            "span",
-            "priority-flags__icon",
-            `<svg class="priority-flags__svg"><use href="#icon-flag-triangle-right" data-type="selector" data-icon="plus"></use></svg>`,
-          );
-          const input = createElement(
-            "input",
-            "priority-flags__input",
-            this.priority[i].value,
-          );
-          const span = createElement(
-            "span",
-            "priority-flags__priority",
-            this.priority[i].text,
-          );
-          input.dataset.type = "priority";
-          input.type = "radio";
-          input.name = "task-priority";
-          label.append(input, flagIcon, span);
-          flagsContainer.append(label);
-        }
-        flags.append(flagsContainer);
-        this.form.append(flags);
       }
       if (item.element === "input") {
         elem.dataset.type = item.type;
@@ -120,6 +90,41 @@ export class EditTask {
         this.form.append(elem);
       }
     });
+  }
+
+  renderPriorities(elem) {
+    const flags = elem;
+    flags.innerHTML = "";
+    console.log(elem);
+    const flagsContainer = createElement("div", `priority-flags__wrapper`);
+    const title = createElement("h3", "priority-flags__title", "Priority");
+    flags.append(title);
+
+    console.log(flags);
+    for (let i = 0; i < 3; i++) {
+      const label = createElement("label", "priority-flags__label");
+      const flagIcon = createElement(
+        "span",
+        "priority-flags__icon",
+        `<svg class="priority-flags__svg"><use href="#icon-flag-triangle-right" data-type="selector" data-icon="plus"></use></svg>`,
+      );
+      const input = createElement(
+        "input",
+        "priority-flags__input",
+        this.priority[i].value,
+      );
+      const span = createElement(
+        "span",
+        "priority-flags__priority",
+        this.priority[i].text,
+      );
+      input.dataset.type = "priority";
+      input.type = "radio";
+      input.name = "task-priority";
+      label.append(input, flagIcon, span);
+      flagsContainer.append(label);
+    }
+    flags.append(flagsContainer);
   }
 
   initElements() {
@@ -160,7 +165,16 @@ export class EditTask {
         cls: `edit-task__task-input dueTime`,
         text: () => (this.task?.dueTime ? this.task.dueTime : null),
       },
-
+      {
+        element: "div",
+        type: "priority",
+        cls: "edit-task__priority-flags priority-flags",
+      },
+      {
+        element: "div",
+        type: "repeats",
+        cls: "edit-task__repeat-task",
+      },
       {
         element: "textarea",
         type: "description",
@@ -258,8 +272,8 @@ export class EditTask {
 
       const element = document.querySelector(`.${classOfEl}`);
 
-      if (elem.element !== "input") {
-        element.innerText = elem.text ? elem.text() : "";
+      if (elem.element === "div") {
+        return;
       } else {
         element.value = elem.text();
       }
