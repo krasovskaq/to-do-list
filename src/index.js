@@ -77,6 +77,13 @@ class AppController {
           this.timeWidget.closeWidget();
         }
       },
+      onInputClear: (inputType) => {
+        if (inputType === "dueDate") {
+          this.calendarWidget.clearDate();
+        } else {
+          if (inputType === "dueTime") this.timeWidget.setCurrentTime();
+        }
+      },
       getGroupList: () => this.taskManager.getGroupsList(),
     });
     this.viewer = new TaskListViewer({

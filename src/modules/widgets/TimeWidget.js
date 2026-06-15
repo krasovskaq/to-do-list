@@ -10,7 +10,7 @@ export class TimeWidget {
     this.colon = createElement("span", "time-widget__separator", ":");
     this.minInput = createElement("input", "time-widget__input");
 
-    this.task;
+    this.taskName;
     this.time;
     this.widgetPlace;
   }
@@ -46,12 +46,11 @@ export class TimeWidget {
   }
 
   openWidget(task) {
-    if (task) {
-      this.task = task;
+    if (task.taskName !== this.taskName) {
+      this.taskName = task.taskName;
+      this.setCurrentTime(task.dueTime);
     }
-    const time = this.task?.dueTime || format(new Date(), "HH:mm");
 
-    this.setCurrentTime(time);
     this.putTimeInWidget();
     this.changeTimeInput();
 
@@ -62,18 +61,22 @@ export class TimeWidget {
   closeWidget() {
     console.log(this.hourInput.value);
     console.log(this.minInput.value);
+    this.time = this.hourInput.value + ":" + this.minInput.value;
     this.timeWidget.close();
-    this.task = null;
   }
 
   putTimeInWidget() {
+    console.log(this.time);
     this.hourInput.value = this.time.slice(0, -3);
     this.minInput.value = this.time.slice(3, 5);
   }
 
   setCurrentTime(time) {
-    this.time = time;
-    console.log(this.time);
+    if (!time) {
+      this.time = format(new Date(), "HH:00");
+    } else {
+      this.time = time;
+    }
   }
 
   blockCharacters(e, type, maxVal) {

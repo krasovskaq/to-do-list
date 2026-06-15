@@ -11,6 +11,7 @@ export class EditTask {
       getGroupList: options.getGroupList,
       openWidget: options.openWidget,
       closeWidget: options.closeWidget,
+      onInputClear: options.onInputClear,
     };
   }
 
@@ -288,6 +289,7 @@ export class EditTask {
   clearInput(e) {
     const target = e.target.closest("button");
     const item = document.querySelector(`.${target.dataset.input}`);
+    this.handlers.onInputClear(target.dataset.input);
     item.value = "";
     console.log(target.dataset.type);
   }

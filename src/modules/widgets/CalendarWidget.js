@@ -67,7 +67,9 @@ export class CalendarWidget {
       ".edit-task__calendar-place",
     );
     this.widgetPlace.append(this.calendar);
-    this.task = task;
+    if (!this.task) {
+      this.task = task;
+    }
     this.renderDays();
     this.renderMonth();
     this.calendar.show();
@@ -131,8 +133,16 @@ export class CalendarWidget {
         getYear(grid.dateObj) === getYear(this.task.dueDate)
       ) {
         this.selectTodayDay(span);
+      } else if (
+        !this.task?.dueDate &&
+        grid.day === getDate(new Date()) &&
+        getMonth(grid.dateObj) === getMonth(new Date()) &&
+        getYear(grid.dateObj) === getYear(new Date())
+      ) {
+        this.selectTodayDay(span);
       }
       span.addEventListener("click", (e) => {
+        console.log(e.target);
         this.onDayClick(span);
         this.setNewDate(grid.dateObj);
         this.renderDateInput(grid.dateObj);
@@ -177,12 +187,23 @@ export class CalendarWidget {
     this.renderDays();
   }
 
+  // setNewDate(dateObj) {
+  //   this.newDate = dateObj;
+  //   this.today = getDate(dateObj);
+  //   this.month = getMonth(dateObj);
+  //   this.monthName = format(dateObj, "MMM", { locale: enUS });
+  //   this.year = getYear(dateObj);
+  // }
   setNewDate(dateObj) {
-    this.newDate = dateObj;
+    this.task.dueDate = dateObj;
     this.today = getDate(dateObj);
     this.month = getMonth(dateObj);
     this.monthName = format(dateObj, "MMM", { locale: enUS });
     this.year = getYear(dateObj);
+  }
+
+  clearDate() {
+    this.task.dueDate = null;
   }
   setActiveDay(day) {
     this.activeDay = day;
