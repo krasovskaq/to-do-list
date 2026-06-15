@@ -141,33 +141,12 @@ export class EditTask {
       "repeat__selected-option",
       "Don't repeat",
     );
-    const optionsList = [
-      {
-        option: "none",
-        value: "Don't repeat",
-      },
-      {
-        option: "day",
-        value: "Daily",
-      },
-      {
-        option: "week",
-        value: "Weekly",
-      },
-      {
-        option: "month",
-        value: "Monthly",
-      },
-      {
-        option: "year",
-        value: "Yearly",
-      },
-    ];
-    optionsList.forEach((option) => {
+    repeatSelectedOption.dataset.repeatOption = "none";
+    this.optionsList.forEach((option) => {
       const item = createElement("p", "repeat__option", option.value);
       item.addEventListener("click", () => {
         repeatSelectedOption.innerText = option.value;
-        this.setRepeat(option);
+        repeatSelectedOption.dataset.repeatOption = option.option;
       });
       repeatOptions.append(item);
     });
@@ -239,6 +218,29 @@ export class EditTask {
         type: "description",
         cls: `edit-task__task-desc description`,
         text: () => (this.task?.description ? this.task.description : null),
+      },
+    ];
+
+    this.optionsList = [
+      {
+        option: "none",
+        value: "Don't repeat",
+      },
+      {
+        option: "daily",
+        value: "Daily",
+      },
+      {
+        option: "weekly",
+        value: "Weekly",
+      },
+      {
+        option: "monthly",
+        value: "Monthly",
+      },
+      {
+        option: "yearly",
+        value: "Yearly",
       },
     ];
 
@@ -331,6 +333,10 @@ export class EditTask {
 
       const element = document.querySelector(`.${classOfEl}`);
 
+      if (elem.type === "repeats") {
+        const taskOption = document.querySelector(".repeat__selected-option");
+        taskOption.innerText = this.task.isRepeated;
+      }
       if (elem.element === "div") {
         return;
       } else {
@@ -426,23 +432,29 @@ export class EditTask {
     const priorityValue =
       document.querySelector('[data-type="priority"]:checked')?.value || "mid";
 
+    const repeatValue = document.querySelector("[data-repeat-option]").dataset
+      .repeatOption;
+    console.log(repeatValue);
+
     if (taskNameValue.length < 1) {
       console.log("Ошибка! Укажите имя задачи");
       return;
     }
     const taskData = {
       taskName: taskNameValue,
-
       group: groupValue,
       dueDate: dueDateValue,
       dueTime: dueTimeValue,
       priority: priorityValue,
+      isRepeated: repeatValue,
     };
+    console.log(taskData);
 
     if (this.task) {
       this.handlers.onUpdate(this.task.id, taskData);
     } else {
       this.handlers.onSave(taskData);
     }
+    this.handlers.onApply();
   }
 }

@@ -11,6 +11,7 @@ export class TaskListViewer {
     onSearch,
     onTaskDelete,
     getGroupList,
+    onTaskComplete,
   }) {
     this.container = document.querySelector(`.main`);
     this.input = createElement("input", `${sectionName}__search search`);
@@ -26,6 +27,7 @@ export class TaskListViewer {
     this.onSearch = onSearch;
     this.onTaskDelete = onTaskDelete;
     this.getGroupList = getGroupList;
+    this.onTaskComplete = onTaskComplete;
   }
 
   init(taskArray) {
@@ -104,8 +106,8 @@ export class TaskListViewer {
       } else if (task.dueDate) {
         upTo = format(task.date, "d MMM yyyy", { locale: enUS });
       }
-
-      if (task.isRepeated) {
+      console.log(task.isRepeated);
+      if (task.isRepeated != "none") {
         upTo +=
           '<svg class="task-item__repeat"><use href="#icon-repeat"></use></svg>';
       }
@@ -154,5 +156,6 @@ export class TaskListViewer {
       console.log(this.onSortClick);
       this.onSortClick(this.listOfTask);
     }, 2200);
+    this.onTaskComplete(task.id);
   }
 }

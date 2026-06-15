@@ -7,6 +7,12 @@ import {
   parseISO,
   formatISO,
   parse,
+  getDate,
+  getMonth,
+  getYear,
+  addDays,
+  addWeeks,
+  addYears,
 } from "date-fns";
 export class TaskCreator {
   constructor({
@@ -47,9 +53,8 @@ export class TaskCreator {
       priority: taskData.priority || "mid",
       completed: false,
       projectID: null,
-      sectionID: null,
       description: "",
-      isRepeated: false,
+      isRepeated: taskData.repeat ? taskData.repeat : "none",
       order: Date.now(),
     };
   }
@@ -153,6 +158,53 @@ export class TaskManager {
     this.onError("duplicate");
   }
 
+  handleTaskRecurrence(oldTask) {
+    const nextDate = this.calculateNextDate(oldTask.date, oldTask.isRepeated);
+
+    const repeatedTask = {
+      taskName: oldTask.taskName,
+      group: oldTask.group,
+      date: nextDate,
+      dueDate: nextDate,
+      dueTime: nextDate,
+      priority: oldTask.priority || "mid",
+      completed: false,
+      projectID: null,
+      sectionID: null,
+      repeat: oldTask.repeat,
+      description: oldTask.description,
+      isRepeated: oldTask.repeat,
+      order: Date.now(),
+    };
+
+    const newTask = this.taskCreator.createTask(repeatedTask);
+    console.log(newTask);
+    this.tasks.push(newTask);
+  }
+
+  calculateNextDate(date, repeatType) {
+    const currDate = date;
+    let nextDate;
+    console.log(currDate);
+    switch (repeatType) {
+      case "daily":
+        nextDate = addDays(currDate, 1);
+        break;
+      case "weekly":
+        nextDate = addWeeks(currDate, 1);
+        break;
+      case "monthly":
+        nextDate = addMonths(currDate, 1);
+        break;
+      case "yearly":
+        nextDate = addYears(currDate, 1);
+        break;
+    }
+
+    console.log(format(nextDate, "yyyy-MM-dd'T'HH:mm:ss"));
+    return format(nextDate, "yyyy-MM-dd'T'HH:mm:ss");
+  }
+
   updateGroup(groupData) {
     if (!group) return;
 
@@ -206,6 +258,14 @@ export class TaskManager {
     this.getTaskManager();
   }
 
+  competeTask(taskId) {
+    const task = this.tasks.find((task) => task.id === taskId);
+    task.completed = true;
+    console.log(task);
+    if (task.isRepeated !== "none") {
+      this.handleTaskRecurrence(task);
+    }
+  }
   updateTask(id, updateData) {
     const task = this.tasks.find((task) => task.id === id);
 
@@ -222,6 +282,10 @@ export class TaskManager {
       ? format(updateData.dueDate, "yyyy-MM-dd")
       : null;
     task.dueTime = updateData.dueTime || null;
+    task.isRepeated = updateData.isRepeated;
+    if (task.isRepeated !== "none") {
+      console.log(task);
+    }
   }
 
   updateDate(task) {

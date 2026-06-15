@@ -113,8 +113,12 @@ class AppController {
         );
         this.viewer.render(sortedArray, this.section, this.title);
       },
+      onTaskComplete: (task) => {
+        this.taskManager.competeTask(task);
+      },
       sectionName: this.section,
     });
+
     this.calendarWidget = new CalendarWidget({
       container: this.container,
       onOpen: () => this.calendarWidget.openWidget(),
