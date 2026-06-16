@@ -165,9 +165,19 @@ class AppController {
       time: "14:00",
       priority: "mid",
     });
+    this.taskManager.addTaskUser({
+      taskName: "Позаниматься йогой 20 минут",
+      group: "Мое",
+      date: new Date(2026, 5, 15, 17, 40),
+      time: "14:00",
+      priority: "mid",
+      isRepeated: "daily",
+      completed: false,
+    });
   }
 
   init() {
+    this.taskManager.optimizeRecurrence();
     const newArray = this.taskManager.getTasks();
     const sortedTask = this.taskSorter.sortTasks(newArray, this.section);
     this.navigation.init();

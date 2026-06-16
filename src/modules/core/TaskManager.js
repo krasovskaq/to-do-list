@@ -13,6 +13,12 @@ import {
   addDays,
   addWeeks,
   addYears,
+  differenceInDays,
+  differenceInWeeks,
+  addMonths,
+  isAfter,
+  startOfDay,
+  isBefore,
 } from "date-fns";
 export class TaskCreator {
   constructor({
@@ -51,10 +57,10 @@ export class TaskCreator {
       dueDate: taskData.date ? this.getDateSting(taskData.date) : null,
       dueTime: taskData.date ? this.getTimeSting(taskData.date) : null,
       priority: taskData.priority || "mid",
-      completed: false,
+      completed: taskData.completed || false,
       projectID: null,
       description: "",
-      isRepeated: taskData.repeat ? taskData.repeat : "none",
+      isRepeated: taskData.isRepeated ? taskData.isRepeated : "none",
       order: Date.now(),
     };
   }
@@ -140,7 +146,7 @@ export class TaskManager {
 
   getUncompletedTasksCount(groupName) {
     let newArray = this.tasks.filter(
-      (task) => task.group === groupName && !task.isCompleted,
+      (task) => task.group === groupName && !task.completed,
     );
     console.log(newArray.length);
     return newArray.length || "0";
@@ -158,9 +164,32 @@ export class TaskManager {
     this.onError("duplicate");
   }
 
-  handleTaskRecurrence(oldTask) {
-    const nextDate = this.calculateNextDate(oldTask.date, oldTask.isRepeated);
+  optimizeRecurrence() {
+    this.tasks.forEach((task) => {
+      if (!task.date) return;
+      const date11 = startOfDay(parseISO(task.date));
 
+      if (
+        task.isRepeated !== "none" &&
+        task.completed &&
+        isBefore(date11, new Date())
+      ) {
+        console.log("Создаю задачу " + task.taskName);
+        this.handleTaskRecurrence(task, true);
+        task.isRepeated = "none";
+        console.log(task.isRepeated);
+      }
+    });
+  }
+
+  handleTaskRecurrence(oldTask, isAppInit = false) {
+    const nextDate = this.calculateNextDate(
+      oldTask.date,
+      oldTask.isRepeated,
+      isAppInit,
+    );
+
+    if (!nextDate) return;
     const repeatedTask = {
       taskName: oldTask.taskName,
       group: oldTask.group,
@@ -173,8 +202,9 @@ export class TaskManager {
       sectionID: null,
       repeat: oldTask.repeat,
       description: oldTask.description,
-      isRepeated: oldTask.repeat,
+      isRepeated: oldTask.isRepeated,
       order: Date.now(),
+      parentId: oldTask.id,
     };
 
     const newTask = this.taskCreator.createTask(repeatedTask);
@@ -182,27 +212,68 @@ export class TaskManager {
     this.tasks.push(newTask);
   }
 
-  calculateNextDate(date, repeatType) {
+  calculateNextDate(date, repeatType, isAppInit = false) {
     const currDate = date;
-    let nextDate;
-    console.log(currDate);
-    switch (repeatType) {
-      case "daily":
-        nextDate = addDays(currDate, 1);
-        break;
-      case "weekly":
-        nextDate = addWeeks(currDate, 1);
-        break;
-      case "monthly":
-        nextDate = addMonths(currDate, 1);
-        break;
-      case "yearly":
-        nextDate = addYears(currDate, 1);
-        break;
-    }
 
-    console.log(format(nextDate, "yyyy-MM-dd'T'HH:mm:ss"));
-    return format(nextDate, "yyyy-MM-dd'T'HH:mm:ss");
+    const oldDate = parseISO(date);
+    const today = new Date();
+
+    let nextDate;
+
+    if (isAfter(oldDate, today) & !isAppInit) return null;
+
+    switch (repeatType) {
+      case "daily": {
+        const daysPassed = differenceInDays(today, oldDate);
+        nextDate = addDays(oldDate, daysPassed + 1);
+        break;
+      }
+      case "weekly": {
+        console.log(today);
+        console.log(oldDate);
+
+        const weeksPassed = differenceInWeeks(today, oldDate);
+        console.log(weeksPassed);
+        nextDate = addWeeks(oldDate, weeksPassed + 1);
+
+        break;
+      }
+      case "monthly": {
+        const monthPassed = differenceInWeeks(today, oldDate);
+        nextDate = addMonths(oldDate, monthPassed + 1);
+        break;
+      }
+      case "yearly": {
+        const yearsPassed = differenceInWeeks(today, oldDate);
+        nextDate = addYears(oldDate, yearsPassed + 1);
+        break;
+      }
+
+      default:
+        return currDate;
+    }
+    console.log(currDate);
+    console.log(nextDate);
+    return nextDate ? format(nextDate, "yyyy-MM-dd'T'HH:mm:ss") : null;
+
+    // console.log(currDate);
+    // switch (repeatType) {
+    //   case "daily":
+    //     nextDate = addDays(currDate, 1);
+    //     break;
+    //   case "weekly":
+    //     nextDate = addWeeks(currDate, 1);
+    //     break;
+    //   case "monthly":
+    //     nextDate = addMonths(currDate, 1);
+    //     break;
+    //   case "yearly":
+    //     nextDate = addYears(currDate, 1);
+    //     break;
+    // }
+
+    // console.log(format(nextDate, "yyyy-MM-dd'T'HH:mm:ss"));
+    // return format(nextDate, "yyyy-MM-dd'T'HH:mm:ss");
   }
 
   updateGroup(groupData) {
