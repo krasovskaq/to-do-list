@@ -98,12 +98,16 @@ body {
     display: grid;
     grid-template-columns: 20% 2fr;
     height: 100vh;
-    color: var(--font-color-600);
+
+
     font-family: "NunitoSans";
     font-weight: var(--fw-normal);
     font-size: var(--fs-normal-big);
+
     user-select: none;
     background-color: var(--bg-main);
+    color: var(--font-color-600);
+
 }
 
 .main {
@@ -132,13 +136,32 @@ body {
 }
 
 .create-task-button {
-    padding: 1rem 1.2rem;
-    position: absolute;
-    top: 96%;
-    left: 98%;
+    display: flex;
+    align-items: center;
+    height: 81px;
+    width: 100%;
+    padding: 1rem 1rem 1rem 1.3rem;
+    border-radius: var(--br-5);
+    border: none;
     cursor: pointer;
-    border-radius: 50%;
-    font-size: 1.2rem;
+    background-color: transparent;
+    color: inherit;
+    transition: all 0.2s ease;
+}
+
+.create-task-button:hover {
+
+    background-color: var(--bg-blue-surface-secondary);
+
+}
+
+
+
+.create-task-button__icon {
+    width: 25px;
+    height: 25px;
+
+
 }
 
 .hidden {

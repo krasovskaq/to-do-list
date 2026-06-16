@@ -335,7 +335,7 @@ export class TaskManager {
     this.getTaskManager();
   }
 
-  competeTask(taskId, isCompleted) {
+  completeTask(taskId, isCompleted) {
     const task = this.tasks.find((task) => task.id === taskId);
     task.completed = isCompleted;
     console.log(task);

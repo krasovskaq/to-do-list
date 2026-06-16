@@ -19,7 +19,11 @@ export class TaskListViewer {
     this.section = createElement("section", `section ${sectionName} `);
     this.sectionTitle = createElement("h1", `${sectionName}__title title`);
     this.sectionList = createElement("ul", `${sectionName}__list task-list`);
-    this.addTaskButton = createElement("button", "create-task-button", "+");
+    this.addTaskButton = createElement(
+      "button",
+      "create-task-button",
+      `<svg class="create-task-button__icon"><use href="#icon-plus" ></use></svg><span class="task-list__task-title">Add task</span>`,
+    );
     this.textArea = createElement("textarea", "hidden");
     this.listOfTask = [];
     this.sectionName = sectionName;
@@ -143,6 +147,7 @@ export class TaskListViewer {
 
       this.sectionList.append(item);
     });
+    this.sectionList.append(this.addTaskButton);
   }
 
   completeTask(e, task, item) {
