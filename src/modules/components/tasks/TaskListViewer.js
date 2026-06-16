@@ -12,6 +12,7 @@ export class TaskListViewer {
     onTaskDelete,
     getGroupList,
     onTaskComplete,
+    onTaskIncomplete,
   }) {
     this.container = document.querySelector(`.main`);
     this.input = createElement("input", `${sectionName}__search search`);
@@ -28,6 +29,7 @@ export class TaskListViewer {
     this.onTaskDelete = onTaskDelete;
     this.getGroupList = getGroupList;
     this.onTaskComplete = onTaskComplete;
+    this.onTaskIncomplete = onTaskIncomplete;
   }
 
   init(taskArray) {
@@ -146,7 +148,6 @@ export class TaskListViewer {
   completeTask(e, task, item) {
     const checkbox = e.target;
 
-    console.log(checkbox.checked);
     task.completed = checkbox.checked;
     item.classList.toggle("task-list__item--checked");
     console.log(`${task.id} is completed`);
@@ -156,6 +157,7 @@ export class TaskListViewer {
       console.log(this.onSortClick);
       this.onSortClick(this.listOfTask);
     }, 2200);
-    this.onTaskComplete(task.id);
+
+    this.onTaskComplete(task.id, true);
   }
 }

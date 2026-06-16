@@ -62,6 +62,7 @@ export class TaskCreator {
       description: "",
       isRepeated: taskData.isRepeated ? taskData.isRepeated : "none",
       order: Date.now(),
+      parentId: taskData.parentId || null,
     };
   }
 
@@ -167,12 +168,12 @@ export class TaskManager {
   optimizeRecurrence() {
     this.tasks.forEach((task) => {
       if (!task.date) return;
-      const date11 = startOfDay(parseISO(task.date));
+      const isoDate = startOfDay(parseISO(task.date));
 
       if (
         task.isRepeated !== "none" &&
         task.completed &&
-        isBefore(date11, new Date())
+        isBefore(isoDate, new Date())
       ) {
         console.log("Создаю задачу " + task.taskName);
         this.handleTaskRecurrence(task, true);
@@ -183,12 +184,17 @@ export class TaskManager {
   }
 
   handleTaskRecurrence(oldTask, isAppInit = false) {
+    const duplicates = this.tasks.filter(
+      (task) => oldTask.id === task.parentId,
+    );
+
     const nextDate = this.calculateNextDate(
       oldTask.date,
       oldTask.isRepeated,
       isAppInit,
     );
 
+    if (duplicates.length >= 1) return;
     if (!nextDate) return;
     const repeatedTask = {
       taskName: oldTask.taskName,
@@ -329,14 +335,18 @@ export class TaskManager {
     this.getTaskManager();
   }
 
-  competeTask(taskId) {
+  competeTask(taskId, isCompleted) {
     const task = this.tasks.find((task) => task.id === taskId);
-    task.completed = true;
+    task.completed = isCompleted;
     console.log(task);
-    if (task.isRepeated !== "none") {
-      this.handleTaskRecurrence(task);
+
+    if (isCompleted) {
+      if (task.isRepeated !== "none") {
+        this.handleTaskRecurrence(task);
+      }
     }
   }
+
   updateTask(id, updateData) {
     const task = this.tasks.find((task) => task.id === id);
 

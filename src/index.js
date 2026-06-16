@@ -113,9 +113,10 @@ class AppController {
         );
         this.viewer.render(sortedArray, this.section, this.title);
       },
-      onTaskComplete: (task) => {
-        this.taskManager.competeTask(task);
+      onTaskComplete: (task, isCompleted) => {
+        this.taskManager.competeTask(task, isCompleted);
       },
+
       sectionName: this.section,
     });
 
