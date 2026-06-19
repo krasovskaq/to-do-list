@@ -167,17 +167,19 @@ body {
     align-items: center;
     height: 81px;
     width: 100%;
-    padding: 1rem 1rem 1rem 1.3rem;
-    border-radius: var(--br-5);
+    gap: 15px;
+    padding: 1rem;
+
     border: none;
+    border-left: 5px solid var(--bg-blue-accent);
     cursor: pointer;
-    background-color: transparent;
+    background-color: var(--bg-blue-surface-primary);
     color: inherit;
     transition: all 0.2s ease;
 }
 
 .create-task-button:hover {
-
+    transform: scale(1.02);
     background-color: var(--bg-blue-surface-secondary);
 
 }
