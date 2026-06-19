@@ -44,12 +44,7 @@ export class TaskListViewer {
     this.addTaskButton.addEventListener("click", () => this.onEditClick());
     this.createTaskCard();
     this.sectionHeader.append(this.sectionTitle, this.input);
-    this.section.append(
-      this.sectionHeader,
-      this.sectionList,
-      this.textArea,
-      this.addTaskButton,
-    );
+    this.section.append(this.sectionHeader, this.sectionList, this.textArea);
 
     this.container.append(this.section);
 
@@ -149,7 +144,9 @@ export class TaskListViewer {
 
       this.sectionList.append(item);
     });
-    this.sectionList.append(this.addTaskButton);
+
+    if (this.sectionName !== "search")
+      this.sectionList.append(this.addTaskButton);
   }
 
   completeTask(e, task, item) {
