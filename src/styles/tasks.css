@@ -22,13 +22,14 @@
 
     cursor: pointer;
     list-style: none;
-    transition: background-color, transform 0.1s ease;
+    transition: background-color, transform 0.3s ease;
 
 }
 
 .task-list__item:hover {
     transform: scale(1.02);
     background-color: var(--bg-blue-surface-secondary);
+    transition: background-color, transform 0.2s ease;
 }
 
 .task-list__item.high {

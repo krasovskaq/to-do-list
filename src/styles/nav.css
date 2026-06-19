@@ -28,13 +28,22 @@
 
 
 .nav__item {
+    position: relative;
+    width: 90%;
     padding: .3rem 0.2rem;
     display: flex;
     align-items: center;
     gap: 8px;
     cursor: pointer;
     line-height: 1.2;
+    transform: translateX(0);
+    transition: transform .3s ease;
 
+}
+
+.nav__item[data-type="group"] {
+    align-items: center;
+    justify-content: space-around;
 }
 
 .nav__item:hover {
