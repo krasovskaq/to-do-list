@@ -4,7 +4,12 @@
     gap: 200px;
     background-color: var(--bg-blue-accent);
     font-family: NunitoSans-bold;
-    min-height: 100vh;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.nav::-webkit-scrollbar {
+    width: 1px;
 }
 
 .nav__list {
@@ -14,13 +19,13 @@
     justify-content: flex-start;
     gap: 20px;
     min-height: max-content;
-    padding: 4rem 0rem 0rem 2rem;
+    padding: 4rem 0rem 0rem 2.5rem;
     height: 100%;
     list-style: none;
 
 }
 
-.nav__list.group-list {}
+
 
 .nav__item {
     padding: .3rem 0.2rem;
@@ -29,7 +34,7 @@
     gap: 8px;
     cursor: pointer;
     line-height: 1.2;
-    transition: transform .3s ease;
+
 }
 
 .nav__item:hover {
@@ -51,6 +56,14 @@
     display: inline-block;
     flex-shrink: 0;
 
+}
+
+.nav__title {
+    transition: transform .3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 57%;
 }
 
 .nav__container {

@@ -114,7 +114,7 @@ body {
 
 .wrapper {
     display: grid;
-    grid-template-columns: 20% 2fr;
+    grid-template-columns: 260px 2fr;
     overflow: hidden;
 }
 
