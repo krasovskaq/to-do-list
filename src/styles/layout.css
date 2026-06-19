@@ -35,6 +35,9 @@
 
     /* === ACCENTS   ===*/
 
+    --accent-coral: hsl(355, 100%, 74%);
+    --accent-light-blue: hsl(216, 100%, 74%);
+    --accent-light-grey: hsl(215, 34%, 85%);
     --accent-neutral: hsl(185, 6%, 66%);
     --accent-blue: hsl(196, 35%, 50%);
     --accent-orange: hsl(29, 100%, 70%);
@@ -84,6 +87,7 @@
     to {
         transform: translateY(-45%);
         opacity: 0;
+
     }
 }
 
@@ -151,11 +155,11 @@ body {
 
 
 .hide-top {
-    animation: hide-top 0.3s ease 2s;
+    animation: hide-top 0.2s ease 0.2s;
 }
 
 .hide-left {
-    animation: hide-left ease 1s;
+    animation: hide-left ease 0.5s;
 }
 
 .create-task-button {
