@@ -95,10 +95,8 @@ button {
 }
 
 body {
-    display: grid;
-    grid-template-columns: 20% 2fr;
-    height: 100vh;
 
+    height: 100vh;
 
     font-family: "NunitoSans";
     font-weight: var(--fw-normal);
@@ -107,6 +105,12 @@ body {
     user-select: none;
     background-color: var(--bg-main);
     color: var(--font-color-600);
+
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: 20% 2fr;
 
 }
 
