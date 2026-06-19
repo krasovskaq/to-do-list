@@ -64,7 +64,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     font-size: 1.2em;
-    font-weight: var(--fw-600);
+    font-weight: var(--fw-400);
 }
 
 .task-list__box {
@@ -135,7 +135,7 @@
     align-items: center;
     padding-left: 25px;
     font-size: .8em;
-    font-weight: var(--fw-600);
+
 }
 
 

@@ -195,44 +195,14 @@ class AppController {
     this.section = section.id;
     this.title = section.title;
     this.renderNewTaskList(this.taskManager.tasks);
-    // const sortedTask = this.taskSorter.sortTasks(
-    //   this.taskManager.tasks,
-    //   this.section,
-    // );
 
-    // this.viewer.render(sortedTask, this.section);
     console.log(`Пользователь выбрал ${this.section}`);
-    // taskListViewer.render(sectionTasks, currentSection);
   }
 
   renderNewTaskList(listOfTask) {
     const sortedArray = this.taskSorter.sortTasks(listOfTask, this.section);
     this.viewer.render(sortedArray, this.section, this.title);
   }
-
-  // this/taskManager.addTask(
-  //   "task",
-  //   "Сделать презентацию по экологии",
-  //   "Мое",
-  //   "2026-05-20",
-  //   "",
-  //   "2",
-  //   "mid",
-  //   taskManager.tasks.length,
-  // );
-
-  // taskManager.addTask(
-  //   "task",
-  //   "Позаниматься йогой 30 минут",
-  //   "Мое",
-  //   "",
-  //   "",
-  //   "2",
-  //   "mid",
-  //   taskManager.tasks.length,
-  // );
-
-  // taskListViewer.render(taskManager.tasks);
 }
 
 const app = new AppController();

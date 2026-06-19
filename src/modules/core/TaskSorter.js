@@ -2,14 +2,19 @@ import { constructFrom, format, parseISO, isValid } from "date-fns";
 export class TaskSorter {
   constructor() {
     this.section = "";
+    this.query;
     this.array = [];
   }
 
   searchTasks(query, taskArray) {
+    console.log(taskArray);
+    if (!query) return [];
+    this.query = query;
+    console.log(query);
     this.array = [...taskArray];
     console.log(this.array);
     this.array = this.array.filter((task) => {
-      const queryLower = query.toLowerCase();
+      const queryLower = this.query.toLowerCase();
       const taskName = task.taskName.toLowerCase();
       console.log(query);
       return taskName.includes(queryLower);
@@ -115,13 +120,17 @@ export class TaskSorter {
 
         break;
       }
-      default:
+      case "search": {
+        return this.searchTasks(this.query, this.array);
+      }
+      default: {
         console.log(section);
         this.array = this.array.filter(
           (task) => task.group.toLowerCase() === section.toLowerCase(),
         );
         console.log(this.array);
         break;
+      }
     }
     return this.array;
   }

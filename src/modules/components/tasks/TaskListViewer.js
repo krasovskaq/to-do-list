@@ -65,6 +65,7 @@ export class TaskListViewer {
       if (sectionName === "search" && this.input.value.length === 0) {
         return;
       } else if (sectionName === "search" && this.input.value.length > 0) {
+        console.log(taskArray);
         this.createTaskCard();
       }
     } else {
