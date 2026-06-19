@@ -120,16 +120,35 @@ body {
     grid-template-columns: 2fr 1fr;
 }
 
+
 .section {
     height: 100%;
-    padding: 2rem 8rem;
+    padding: 2rem 0;
+    margin: 0 auto;
+
+    width: 480px;
+    max-width: 480px;
 
 }
 
-.title {
-    font-family: "NunitoSans-extra";
+.section__header {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    padding-bottom: 2rem;
+}
+
+.search {
+    width: 320px;
+    height: 30px;
+    padding-left: .5rem;
+
+    outline: none;
+    border: none;
+    border-bottom: 2px var(--accent-dark-blue) solid;
 
 }
+
 
 .hide-top {
     animation: hide-top 0.3s ease 2s;

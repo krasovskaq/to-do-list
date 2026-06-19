@@ -15,8 +15,9 @@ export class TaskListViewer {
     onTaskIncomplete,
   }) {
     this.container = document.querySelector(`.main`);
-    this.input = createElement("input", `${sectionName}__search search`);
+    this.input = createElement("input", `search hidden`);
     this.section = createElement("section", `section ${sectionName} `);
+    this.sectionHeader = createElement("div", `section__header `);
     this.sectionTitle = createElement("h1", `${sectionName}__title title`);
     this.sectionList = createElement("ul", `${sectionName}__list task-list`);
     this.addTaskButton = createElement(
@@ -42,13 +43,14 @@ export class TaskListViewer {
       this.sectionName.slice(0, 1).toUpperCase() + this.sectionName.slice(1);
     this.addTaskButton.addEventListener("click", () => this.onEditClick());
     this.createTaskCard();
+    this.sectionHeader.append(this.sectionTitle, this.input);
     this.section.append(
-      this.sectionTitle,
-      this.input,
+      this.sectionHeader,
       this.sectionList,
       this.textArea,
       this.addTaskButton,
     );
+
     this.container.append(this.section);
 
     this.input.addEventListener("input", (e) => this.onSearch(e.target.value));
@@ -64,7 +66,7 @@ export class TaskListViewer {
     const groupList = this.getGroupList();
     console.log(groupList);
     if (sectionName === "search") {
-      this.input.classList.remove("search--hidden");
+      this.input.classList.remove("hidden");
       if (sectionName === "search" && this.input.value.length === 0) {
         return;
       } else if (sectionName === "search" && this.input.value.length > 0) {
@@ -72,7 +74,7 @@ export class TaskListViewer {
       }
     } else {
       this.input.value = "";
-      this.input.classList.add("search--hidden");
+      this.input.classList.add("hidden");
       this.createTaskCard();
     }
   }
