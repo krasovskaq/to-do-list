@@ -1,7 +1,8 @@
 .nav {
-    display: grid;
+    display: flex;
+    flex-direction: column;
+    gap: 200px;
     background-color: var(--bg-blue-accent);
-    grid-template-rows: 1fr 1fr;
     font-family: NunitoSans-bold;
     min-height: 100vh;
 }
@@ -12,16 +13,14 @@
     flex-direction: column;
     justify-content: flex-start;
     gap: 20px;
-
+    min-height: max-content;
     padding: 4rem 0rem 0rem 2rem;
     height: 100%;
     list-style: none;
 
 }
 
-.nav__list.group-list {
-    overflow-y: auto;
-}
+.nav__list.group-list {}
 
 .nav__item {
     padding: .3rem 0.2rem;
