@@ -46,7 +46,7 @@
 
 .edit-task__form {
     display: flex;
-    gap: 2rem;
+    gap: 4rem;
     flex-direction: column;
     height: 100%;
     padding: 3rem 2rem;
@@ -65,7 +65,6 @@
 }
 
 
-
 .group-search__result {
 
     position: absolute;
@@ -78,8 +77,8 @@
 
     border: none;
     border-radius: var(--br-5);
-
     background-color: var(--white);
+
 
 }
 

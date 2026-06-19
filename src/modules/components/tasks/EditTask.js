@@ -406,12 +406,18 @@ export class EditTask {
       return guess.includes(query);
     });
     const search = document.querySelector(".group-search__result");
-    search.innerHTML = "";
-    results.forEach((result) => {
-      const guess = createElement("p", "group-search__guess", result.title);
-      search.append(guess);
-    });
-    search.show();
+
+    if (results.length > 0) {
+      search.innerHTML = "";
+      results.forEach((result) => {
+        const guess = createElement("p", "group-search__guess", result.title);
+        search.append(guess);
+      });
+      search.show();
+    } else {
+      search.close();
+    }
+
     this.searchInput.focus();
   }
 
