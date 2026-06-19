@@ -69,7 +69,10 @@
 .nav__container {
     position: relative;
     display: flex;
-    gap: 2px;
+    gap: 10px;
+    align-items: center;
+    height: 33px;
+
 }
 
 
@@ -110,4 +113,21 @@
     height: 100%;
     border: none;
     background-color: white;
+}
+
+.nav__add-new-group {
+    width: 100%;
+    padding: .3rem 0.2rem;
+    font-size: 20px;
+
+    border: none;
+    outline: none;
+    background-color: transparent;
+}
+
+.group-list__remove-button,
+.nav__select-icon-button {
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
 }
