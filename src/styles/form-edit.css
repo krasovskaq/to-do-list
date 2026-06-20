@@ -60,6 +60,7 @@
 }
 
 .edit-task__header {
+    position: relative;
     display: flex;
     justify-content: space-between;
 }
@@ -103,6 +104,9 @@
 }
 
 .edit-task__button-close {
+    position: absolute;
+    left: 92%;
+    top: -120%;
     padding: .5rem;
 }
 
