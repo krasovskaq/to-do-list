@@ -41,7 +41,9 @@ export class TaskListViewer {
     this.listOfTask = taskArray;
     this.sectionTitle.innerText =
       this.sectionName.slice(0, 1).toUpperCase() + this.sectionName.slice(1);
-    this.addTaskButton.addEventListener("click", () => this.onEditClick());
+    this.addTaskButton.addEventListener("click", () => {
+      this.findGroup();
+    });
     this.createTaskCard();
     this.sectionHeader.append(this.sectionTitle, this.input);
     this.section.append(this.sectionHeader, this.sectionList, this.textArea);
@@ -51,6 +53,19 @@ export class TaskListViewer {
     this.input.addEventListener("input", (e) => this.onSearch(e.target.value));
   }
 
+  findGroup() {
+    const groups = this.getGroupList();
+
+    const groupName =
+      this.sectionName.slice(0, 1).toUpperCase() + this.sectionName.slice(1);
+
+    const sectionName = groups.find((group) => {
+      return group.title === groupName;
+    });
+
+    console.log(sectionName);
+    this.onEditClick({ section: sectionName.title });
+  }
   render(taskArray, sectionName, title) {
     this.sectionTitle.innerHTML = "";
     this.sectionList.innerHTML = "";
@@ -130,7 +145,7 @@ export class TaskListViewer {
       item.addEventListener("click", (e) => {
         console.log(e.target.tagName);
         if (e.target.tagName !== "INPUT" && !e.target.closest("button")) {
-          this.onEditClick(task);
+          this.onEditClick({ task: task });
         }
       });
 

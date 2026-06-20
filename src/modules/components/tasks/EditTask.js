@@ -4,6 +4,7 @@ export class EditTask {
   constructor(options = {}) {
     this.container = options.container;
     this.task = null;
+    this.sectionName;
     this.handlers = {
       onSave: options.onSaveNewTask,
       onUpdate: options.onUpdate,
@@ -294,11 +295,17 @@ export class EditTask {
   }
 
   // ==== EDITOR ====
-  showModal(task) {
+  showModal({ task: task, section: section }) {
     if (task) {
       this.task = task;
     } else {
       this.task = null;
+    }
+
+    if (section) {
+      this.sectionName = section;
+    } else {
+      this.sectionName = null;
     }
     this.putTaskInForm();
     this.dialog.classList.add("edit-task--opened");
@@ -327,7 +334,7 @@ export class EditTask {
         console.log(element);
         const child = element.querySelector("input");
 
-        child.value = this.task?.group ?? "Inbox";
+        child.value = this.task?.group ?? this.sectionName;
       }
     });
 

@@ -87,21 +87,13 @@ class AppController {
       getGroupList: () => this.taskManager.getGroupsList(),
     });
     this.viewer = new TaskListViewer({
-      getGroupList: () => {
-        const groups = this.taskManager.getGroupsList();
-
-        const groupsList = groups.map((group) => {
-          return group.id;
-        });
-
-        return groupsList;
-      },
+      getGroupList: () => this.taskManager.getGroupsList(),
       onTaskDelete: (task) => {
         this.taskManager.removeTask(task);
         this.renderNewTaskList(this.taskManager.tasks);
       },
-      onEdit: (task) => {
-        this.taskEditor.showModal(task);
+      onEdit: ({ task: task, section: section }) => {
+        this.taskEditor.showModal({ task: task, section: section });
       },
       onSort: () => {
         this.renderNewTaskList(this.viewer.listOfTask);
