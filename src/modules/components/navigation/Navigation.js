@@ -169,26 +169,14 @@ export class Navigation {
     listGroup.forEach((group) => {
       const item = createElement("li", "nav__item");
 
-      const removeButton = createElement(
-        "button",
-        "group-list__remove-button",
-        "x",
-      );
       this.setDataSets(item, group);
 
-      removeButton.addEventListener("click", () => {
-        console.log(group.id);
-        this.onGroupDelete(group.id);
-      });
       item.innerHTML = `
   <svg class="nav__item-icon"><use href="#icon-${group.icon}"></use></svg>
   <span class="nav__title">${group.title}</span>
   <span lass="nav__task-track">${this.getUncompletedTasks(group.title)}</span>
 `;
 
-      if (!group.isSystem) {
-        item.append(removeButton);
-      }
       this.groupList.append(item);
     });
     this.addGroupContainer.append(this.iconSelector);
