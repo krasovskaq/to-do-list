@@ -23,8 +23,8 @@
 
 .group-search__input,
 .edit-task__task-input,
-.edit-task__remove-button,
 .edit-task__button-close {
+    box-shadow: 0 1px 0 0 var(--bg-blue-accent);
     background-color: transparent;
     border: none;
     outline: none;
@@ -34,7 +34,7 @@
 .group-search__input:hover,
 .edit-task__task-input:hover,
 .edit-task__task-desc {
-    box-shadow: 0 1px 0 0 var(--bg-blue-accent)
+    box-shadow: 0 1px 0 0 var(--border)
 }
 
 .group-search__input:focus,
@@ -203,6 +203,7 @@
     justify-content: space-between;
 }
 
+
 .repeat__selected-option {
     display: flex;
     justify-content: flex-end;
@@ -210,9 +211,13 @@
 
 }
 
+.repeat__selected-option:hover {
+    box-shadow: 0 1px 0 0 var(--border);
+}
+
 .repeat__options {
     position: absolute;
-    left: -2px;
+    left: 2px;
     width: 100%;
     font-size: .7rem;
     border: none;
@@ -258,6 +263,11 @@
     opacity: 0;
     height: 100%;
     cursor: pointer;
+
+}
+
+.priority-flags__label:hover {
+    box-shadow: 0 1px 0px 0px var(--border);
 
 }
 
