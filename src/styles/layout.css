@@ -126,12 +126,14 @@ body {
 
 
 .section {
+
+
     height: 100%;
-    padding: 2rem 0;
+    padding: 2rem 8rem;
     margin: 0 auto;
 
-    width: 480px;
-    max-width: 480px;
+    width: 100%;
+
 
 }
 

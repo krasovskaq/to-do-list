@@ -16,6 +16,7 @@
 }
 
 .edit-task--opened {
+
     transform: translateX(0);
     opacity: 1;
 }
