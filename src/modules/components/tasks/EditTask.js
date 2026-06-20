@@ -297,6 +297,8 @@ export class EditTask {
   showModal(task) {
     if (task) {
       this.task = task;
+    } else {
+      this.task = null;
     }
     this.putTaskInForm();
     this.dialog.classList.add("edit-task--opened");
@@ -314,6 +316,7 @@ export class EditTask {
       const arrayOfClass = elem.cls.split(" ").join(".");
       const element = document.querySelector(`.${arrayOfClass}`);
       console.log(element);
+
       if (elem.text) {
         element.innerText = "";
         element.innerHTML = elem.text();
@@ -324,7 +327,7 @@ export class EditTask {
         console.log(element);
         const child = element.querySelector("input");
 
-        child.value = this.task.group;
+        child.value = this.task?.group ?? "Inbox";
       }
     });
 
@@ -336,10 +339,10 @@ export class EditTask {
       if (elem.type === "repeats") {
         const taskOption = document.querySelector(".repeat__selected-option");
         const optionValue = this.optionsList.find(
-          (option) => option.option === this.task.isRepeated,
+          (option) => option.option === this.task?.isRepeated || "none",
         );
         taskOption.innerText = optionValue.value;
-        taskOption.dataset.repeatedOption = this.task.isRepeated;
+        taskOption.dataset.repeatedOption = this.task?.isRepeated || "none";
       }
       if (elem.element === "div") {
         return;
@@ -351,6 +354,10 @@ export class EditTask {
       flags.forEach((flag) => {
         if (this.task?.priority === flag.value) {
           flag.checked = true;
+        } else {
+          if (flag.value === "mid") {
+            flag.checked = "true";
+          }
         }
       });
     });
@@ -427,11 +434,12 @@ export class EditTask {
       '[data-type="taskName"]',
     ).value;
     const groupList = this.handlers.getGroupList();
-    const matchedGroup = groupList.find((group) => {
-      group.id === document.querySelector('[data-type="groupName"]').value;
-    });
-    const groupValue = matchedGroup ?? this.task.group;
-    console.log(groupValue);
+    const matchedGroup = document.querySelector(
+      '[data-type="groupName"]',
+    ).value;
+
+    const groupValue = matchedGroup ?? this.task?.group;
+    console.log("Группа " + groupValue);
     const dueDateValue = document.querySelector('[data-type="dueDate"]').value
       ? document.querySelector('[data-type="dueDate"]').value
       : "";
@@ -452,7 +460,7 @@ export class EditTask {
     }
     const taskData = {
       taskName: taskNameValue,
-      group: groupValue,
+      group: String(groupValue).trim(),
       dueDate: dueDateValue,
       dueTime: dueTimeValue,
       priority: priorityValue,

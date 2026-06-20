@@ -291,10 +291,10 @@ export class TaskManager {
 
   checkGroup(task) {
     const group = this.groups.find((group) => {
-      if (task.group === group.id) return group.title;
+      return task == group.title;
     });
-
-    return group || "Inbox";
+    console.log("aaaaaaaa " + group);
+    return group ? group.title : "Inbox";
   }
 
   removeGroup(groupId) {
