@@ -77,17 +77,20 @@ export class TaskListViewer {
     this.sectionTitle.innerText = title;
     const groupList = this.getGroupList();
     console.log(groupList);
-    if (sectionName === "search") {
+    if (sectionName === "Search") {
       this.input.classList.remove("hidden");
-      if (sectionName === "search" && this.input.value.length === 0) {
+      this.addTaskButton.classList.add("hidden");
+      if (sectionName === "Search" && this.input.value.length === 0) {
         return;
-      } else if (sectionName === "search" && this.input.value.length > 0) {
+      } else if (sectionName === "Search" && this.input.value.length > 0) {
         console.log(taskArray);
+
         this.createTaskCard();
       }
     } else {
       this.input.value = "";
       this.input.classList.add("hidden");
+      this.addTaskButton.classList.remove("hidden");
       this.createTaskCard();
     }
   }

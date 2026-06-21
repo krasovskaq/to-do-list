@@ -18,7 +18,7 @@ import { groupList } from "./modules/components/navigation/navigationData.js";
 class AppController {
   constructor() {
     this.container = document.querySelector(`.main`);
-    this.section = "today";
+    this.section = "Today";
     this.title = "Today";
     this.taskManager = new TaskManager({
       onError: (errorType) => {
