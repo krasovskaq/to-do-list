@@ -21,9 +21,10 @@ export class EditTask {
     this.formHeader.forEach((item) => {
       const elem = createElement(item.element, item.cls, "None");
 
-      if (item.element === "button") {
+      if (item.type === "close") {
         elem.type = "button";
 
+        console.log(11111111111);
         elem.addEventListener("click", () => {
           const isCorrect = this.isTaskFormCorrect();
           if (isCorrect) {
@@ -297,6 +298,7 @@ export class EditTask {
   // ==== EDITOR ====
   showModal({ task: task, section: section }) {
     if (task) {
+      this.task = task;
     } else {
       this.task = null;
     }
@@ -348,7 +350,7 @@ export class EditTask {
           (option) => option.option === this.task?.isRepeated || "none",
         );
         taskOption.innerText = optionValue.value;
-        taskOption.dataset.repeatedOption = this.task?.isRepeated || "none";
+        taskOption.dataset.repeatOption = this.task?.isRepeated || "none";
       }
       if (elem.element === "div") {
         return;
