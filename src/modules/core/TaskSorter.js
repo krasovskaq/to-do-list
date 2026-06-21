@@ -125,7 +125,9 @@ export class TaskSorter {
       }
       default: {
         console.log(section);
-        this.array = this.array.filter((task) => task.group === section);
+        this.array = this.array.filter(
+          (task) => task.group === section && !task.completed,
+        );
         console.log(this.array);
         break;
       }
