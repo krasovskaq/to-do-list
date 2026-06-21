@@ -184,7 +184,7 @@ class AppController {
   handleSectionChange(section) {
     console.log(section);
     if (!section) return;
-    this.section = section.id;
+    this.section = section.title;
     this.title = section.title;
     this.renderNewTaskList(this.taskManager.tasks);
 

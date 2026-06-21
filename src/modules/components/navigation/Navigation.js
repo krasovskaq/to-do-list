@@ -27,11 +27,7 @@ export class Navigation {
       "dialog",
       "icon-selector icon-selector--hidden",
     );
-    this.groupMessage = createElement(
-      "p",
-      "nav__group-message hidden",
-      "aaaaaaaa",
-    );
+    this.groupMessage = createElement("p", "nav__group-message hidden", "");
     this.iconList = [];
   }
 
@@ -49,13 +45,15 @@ export class Navigation {
       if (targetItem) {
         if (targetItem.dataset.type === "section") {
           item = navigationList.find(
-            (item) => item.id === targetItem.dataset.id,
+            (item) => item.title === targetItem.dataset.title,
           );
           console.log(navigationList);
           console.log(item);
         } else if (targetItem.dataset.type === "group") {
           const groupList = this.getGroupList();
-          item = groupList.find((item) => item.id === targetItem.dataset.id);
+          item = groupList.find(
+            (item) => item.title === targetItem.dataset.title,
+          );
         }
         this.hideIconSelector();
         this.onSectionSelect(item);
@@ -108,7 +106,7 @@ export class Navigation {
   }
 
   setDataSets(elem, item) {
-    elem.dataset.id = item.id;
+    elem.dataset.title = item.title;
     elem.dataset.type = item.type;
   }
 

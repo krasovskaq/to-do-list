@@ -39,8 +39,7 @@ export class TaskListViewer {
 
   init(taskArray) {
     this.listOfTask = taskArray;
-    this.sectionTitle.innerText =
-      this.sectionName.slice(0, 1).toUpperCase() + this.sectionName.slice(1);
+    this.sectionTitle.innerText = this.sectionName;
     this.addTaskButton.addEventListener("click", () => {
       this.findGroup();
     });
@@ -56,8 +55,8 @@ export class TaskListViewer {
   findGroup() {
     const groups = this.getGroupList();
 
-    const groupName =
-      this.sectionName.slice(0, 1).toUpperCase() + this.sectionName.slice(1);
+    const groupName = this.sectionName;
+    console.log("222222222" + groupName);
 
     const sectionName = groups.find((group) => {
       return group.title === groupName;

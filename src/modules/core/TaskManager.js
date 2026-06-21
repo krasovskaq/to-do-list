@@ -47,7 +47,6 @@ export class TaskCreator {
   }
 
   createTask(taskData) {
-    // const task = {};
     return {
       id: "id-" + crypto.randomUUID(),
       type: "task",
@@ -103,10 +102,9 @@ class GroupCreator {
     this.getTasksNumber = getTasksNumber;
   }
 
-  createGroup(groupName, icon) {
+  createGroup(groupId, groupName, icon) {
     return {
-      id:
-        groupName.slice(0, 1).toLowerCase() + groupName.slice(1).toLowerCase(),
+      id: groupId,
       title: groupName,
       icon: icon,
       numberOfTasks: "0",
@@ -120,14 +118,14 @@ export class TaskManager {
     this.tasks = [];
     this.groups = [
       {
-        id: "inbox",
+        id: 0,
         title: "Inbox",
         icon: "inbox",
         isSystem: true,
         type: "group",
       },
       {
-        id: "personal",
+        id: 1,
         title: "Personal",
         icon: "personal",
         isSystem: true,
@@ -154,7 +152,8 @@ export class TaskManager {
   }
 
   addGroup(groupName, groupIcon) {
-    const group = this.groupCreator.createGroup(groupName, groupIcon);
+    const id = this.groups.length;
+    const group = this.groupCreator.createGroup(id, groupName, groupIcon);
     const duplicateGroup = this.groups.filter(
       (groupItem) => groupItem.title === group.title,
     );
@@ -261,25 +260,6 @@ export class TaskManager {
     console.log(currDate);
     console.log(nextDate);
     return nextDate ? format(nextDate, "yyyy-MM-dd'T'HH:mm:ss") : null;
-
-    // console.log(currDate);
-    // switch (repeatType) {
-    //   case "daily":
-    //     nextDate = addDays(currDate, 1);
-    //     break;
-    //   case "weekly":
-    //     nextDate = addWeeks(currDate, 1);
-    //     break;
-    //   case "monthly":
-    //     nextDate = addMonths(currDate, 1);
-    //     break;
-    //   case "yearly":
-    //     nextDate = addYears(currDate, 1);
-    //     break;
-    // }
-
-    // console.log(format(nextDate, "yyyy-MM-dd'T'HH:mm:ss"));
-    // return format(nextDate, "yyyy-MM-dd'T'HH:mm:ss");
   }
 
   updateGroup(groupData) {

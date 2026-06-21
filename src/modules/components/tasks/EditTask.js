@@ -24,7 +24,6 @@ export class EditTask {
       if (item.type === "close") {
         elem.type = "button";
 
-        console.log(11111111111);
         elem.addEventListener("click", () => {
           const isCorrect = this.isTaskFormCorrect();
           if (isCorrect) {
@@ -354,9 +353,8 @@ export class EditTask {
         const optionValue = this.optionsList.find(
           (option) => option.option === this.task?.isRepeated,
         );
-        console.log("is repeated " + this.task?.isRepeated);
-        console.log("option val " + optionValue.value);
-        taskOption.innerText = optionValue.value;
+
+        if (optionValue) taskOption.innerText = optionValue.value;
         taskOption.dataset.repeatOption = this.task?.isRepeated || "none";
       }
       if (elem.element === "div") {

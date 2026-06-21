@@ -125,9 +125,7 @@ export class TaskSorter {
       }
       default: {
         console.log(section);
-        this.array = this.array.filter(
-          (task) => task.group.toLowerCase() === section.toLowerCase(),
-        );
+        this.array = this.array.filter((task) => task.group === section);
         console.log(this.array);
         break;
       }
