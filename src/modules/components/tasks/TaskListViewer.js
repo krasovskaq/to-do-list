@@ -63,7 +63,10 @@ export class TaskListViewer {
       return group.title === groupName;
     });
 
-    console.log(sectionName);
+    if (!sectionName) {
+      this.onEditClick({ section: "section" });
+      return;
+    }
     this.onEditClick({ section: sectionName.title });
   }
   render(taskArray, sectionName, title) {

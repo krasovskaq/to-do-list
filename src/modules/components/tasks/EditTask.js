@@ -297,12 +297,11 @@ export class EditTask {
   // ==== EDITOR ====
   showModal({ task: task, section: section }) {
     if (task) {
-      this.task = task;
     } else {
       this.task = null;
     }
 
-    if (section) {
+    if (section && section !== "section") {
       this.sectionName = section;
     } else {
       this.sectionName = null;
