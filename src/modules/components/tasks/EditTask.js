@@ -422,9 +422,10 @@ export class EditTask {
 
     const results = listOfGroups.filter((group) => {
       const query = value.toLowerCase();
-      const guess = group.id;
+      const guess = group.title;
       return guess.includes(query);
     });
+    if (!results) return;
     const search = document.querySelector(".group-search__result");
 
     if (results.length > 0) {
