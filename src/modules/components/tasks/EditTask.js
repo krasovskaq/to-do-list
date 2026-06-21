@@ -350,9 +350,12 @@ export class EditTask {
 
       if (elem.type === "repeats") {
         const taskOption = document.querySelector(".repeat__selected-option");
+
         const optionValue = this.optionsList.find(
-          (option) => option.option === this.task?.isRepeated || "none",
+          (option) => option.option === this.task?.isRepeated,
         );
+        console.log("is repeated " + this.task?.isRepeated);
+        console.log("option val " + optionValue.value);
         taskOption.innerText = optionValue.value;
         taskOption.dataset.repeatOption = this.task?.isRepeated || "none";
       }
