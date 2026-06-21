@@ -136,7 +136,7 @@ export class TaskListViewer {
       const dueTime =
         task.dueTime || task.dueDate
           ? createElement("span", "task-list__task-time", ` ${upTo}`)
-          : "";
+          : createElement("span", "task-list__task-time--no-time", ` ${upTo}`);
 
       const deleteTask = createElement(
         "button",

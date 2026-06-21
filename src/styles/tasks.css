@@ -26,6 +26,10 @@
 
 }
 
+.task-list__label:has(.task-list__task-time--no-time) {
+    flex-direction: row;
+}
+
 .task-list__item:hover {
     transform: scale(1.02);
     background-color: var(--bg-blue-surface-secondary);
@@ -143,6 +147,9 @@
 
 }
 
+.task-list__task-time--no-time {
+    align-self: center;
+}
 
 .task-list__item--checked .task-list__task-title,
 .task-list__item--checked .task-list__task-time {
