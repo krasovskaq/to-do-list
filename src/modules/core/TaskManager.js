@@ -167,6 +167,7 @@ export class TaskManager {
       return;
     }
     this.onError("duplicate");
+    this.saveToLocalStorage();
   }
 
   optimizeRecurrence() {
@@ -333,6 +334,7 @@ export class TaskManager {
       }
       this.setUncompletedTasksCount(task.group);
     }
+    this.saveToLocalStorage();
   }
 
   updateTask(id, updateData) {
@@ -355,6 +357,7 @@ export class TaskManager {
     if (task.isRepeated !== "none") {
       console.log(task);
     }
+    this.saveToLocalStorage();
   }
 
   updateDate(task) {
@@ -378,12 +381,10 @@ export class TaskManager {
         this.updateDate(task);
       }
       this.saveToLocalStorage();
-      console.log(task);
     }
   }
 
   removeTask(task) {
-    console.log(task.id);
     console.log(`Task ${task.id} is removed`);
     this.tasks = this.tasks.filter((el) => el.id !== task.id);
     this.setUncompletedTasksCount(task.group);
@@ -399,7 +400,20 @@ export class TaskManager {
     });
   }
   saveToLocalStorage() {
-    localStorage.setItem("to-do", JSON.stringify(this.tasks));
-    localStorage.setItem("to-do", JSON.stringify(this.groups));
+    localStorage.setItem("todo-tasks", JSON.stringify(this.tasks));
+    localStorage.setItem("todo-groups", JSON.stringify(this.groups));
+  }
+  loadFromLocalStorage() {
+    const savedTasks = localStorage.getItem(
+      "todo-tasks",
+      JSON.stringify(this.tasks),
+    );
+    const savedGroups = localStorage.getItem(
+      "todo-groups",
+      JSON.stringify(this.groups),
+    );
+
+    this.tasks = savedTasks ? JSON.parse(savedTasks) : [];
+    this.groups = savedGroups ? JSON.parse(savedGroups) : [];
   }
 }

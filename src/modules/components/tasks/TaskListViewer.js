@@ -156,7 +156,6 @@ export class TaskListViewer {
 
       deleteTask.addEventListener("click", (e) => {
         item.classList.toggle("hide-left");
-
         setTimeout(() => this.onTaskDelete(task), 400);
       });
 
