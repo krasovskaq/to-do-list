@@ -124,13 +124,6 @@ export class TaskManager {
         isSystem: true,
         type: "group",
       },
-      {
-        id: 1,
-        title: "Personal",
-        icon: "personal",
-        isSystem: true,
-        type: "group",
-      },
     ];
     this.taskCreator = new TaskCreator({
       onGroupCheck: (task) => this.checkGroup(task),
@@ -278,7 +271,7 @@ export class TaskManager {
     const group = this.groups.find((group) => {
       return task == group.title;
     });
-    console.log("aaaaaaaa " + group);
+
     return group ? group.title : "Inbox";
   }
 
@@ -412,8 +405,10 @@ export class TaskManager {
       JSON.stringify(this.groups),
     );
 
-    console.log(this.groups);
+    console.log(savedGroups);
     this.tasks = savedTasks ? JSON.parse(savedTasks) : [];
-    this.groups = savedGroups ? JSON.parse(savedGroups) : [];
+    if (savedGroups) {
+      this.groups = JSON.parse(savedGroups);
+    }
   }
 }

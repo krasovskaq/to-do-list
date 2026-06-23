@@ -175,6 +175,7 @@ export class Navigation {
   <span class="nav__task-track">${this.getUncompletedTasks(group.title)}</span>
 `;
 
+      console.log(item);
       this.groupList.append(item);
     });
     this.addGroupContainer.append(this.iconSelector);
