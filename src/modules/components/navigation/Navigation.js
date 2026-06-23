@@ -20,7 +20,7 @@ export class Navigation {
     this.navList = createElement("ul", "nav__list");
     this.groupList = createElement("ul", "nav__list group-list");
     this.addGroupContainer = createElement("div", "nav__container");
-    this.addGroupContainer.innerHTML = `<button class="nav__select-icon-button" type="button" data-icon="plus"><svg class="nav__icon-group-select" ><use href="#icon-plus" data-type="selector" data-icon="plus"></use></svg></button>
+    this.addGroupContainer.innerHTML = `<button class="nav__select-icon-button" type="button" data-icon="folder"><svg class="nav__icon-group-select" ><use href="#icon-folder" data-type="selector" data-icon="plus"></use></svg></button>
     <input class="nav__add-new-group" placeholder="Add Task"></input>`;
     this.addNewGroupInput;
     this.iconSelector = createElement(
