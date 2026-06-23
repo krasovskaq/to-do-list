@@ -62,14 +62,12 @@ export class CalendarWidget {
     this.widgetPlace = document.querySelector(".edit-task__form");
     if (this.widgetPlace) this.widgetPlace.append(this.calendar);
   }
+
   openWidget(task) {
-    const widgetPlace = this.container.querySelector(
-      ".edit-task__calendar-place",
-    );
-    this.widgetPlace.append(this.calendar);
     if (!this.task) {
       this.task = task;
     }
+
     this.renderDays();
     this.renderMonth();
     this.calendar.show();

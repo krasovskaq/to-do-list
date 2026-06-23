@@ -7,7 +7,7 @@
 .calendar {
     position: absolute;
     padding: .5rem;
-    top: calc(27% - 3rem);
+    top: 275px;
     left: 30px;
     width: 200px;
     height: 220px;
