@@ -21,6 +21,8 @@ class AppController {
     this.section = "Today";
     this.title = "Today";
     this.taskManager = new TaskManager({
+      onTasksChange: (uncompletedTasksNumber, group) =>
+        this.navigation.setUncompletedTasks(uncompletedTasksNumber, group),
       onError: (errorType) => {
         this.navigation.showError(errorType);
       },
@@ -32,6 +34,7 @@ class AppController {
       getGroupList: () => this.taskManager.getGroupsList(),
       getUncompletedTasks: (groupId) =>
         this.taskManager.getUncompletedTasksCount(groupId),
+      updateUncompletedTasks: (tasks) => this.viewer.onRender(tasks),
       createGroup: (taskName, icon) => {
         console.log(icon);
         this.taskManager.addGroup(taskName, icon);

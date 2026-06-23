@@ -114,7 +114,7 @@ class GroupCreator {
   }
 }
 export class TaskManager {
-  constructor({ onError }) {
+  constructor({ onError, onTasksChange }) {
     this.tasks = [];
     this.groups = [
       {
@@ -141,16 +141,20 @@ export class TaskManager {
       },
     });
     this.onError = onError;
+    this.onTasksChange = onTasksChange;
   }
 
   getUncompletedTasksCount(groupName) {
     let newArray = this.tasks.filter(
       (task) => task.group === groupName && !task.completed,
     );
-    console.log(newArray.length);
     return newArray.length || "0";
   }
 
+  setUncompletedTasksCount(groupName) {
+    const uncompletedTasks = this.getUncompletedTasksCount(groupName);
+    this.onTasksChange(uncompletedTasks, groupName);
+  }
   addGroup(groupName, groupIcon) {
     const id = this.groups.length;
     const group = this.groupCreator.createGroup(id, groupName, groupIcon);
@@ -159,6 +163,7 @@ export class TaskManager {
     );
     if (duplicateGroup.length === 0) {
       this.groups.push(group);
+
       return;
     }
     this.onError("duplicate");
@@ -298,6 +303,8 @@ export class TaskManager {
     console.log(newTask);
     this.tasks.push(newTask);
     this.saveToLocalStorage();
+    this.setUncompletedTasksCount(newTask.group);
+
     this.getTaskManager();
   }
   addTask(type, taskName, group, date, time, priority) {
@@ -324,6 +331,7 @@ export class TaskManager {
       if (task.isRepeated !== "none") {
         this.handleTaskRecurrence(task);
       }
+      this.setUncompletedTasksCount(task.group);
     }
   }
 
@@ -374,10 +382,12 @@ export class TaskManager {
     }
   }
 
-  removeTask(id) {
-    this.tasks = this.tasks.filter((el) => el.id !== id);
+  removeTask(task) {
+    console.log(task.id);
+    console.log(`Task ${task.id} is removed`);
+    this.tasks = this.tasks.filter((el) => el.id !== task.id);
+    this.setUncompletedTasksCount(task.group);
     this.saveToLocalStorage();
-    console.log(`Task ${id} is removed`);
   }
 
   getTasks() {

@@ -172,7 +172,7 @@ export class Navigation {
       item.innerHTML = `
   <svg class="nav__item-icon"><use href="#icon-${group.icon}"></use></svg>
   <span class="nav__title">${group.title}</span>
-  <span lass="nav__task-track">${this.getUncompletedTasks(group.title)}</span>
+  <span class="nav__task-track">${this.getUncompletedTasks(group.title)}</span>
 `;
 
       this.groupList.append(item);
@@ -200,5 +200,16 @@ export class Navigation {
 
   addSectionToggle(elem, data) {
     item.addEventListener("click", () => this.onSectionSelect(group));
+  }
+
+  setUncompletedTasks(uncompletedTasksNumber, group) {
+    console.log("Тасков " + uncompletedTasksNumber + " в группе " + group);
+
+    const groupItem = document.querySelector(`[data-title='${group}']`);
+    console.log(groupItem);
+    if (!groupItem) return;
+    const groupCounter = groupItem.querySelector(".nav__task-track");
+    console.log(groupCounter);
+    groupCounter.innerText = uncompletedTasksNumber;
   }
 }

@@ -156,7 +156,8 @@ export class TaskListViewer {
 
       deleteTask.addEventListener("click", (e) => {
         item.classList.toggle("hide-left");
-        setTimeout(() => this.onTaskDelete(task.id), 400);
+
+        setTimeout(() => this.onTaskDelete(task), 400);
       });
 
       label.append(taskTitle, dueTime);
@@ -179,8 +180,6 @@ export class TaskListViewer {
     item.classList.toggle("hide-top");
 
     setTimeout(() => {
-      // taskSort.sortTasks(this.listOfTask, this.section);
-
       this.onSortClick(this.listOfTask);
     }, 400);
 
