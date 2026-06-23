@@ -187,13 +187,6 @@ export class CalendarWidget {
     this.renderDays();
   }
 
-  // setNewDate(dateObj) {
-  //   this.newDate = dateObj;
-  //   this.today = getDate(dateObj);
-  //   this.month = getMonth(dateObj);
-  //   this.monthName = format(dateObj, "MMM", { locale: enUS });
-  //   this.year = getYear(dateObj);
-  // }
   setNewDate(dateObj) {
     this.task.dueDate = dateObj;
     this.today = getDate(dateObj);

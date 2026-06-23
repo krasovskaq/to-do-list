@@ -14,6 +14,10 @@ module.exports = {
     new HtmlWebpackPlugin({
       title: "project-name",
       template: path.resolve(__dirname, "./src/index.html"),
+      minify: {
+        collapseWhitespace: true,
+        removeComments: true,
+      },
     }),
   ],
   module: {
