@@ -163,11 +163,10 @@ export class TaskManager {
     );
     if (duplicateGroup.length === 0) {
       this.groups.push(group);
-
+      this.saveToLocalStorage();
       return;
     }
     this.onError("duplicate");
-    this.saveToLocalStorage();
   }
 
   optimizeRecurrence() {
@@ -413,6 +412,7 @@ export class TaskManager {
       JSON.stringify(this.groups),
     );
 
+    console.log(this.groups);
     this.tasks = savedTasks ? JSON.parse(savedTasks) : [];
     this.groups = savedGroups ? JSON.parse(savedGroups) : [];
   }
