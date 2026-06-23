@@ -142,7 +142,10 @@ export class CalendarWidget {
       span.addEventListener("click", (e) => {
         console.log(e.target);
         this.onDayClick(span);
-        this.setNewDate(grid.dateObj);
+        if (this.task) {
+          this.setNewDate(grid.dateObj);
+        }
+
         this.renderDateInput(grid.dateObj);
       });
       this.daysDiv.append(span);
