@@ -88,13 +88,13 @@
 .icon-selector {
     display: grid;
     grid-template-columns: repeat(6, 20px);
-    grid-template-rows: repeat(6, 20px);
+    grid-template-rows: repeat(4, 20px);
     gap: 10px;
     opacity: 1;
     padding: 1rem;
     top: 30px;
     width: 200px;
-    height: 150px;
+    height: max-content;
     border: 1px solid black;
     border-radius: 8px;
     transition: all 0.5s ease;
@@ -109,11 +109,13 @@
 .nav__select-icon-button {
     width: 20px;
     height: 20px;
+
 }
 
 .nav__icon-group-select {
     width: 100%;
     height: 100%;
+
 }
 
 .nav__icon-select {
@@ -122,6 +124,7 @@
     height: 100%;
     border: none;
     background-color: white;
+    cursor: pointer;
 }
 
 .nav__add-new-group {
