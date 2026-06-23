@@ -46,9 +46,13 @@ export class TimeWidget {
   }
 
   openWidget(task) {
-    if (task.taskName !== this.taskName) {
-      this.taskName = task.taskName;
-      this.setCurrentTime(task.dueTime);
+    if (task) {
+      if (task.taskName !== this.taskName) {
+        this.taskName = task.taskName;
+        this.setCurrentTime(task.dueTime);
+      }
+    } else {
+      this.setCurrentTime();
     }
 
     this.putTimeInWidget();
