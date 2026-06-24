@@ -143,3 +143,32 @@
     background-color: transparent;
     border: none;
 }
+
+.nav__delete-group-button.hide {
+
+    opacity: 0;
+    transform: translate(5px);
+    margin-left: -35px;
+}
+
+.nav__delete-group-button {
+
+    display: flex;
+    align-items: center;
+    width: 18px;
+    border: none;
+    cursor: pointer;
+    transform: translate(-3px);
+    background-color: transparent;
+
+    opacity: 1;
+    transition: opacity 0.5s ease-in,
+        transform 0.5s ease-in,
+        margin-left 0.5s ease-in;
+}
+
+
+.nav__delete-group-button .nav__item-icon {
+    width: 18px;
+    height: 18px;
+}

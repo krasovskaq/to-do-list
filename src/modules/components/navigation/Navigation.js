@@ -173,13 +173,40 @@ export class Navigation {
   <svg class="nav__item-icon"><use href="#icon-${group.icon}"></use></svg>
   <span class="nav__title">${group.title}</span>
   <span class="nav__task-track">${this.getUncompletedTasks(group.title)}</span>
+ 
 `;
 
-      console.log(item);
+      const deleteButton = createElement(
+        "button",
+        "nav__delete-group-button hide",
+        "<svg class=nav__item-icon><use href=#icon-x></use></svg>",
+      );
+
+      deleteButton.addEventListener("click", () => {
+        item.remove();
+        this.onGroupDelete(group.id);
+      });
+
+      if (!group.isSystem) {
+        item.append(deleteButton);
+        this.showDeleteButton(item, deleteButton);
+      }
+
       this.groupList.append(item);
     });
     this.addGroupContainer.append(this.iconSelector);
     this.groupList.append(this.addGroupContainer, this.groupMessage);
+  }
+
+  showDeleteButton(item, button) {
+    item.addEventListener("mouseenter", () => {
+      console.log(1);
+      setTimeout(() => button.classList.remove("hide"), 500);
+    });
+    item.addEventListener("mouseleave", () => {
+      console.log(1);
+      setTimeout(() => button.classList.add("hide"), 500);
+    });
   }
 
   render() {
