@@ -83,8 +83,8 @@ export class Navigation {
       const icon = document.querySelector("use[data-type='selector']");
       const button = document.querySelector(".nav__select-icon-button");
       this.createGroup(taskName, button.dataset.icon);
-      icon.setAttribute("href", "#icon-plus");
-      button.setAttribute("data-icon", "plus");
+      icon.setAttribute("href", "#icon-folder");
+      button.setAttribute("data-icon", "folder");
       e.target.value = "";
     });
 
